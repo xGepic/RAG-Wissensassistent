@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Wissensassistent.Core/Wissensassistent.Core.csproj" />
+    <Project Path="src/Wissensassistent.Eval/Wissensassistent.Eval.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Wissensassistent.Tests/Wissensassistent.Tests.csproj" />
+  </Folder>
+</Solution>
