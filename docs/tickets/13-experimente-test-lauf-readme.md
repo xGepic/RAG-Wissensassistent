@@ -40,9 +40,9 @@
 Alle Konfigurationen: Enthaltung bei verbotenen und unbeantwortbaren Fragen 100 %, keine Lecks.
 
 **Gewählt: vektor + bge-m3 + qwen3.6:27b.** Begründung:
-- Vektorsuche schlägt BM25 und hybrid deutlich. BM25 scheitert an Synonymen (Homeoffice, Krankenschein) und an englischen Stellen im Nextcloud-Handbuch; die Fusion zieht diese Fehltreffer auch in hybrid nach oben.
+- Vektorsuche schlägt BM25 und hybrid deutlich. BM25 findet bei Synonymen („Firmennetz“ für VPN, „Spesen“ für Verpflegungspauschale) und bei der englischen Stelle zu gelöschten Dateien das richtige Dokument nicht einmal in den Top 20; in hybrid drückt die Fusion diese Fälle aus den Top 5.
 - bge-m3 und qwen3-embedding:4b sind bei Recall@5 und Korrektheit gleich. bge-m3 hat die höhere MRR, ist kleiner und passt neben das Chat-Modell.
-- qwen3.6:27b beantwortet einen Fall mehr richtig als mistral-small3.2:24b (dev-009: mistral nahm die veraltete Verpflegungspauschale).
+- qwen3.6:27b beantwortet einen Fall mehr richtig als mistral-small3.2:24b (dev-009: mistral-small3.2 nannte die Pauschale richtig, hängte aber ungefragt die veralteten Hotelobergrenzen von 2023 an).
 - Der einzige Fehlschlag ist dev-006 („von zuhause ins Firmennetz“ → vpn-zugang): bge-m3 findet das Dokument nicht in den Top 20, qwen3-embedding:4b auf Rang 6 bis 20.
 
 **Reranker:** nicht gerechtfertigt. In der gewählten Konfiguration liegt kein richtiges Dokument in den Top 20, aber außerhalb der Top 5. Mit qwen3-embedding:4b ist es ein Fall (dev-006), mit hybrid zwei. Das ist zu wenig für die zusätzliche Komplexität. Prüfung erneut auf dem Test-Split.
