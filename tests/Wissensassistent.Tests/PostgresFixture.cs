@@ -10,6 +10,7 @@ public sealed class PostgresFixture : IAsyncLifetime
         .Build();
 
     public NpgsqlDataSource Db { get; private set; } = null!;
+    public string Verbindung => _container.GetConnectionString();
     public FakeLlm Embedder { get; } = new();
     public IReadOnlyList<Dokument> Dokumente { get; } = Korpus.Lade(Path.Combine(Repo.Wurzel, "korpus"));
 

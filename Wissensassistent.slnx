@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/Wissensassistent.Api/Wissensassistent.Api.csproj" />
     <Project Path="src/Wissensassistent.Core/Wissensassistent.Core.csproj" />
     <Project Path="src/Wissensassistent.Eval/Wissensassistent.Eval.csproj" />
   </Folder>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wissensassistent · Brennholz Software GmbH</title>
+<style>
+  :root { --text: #1d1f21; --muted: #5c6166; --line: #d9dcde; --accent: #8a4b16; --bg: #faf8f5; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.55 system-ui, sans-serif; color: var(--text); background: var(--bg); }
+  main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1 { font-size: 1.5rem; margin: 0 0 .25rem; }
+  .untertitel { color: var(--muted); margin: 0 0 2rem; }
+  label { display: block; font-weight: 600; margin: 1rem 0 .35rem; }
+  select, textarea, button { font: inherit; }
+  select, textarea { width: 100%; padding: .55rem .7rem; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--text); }
+  textarea { min-height: 5.5rem; resize: vertical; }
+  button { margin-top: 1rem; padding: .6rem 1.2rem; border: 0; border-radius: 6px; background: var(--accent); color: #fff; cursor: pointer; }
+  button:disabled { opacity: .6; cursor: progress; }
+  :focus-visible { outline: 3px solid #e0a35c; outline-offset: 2px; }
+  #ergebnis { margin-top: 2.5rem; }
+  .antwort { white-space: pre-wrap; padding: 1rem 1.1rem; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
+  .enthaltung { color: var(--muted); font-style: italic; }
+  .verweis { margin: 0 .1rem; padding: 0 .3rem; border: 1px solid var(--accent); border-radius: 4px; background: none; color: var(--accent); font-size: .8em; cursor: pointer; }
+  h2 { font-size: 1.05rem; margin: 2rem 0 .5rem; }
+  details { border-top: 1px solid var(--line); padding: .6rem 0; }
+  summary { cursor: pointer; font-weight: 600; }
+  .pfad { color: var(--muted); font-weight: 400; }
+  details pre { white-space: pre-wrap; font: .9rem/1.5 ui-monospace, monospace; margin: .6rem 0 0; }
+  .fehler { color: #a11; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Wissensassistent</h1>
+  <p class="untertitel">Brennholz Software GmbH. Antworten nur aus den Dokumenten, die die gewählte Persona sehen darf.</p>
+
+  <form id="formular">
+    <label for="persona">Persona</label>
+    <select id="persona" required></select>
+
+    <label for="frage">Frage</label>
+    <textarea id="frage" required maxlength="2000" placeholder="z. B. Wie viel darf ein Hotel in München pro Nacht kosten?"></textarea>
+
+    <button type="submit" id="senden">Fragen</button>
+  </form>
+
+  <section id="ergebnis" aria-live="polite"></section>
+</main>
+<script>
+const persona = document.getElementById('persona');
+const frage = document.getElementById('frage');
+const senden = document.getElementById('senden');
+const ergebnis = document.getElementById('ergebnis');
+
+fetch('/api/personas').then(r => r.json()).then(liste => {
+  for (const p of liste) persona.add(new Option(`${p.name} (${p.gruppen.join(', ')})`, p.id));
+});
+
+function el(tag, klasse, text) {
+  const e = document.createElement(tag);
+  if (klasse) e.className = klasse;
+  if (text !== undefined) e.textContent = text; // Modelltext nie als HTML einsetzen
+  return e;
+}
+
+function zeige(antwort) {
+  ergebnis.replaceChildren();
+  const box = el('div', 'antwort' + (antwort.enthaltung ? ' enthaltung' : ''));
+  const nummer = new Map(antwort.quellen.map((q, i) => [q.chunkId, i]));
+  // Verweismarken [chunk-id] werden zu Knöpfen, die die Quelle aufklappen.
+  for (const teil of antwort.text.split(/(\[[^\[\]\s]+#\d+\])/)) {
+    const id = teil.startsWith('[') ? teil.slice(1, -1) : null;
+    if (id !== null && nummer.has(id)) {
+      const knopf = el('button', 'verweis', String(nummer.get(id) + 1));
+      knopf.type = 'button';
+      knopf.setAttribute('aria-label', `Quelle ${nummer.get(id) + 1} anzeigen`);
+      knopf.onclick = () => { const d = document.getElementById('quelle-' + nummer.get(id)); d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); d.querySelector('summary').focus(); };
+      box.append(knopf);
+    } else box.append(teil);
+  }
+  ergebnis.append(box);
+
+  if (antwort.quellen.length === 0) return;
+  ergebnis.append(el('h2', null, 'Quellen'));
+  antwort.quellen.forEach((q, i) => {
+    const d = el('details');
+    d.id = 'quelle-' + i;
+    const s = el('summary', null, `${i + 1}. ${q.titel} `);
+    s.append(el('span', 'pfad', q.pfad));
+    d.append(s, el('pre', null, q.text));
+    ergebnis.append(d);
+  });
+}
+
+document.getElementById('formular').addEventListener('submit', async e => {
+  e.preventDefault();
+  senden.disabled = true;
+  ergebnis.replaceChildren(el('p', null, 'Suche Antwort …'));
+  try {
+    const res = await fetch('/api/fragen', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ personaId: persona.value, frage: frage.value }),
+    });
+    if (!res.ok) throw new Error(await res.text() || res.statusText);
+    zeige(await res.json());
+  } catch (err) {
+    ergebnis.replaceChildren(el('p', 'fehler', 'Fehler: ' + err.message));
+  } finally {
+    senden.disabled = false;
+  }
+});
+</script>
+</body>
+</html>

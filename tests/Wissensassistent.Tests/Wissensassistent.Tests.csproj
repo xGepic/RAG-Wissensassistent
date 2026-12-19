@@ -9,6 +9,7 @@
 
   <ItemGroup>
     <PackageReference Include="coverlet.collector" Version="6.0.4" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="11.0.1" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
     <PackageReference Include="Testcontainers.PostgreSql" Version="4.17.0" />
     <PackageReference Include="xunit" Version="2.9.3" />
@@ -22,6 +23,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\Wissensassistent.Core\Wissensassistent.Core.csproj" />
     <ProjectReference Include="..\..\src\Wissensassistent.Eval\Wissensassistent.Eval.csproj" />
+    <ProjectReference Include="..\..\src\Wissensassistent.Api\Wissensassistent.Api.csproj" />
   </ItemGroup>
 
 </Project>
