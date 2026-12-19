@@ -2,7 +2,7 @@
 
 **What to build:** Das **Testset** liegt als eine lesbare YAML-Datei vor, zunächst mit einer Handvoll Dev-**Testfällen** auf dem Mini-Korpus. Jeder Testfall enthält ID, Split (dev/test), Persona, Fragenart (beantwortbar/unbeantwortbar/verboten), **Frage**, erwartete Dokument-IDs, Schlüsselfakten, **Sollantwort** und **Merkmale**. Die Eval-Konsole startet einen Lauf mit einer Konfiguration (Suchmodus, Split), ruft `Suche` auf, berechnet Recall@5 und MRR auf Dokumentebene und speichert den Lauf mit Konfiguration und Ergebnis pro Testfall als JSON im Repo. Der Rechtetest bezieht seine verbotenen Testfälle ab jetzt aus dem Testset.
 
-**Blocked by:** 01 (Durchstich: Suche mit Rechtefilter, BM25, Rechtetest in CI)
+**Blocked by:** 01 (Durchstich: Suche mit Rechtefilter, BM25, Rechtetest)
 
 **Status:** done
 

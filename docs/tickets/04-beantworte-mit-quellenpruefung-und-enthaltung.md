@@ -2,7 +2,7 @@
 
 **What to build:** `Beantworte(Nutzer, Frage)` ruft `Suche` auf, gibt die Treffer mit Chunk-ID, Dokumenttitel und Gültig-ab an das Chat-Modell (Ollama) und erwartet strukturiertes JSON mit `enthaltung`, `antwort` und `quellen`. Das Backend prüft hart: Kaputtes JSON oder eine zitierte Chunk-ID, die nicht abgerufen wurde, macht die Antwort ungültig und zur **Enthaltung**. Den Enthaltungstext liefert das Backend als feste Zeichenkette, wortgleich für **unbeantwortbare** und **verbotene Fragen** (ADR 0001). Die Antwort enthält Text mit Verweismarken, **Quellenangaben** (Dokument-ID und Chunk), die Kennzeichen Enthaltung und „ungültig verworfen“ sowie die abgerufenen Treffer.
 
-**Blocked by:** 01 (Durchstich: Suche mit Rechtefilter, BM25, Rechtetest in CI)
+**Blocked by:** 01 (Durchstich: Suche mit Rechtefilter, BM25, Rechtetest)
 
 **Status:** done
 
@@ -13,4 +13,4 @@
 - [x] Test (Fake-LLM): Bei Enthaltung ist der Text exakt der feste Enthaltungstext, egal was in `antwort` steht
 - [x] Test (Fake-LLM): Enthaltung bei verbotener Frage ist wortgleich mit der bei unbeantwortbarer Frage
 - [x] Test (Fake-LLM): Eine gültige Antwort enthält genau die zitierten Quellenangaben
-- [x] Alle Tests laufen ohne GPU in CI
+- [x] Alle Tests laufen ohne GPU

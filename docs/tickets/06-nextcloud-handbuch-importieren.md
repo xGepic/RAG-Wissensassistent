@@ -2,7 +2,7 @@
 
 **What to build:** Das echte deutsche Nextcloud-Benutzerhandbuch liegt einmalig importiert als Markdown mit Frontmatter im Korpus (IT-Support, sichtbar für `alle`), lizenzkonform mit Quellenhinweis. Fragen zu Dateien teilen, Synchronisation und Zwei-Faktor-Anmeldung finden passende Treffer.
 
-**Blocked by:** 01 (Durchstich: Suche mit Rechtefilter, BM25, Rechtetest in CI)
+**Blocked by:** 01 (Durchstich: Suche mit Rechtefilter, BM25, Rechtetest)
 
 **Status:** done
 

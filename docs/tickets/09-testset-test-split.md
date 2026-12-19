@@ -10,7 +10,7 @@
 - [x] Schichtung nach Fragenart und Merkmal ist nachprüfbar (z. B. Zählung pro Split)
 - [ ] ~20 Testfälle insgesamt komplett von Hand geschrieben (Tippfehler, Umgangssprache)
 - [ ] Jeder Testfall ist von Hand geprüft
-- [x] Der Rechtetest in CI deckt alle verbotenen Testfälle beider Splits ab
+- [x] Der Rechtetest deckt alle verbotenen Testfälle beider Splits ab
 
 **Notiz:** 88 Test-Fälle, entworfen von Claude, mit denselben automatischen Prüfungen wie in Ticket 08. Für die unbeantwortbaren Fälle wurde zusätzlich im Korpus gesucht, ob das Thema vorkommt. Zählung:
 

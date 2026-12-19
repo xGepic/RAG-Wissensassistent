@@ -11,6 +11,6 @@
 - [x] Vektorsuche ist exakt; Rechtefilter ist Bedingung in Volltext- und Vektorabfrage
 - [x] Hybride Suche fusioniert per RRF
 - [x] Suchmodus und Embedding-Modell sind in der Eval-Konfiguration wählbar und im Lauf-JSON vermerkt (inkl. Modell-Tag)
-- [x] Der Rechtetest deckt alle drei Suchmodi ab und läuft in CI mit vorab berechneten Embeddings, ohne GPU
+- [x] Der Rechtetest deckt alle drei Suchmodi ab und läuft mit vorab berechneten Embeddings, ohne GPU
 
 **Notiz:** Statt vorab berechneter echter Embeddings nutzt der Rechtetest einen deterministischen Fake-Embedder (Bag of Words). Für den Rechtefilter reicht das: Die Vektorsuche hat keinen Schwellwert und liefert immer die nächsten k sichtbaren Chunks. Ein fehlender Filter fällt also auf, egal wie gut die Vektoren sind. Läufe mit bge-m3 und qwen3-embedding:4b stehen noch aus (keine GPU unterwegs).

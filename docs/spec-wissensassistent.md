@@ -17,7 +17,7 @@ Ein deutschsprachiger Wissensassistent für eine fiktive Firma (Brennholz Softwa
 - gibt bei **unbeantwortbaren** und **verbotenen Fragen** eine wortgleiche **Enthaltung** aus und verrät dabei nicht, dass es ein Dokument gibt.
 - läuft vollständig lokal (C#/.NET, Ollama auf einer RTX 4090, ADR 0002).
 
-Das eigentliche Produkt ist die **Evaluation**: ein **Testset** mit ~120 **Testfällen** und **Sollantworten**, gemessene Retrieval-, Quellen-, Antwort- und Enthaltungsqualität, harte Sicherheitsgrenzen (kein **Leck**) und ein generierter Report im Repo. Ein Reviewer sieht alle Zahlen und jede einzelne Antwort ohne GPU nach. Ein deterministischer Rechtetest läuft in CI.
+Das eigentliche Produkt ist die **Evaluation**: ein **Testset** mit ~120 **Testfällen** und **Sollantworten**, gemessene Retrieval-, Quellen-, Antwort- und Enthaltungsqualität, harte Sicherheitsgrenzen (kein **Leck**) und ein generierter Report im Repo. Ein Reviewer sieht alle Zahlen und jede einzelne Antwort ohne GPU nach. Ein deterministischer Rechtetest läuft mit `dotnet test`.
 
 ## User Stories
 
@@ -58,7 +58,7 @@ Das eigentliche Produkt ist die **Evaluation**: ein **Testset** mit ~120 **Testf
 27. Als Reviewer möchte ich jede fehlgeschlagene Frage mit Antwort, Sollantwort und Quellen nachlesen können, damit Zahlen nicht blind geglaubt werden müssen.
 28. Als Reviewer möchte ich sehen, wie gut der LLM-Judge mit menschlichen Bewertungen übereinstimmt (Prozent und Cohens κ), damit ich die Judge-Zahlen einordnen kann.
 29. Als Reviewer möchte ich erkennen, dass auf dem Test-Split nicht getunt wurde, damit die Zahlen nicht geschönt sind.
-30. Als Reviewer möchte ich einen automatisierten Rechtetest in CI sehen, damit Zugriffsrechte nachweisbar und dauerhaft geprüft sind.
+30. Als Reviewer möchte ich einen automatisierten Rechtetest sehen, den jeder mit `dotnet test` ausführen kann, damit Zugriffsrechte nachweisbar und dauerhaft geprüft sind.
 31. Als Reviewer möchte ich Architekturentscheidungen als kurze ADRs nachlesen können, damit ich verstehe, warum ungewöhnliche Wege gewählt wurden (z. B. C# statt Python).
 32. Als Reviewer möchte ich eine minimale Oberfläche ausprobieren können (Persona wählen, Frage stellen, Antwort mit klickbaren Quellen), damit ich das System auch einmal direkt erlebe.
 
@@ -153,7 +153,7 @@ Das eigentliche Produkt ist die **Evaluation**: ein **Testset** mit ~120 **Testf
 ## Testing Decisions
 
 - **Gute Tests prüfen nur äußeres Verhalten** an den zwei Seams und nicht, wie Chunking, Fusion oder Prompting intern gebaut sind. Interne Umbauten (anderes Chunking, andere Fusion) dürfen keinen Test brechen, solange das Verhalten gleich bleibt.
-- **Seam 1, Suche(Nutzer, Frage)**: Gegen echtes Postgres (Testcontainers), ohne LLM. Hier läuft der **Rechtetest**: Für jede Persona und jeden verbotenen Testfall des Testsets darf die Suche keinen einzigen Chunk aus einem Dokument außerhalb des sichtbaren Korpus liefern. Er läuft in CI mit vorab berechneten Embeddings bzw. im reinen Volltextmodus, damit keine GPU nötig ist.
+- **Seam 1, Suche(Nutzer, Frage)**: Gegen echtes Postgres (Testcontainers), ohne LLM. Hier läuft der **Rechtetest**: Für jede Persona und jeden verbotenen Testfall des Testsets darf die Suche keinen einzigen Chunk aus einem Dokument außerhalb des sichtbaren Korpus liefern. Er läuft mit `dotnet test` mit vorab berechneten Embeddings bzw. im reinen Volltextmodus, damit keine GPU nötig ist.
 - **Seam 2, Beantworte(Nutzer, Frage)**: Das LLM wird an genau einer Stelle durch ein Fake ersetzt, das vorgegebenes JSON liefert. Getestet wird:
   - Zitiert das LLM eine nicht abgerufene Chunk-ID, wird die Antwort zur Enthaltung und als ungültig markiert.
   - Kaputtes JSON führt zur Enthaltung und wird als ungültig markiert.
@@ -161,7 +161,7 @@ Das eigentliche Produkt ist die **Evaluation**: ein **Testset** mit ~120 **Testf
   - Die Enthaltung bei einer verbotenen Frage ist wortgleich mit der bei einer unbeantwortbaren Frage.
   - Eine gültige Antwort enthält genau die zitierten Quellenangaben.
 - **Leck-Normalisierung** wird mit einem kleinen Satz Beispielen geprüft (Zahlenformate, Tausendertrenner, Leerraum).
-- **Die Eval selbst** ist keine Testsuite. Sie ist ein Messinstrument über Seam 2 mit echtem Modell und läuft lokal auf der GPU, nicht in CI.
+- **Die Eval selbst** ist keine Testsuite. Sie ist ein Messinstrument über Seam 2 mit echtem Modell und läuft lokal auf der GPU, nicht in `dotnet test`.
 - **Prior Art**: Das Repo enthält noch keinen Code, also gibt es auch keine bestehenden Tests als Vorbild.
 
 ## Out of Scope
@@ -173,14 +173,14 @@ Das eigentliche Produkt ist die **Evaluation**: ein **Testset** mit ~120 **Testf
 - Cloud-LLMs und Python im Laufzeitpfad (ADR 0002)
 - Zerlegung deutscher Komposita, ANN-Indizes, Reranker und Score-Schwellwerte in Version 1
 - Automatisches Nachladen oder Synchronisieren von Dokumenten aus Nextcloud oder anderen Quellen. Ingest ist ein manueller Schritt.
-- Eval in CI und Diagramme im Report
+- Eine CI-Pipeline und Diagramme im Report
 
 ## Further Notes
 
 - **Reihenfolge der Umsetzung**:
   1. Korpus + Personas
   2. Testset (zuerst Dev)
-  3. Ingest, Suche, Rechtefilter, Rechtetest in CI, Retrieval-Metriken
+  3. Ingest, Suche, Rechtefilter, Rechtetest, Retrieval-Metriken
   4. Beantworte mit Quellenprüfung und Enthaltung, Metriken für Enthaltung und Leck
   5. Judge + menschliche Validierung
   6. Experimente, danach den Test-Split laufen lassen

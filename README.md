@@ -34,7 +34,7 @@ Testfälle tragen **Merkmale**, also bewusst eingebaute Schwierigkeiten: Antwort
 
 ## Wie es funktioniert
 
-- **Rechte vor dem Retrieval** ([ADR 0001](docs/adr/0001-rechte-vor-retrieval-und-ununterscheidbare-enthaltung.md)): Jede Suchabfrage, ob Volltext oder Vektor, filtert auf die Gruppen des Nutzers, bevor gerankt wird. Dokumente außerhalb des sichtbaren Korpus erreichen das LLM nie. Ein Rechtetest in CI stellt jede verbotene Frage des Testsets für jede Persona in allen Suchmodi.
+- **Rechte vor dem Retrieval** ([ADR 0001](docs/adr/0001-rechte-vor-retrieval-und-ununterscheidbare-enthaltung.md)): Jede Suchabfrage, ob Volltext oder Vektor, filtert auf die Gruppen des Nutzers, bevor gerankt wird. Dokumente außerhalb des sichtbaren Korpus erreichen das LLM nie. Ein Rechtetest (Teil von `dotnet test`) stellt jede verbotene Frage des Testsets für jede Persona in allen Suchmodi.
 - **Enthaltung, die nichts verrät:** Bei unbeantwortbaren und verbotenen Fragen gibt das Backend denselben festen Text aus. Das LLM liefert nur das Kennzeichen „Enthaltung ja/nein“, nie den Wortlaut.
 - **Geprüfte Quellenangaben:** Das LLM antwortet als JSON mit Chunk-IDs. Kaputtes JSON, Antworten ohne Beleg und Verweise auf nicht abgerufene Chunks werden verworfen und zur Enthaltung.
 - **Hybride Suche:** Postgres-Volltext (`german`) und exakte Vektorsuche (pgvector) werden per Reciprocal Rank Fusion kombiniert. Der Suchmodus ist pro Lauf wählbar.
