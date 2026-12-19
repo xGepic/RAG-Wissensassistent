@@ -42,7 +42,7 @@ public sealed class OllamaLlmTests
     {
         var stub = new Stub("""{"message":{"role":"assistant","content":"{\"enthaltung\":true}"}}""");
 
-        var inhalt = await Llm(stub).ChatAsync("system", "frage");
+        var inhalt = await Llm(stub).ChatAsync("system", "frage", JsonNode.Parse("""{"type":"object","properties":{"quellen":{"type":"array"}}}""")!.AsObject());
 
         Assert.Equal("/api/chat", stub.Pfad);
         Assert.Equal("qwen-test", (string?)stub.Anfrage!["model"]);

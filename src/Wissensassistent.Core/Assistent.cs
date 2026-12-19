@@ -1,5 +1,6 @@
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 
 namespace Wissensassistent.Core;
@@ -14,6 +15,19 @@ public sealed partial class Assistent(Suche suche, ILlm llm, int k = 5)
     /// Fester Text des Systems, wortgleich für unbeantwortbare und verbotene Fragen (ADR 0001). Nie vom LLM formuliert.
     public const string Enthaltungstext = "Dazu habe ich in den Dokumenten, die dir zur Verfügung stehen, keine Antwort gefunden.";
 
+    /// JSON-Schema der strukturierten Antwort (Spec: enthaltung, antwort, quellen).
+    public static readonly JsonObject Antwortformat = JsonNode.Parse("""
+        {
+          "type": "object",
+          "properties": {
+            "enthaltung": { "type": "boolean" },
+            "antwort": { "type": "string" },
+            "quellen": { "type": "array", "items": { "type": "string" } }
+          },
+          "required": ["enthaltung", "antwort", "quellen"]
+        }
+        """)!.AsObject();
+
     private const string System = """
         Du bist der interne Wissensassistent der Brennholz Software GmbH.
         Beantworte die Frage ausschließlich anhand der Auszüge im Kontext. Jeder Auszug beginnt mit seiner Chunk-ID in eckigen Klammern.
@@ -26,7 +40,7 @@ public sealed partial class Assistent(Suche suche, ILlm llm, int k = 5)
     public async Task<Antwort> BeantworteAsync(Nutzer nutzer, string frage)
     {
         var treffer = await suche.SucheAsync(nutzer, frage, k);
-        var roh = await llm.ChatAsync(System, Prompt(treffer, frage));
+        var roh = await llm.ChatAsync(System, Prompt(treffer, frage), Antwortformat);
 
         var abgerufen = treffer.ToDictionary(t => t.ChunkId);
         return Pruefe(roh, abgerufen) switch

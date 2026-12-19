@@ -9,27 +9,14 @@ public interface ILlm
 {
     string EmbeddingModell { get; }
     Task<float[][]> EmbedAsync(IReadOnlyList<string> texte, CancellationToken ct = default);
-    /// Liefert die Rohantwort des Modells; bei Ollama als JSON nach dem Schema in Format.
-    Task<string> ChatAsync(string system, string nachricht, CancellationToken ct = default);
+    /// Liefert die Rohantwort des Modells als JSON nach dem übergebenen JSON-Schema.
+    Task<string> ChatAsync(string system, string nachricht, JsonObject format, CancellationToken ct = default);
 }
 
 /// Spricht die Ollama-HTTP-API an. HttpClient.BaseAddress zeigt auf den Ollama-Server.
 public sealed class OllamaLlm(HttpClient http, string? embeddingModell, string? chatModell = null, int seed = 42, double temperatur = 0) : ILlm
 {
     public string EmbeddingModell => embeddingModell ?? throw new InvalidOperationException("Kein Embedding-Modell konfiguriert");
-
-    /// JSON-Schema der strukturierten Antwort (Spec: enthaltung, antwort, quellen).
-    public static readonly JsonObject Format = JsonNode.Parse("""
-        {
-          "type": "object",
-          "properties": {
-            "enthaltung": { "type": "boolean" },
-            "antwort": { "type": "string" },
-            "quellen": { "type": "array", "items": { "type": "string" } }
-          },
-          "required": ["enthaltung", "antwort", "quellen"]
-        }
-        """)!.AsObject();
 
     public async Task<float[][]> EmbedAsync(IReadOnlyList<string> texte, CancellationToken ct = default)
     {
@@ -43,13 +30,13 @@ public sealed class OllamaLlm(HttpClient http, string? embeddingModell, string? 
         return vektoren;
     }
 
-    public async Task<string> ChatAsync(string system, string nachricht, CancellationToken ct = default)
+    public async Task<string> ChatAsync(string system, string nachricht, JsonObject format, CancellationToken ct = default)
     {
         var antwort = await PostAsync("api/chat", new JsonObject
         {
             ["model"] = chatModell ?? throw new InvalidOperationException("Kein Chat-Modell konfiguriert"),
             ["stream"] = false,
-            ["format"] = Format.DeepClone(),
+            ["format"] = format.DeepClone(),
             ["options"] = new JsonObject { ["temperature"] = temperatur, ["seed"] = seed },
             ["messages"] = new JsonArray(
                 new JsonObject { ["role"] = "system", ["content"] = system },

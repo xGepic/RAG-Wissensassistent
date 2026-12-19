@@ -1,3 +1,4 @@
+using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 using Wissensassistent.Core;
 
@@ -13,7 +14,7 @@ public sealed partial class FakeLlm(Func<string, string>? chat = null) : ILlm
     public Task<float[][]> EmbedAsync(IReadOnlyList<string> texte, CancellationToken ct = default) =>
         Task.FromResult(texte.Select(Embed).ToArray());
 
-    public Task<string> ChatAsync(string system, string nachricht, CancellationToken ct = default) =>
+    public Task<string> ChatAsync(string system, string nachricht, JsonObject format, CancellationToken ct = default) =>
         Task.FromResult((chat ?? throw new InvalidOperationException("Kein Chat vorgegeben"))(nachricht));
 
     private static float[] Embed(string text)
