@@ -4,7 +4,7 @@
 
 **Blocked by:** 03 (Vektor- und Hybridsuche), 09 (Testset Test-Split), 12 (Judge-Validierung)
 
-**Status:** ready-for-agent (braucht den Autor mit GPU)
+**Status:** teilweise (README-Gerüst steht, Läufe brauchen die GPU)
 
 - [ ] Chat-Modell-Tags und Judge-Modell festgelegt und im Repo dokumentiert
 - [ ] Speicherbedarf (Chat + Embedding gleichzeitig) geprüft und notiert
@@ -13,3 +13,5 @@
 - [ ] Alle Lauf-JSONs liegen im Repo, der Report ist daraus neu erzeugt
 - [ ] Notiert, ob die Eval einen Reranker rechtfertigt (richtige Dokumente in Top 20, aber nicht in Top 5)
 - [ ] README verlinkt Report und ADRs, enthält den CC-BY-3.0-Quellenhinweis und den Start per Docker Compose
+
+**Notiz:** Das README-Gerüst steht: Zweck, Messgrößen, Architektur mit ADR-Links, Schnellstart, Aufbau, Lizenzhinweis. Noch offen: Ergebnistabelle und Modellwahl nach den Läufen.

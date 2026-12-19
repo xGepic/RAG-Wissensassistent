@@ -5,6 +5,7 @@ using Wissensassistent.Eval;
 //   ingest [--korpus korpus] [--embedding bge-m3 ...]
 //   lauf --split dev [--modus bm25|vektor|hybrid] [--embedding bge-m3] [--chat <ollama-tag> [--judge <ollama-tag>] [--seed 42]]
 //   Ohne --chat misst der Lauf nur das Retrieval.
+//   handbewertung --lauf laeufe/<datei>.json [--anzahl 30]   Vorlage für die Judge-Validierung (Dev-Lauf mit --judge)
 //   report [--ausgabe docs/report.md]   erzeugt den Report aus laeufe/, ohne Modellaufruf
 // Ollama unter OLLAMA_URL (Standard http://localhost:11434), Postgres unter WISSEN_DB.
 var befehl = args.FirstOrDefault();
@@ -56,12 +57,30 @@ switch (befehl)
 
     case "report":
         var ausgabe = Opt("ausgabe", "docs/report.md")!;
-        await File.WriteAllTextAsync(ausgabe, Report.Erzeuge(LaufDatei.LadeAlle("laeufe")));
+        var handbewertungen = File.Exists(Handbewertungsdatei) ? Judgevalidierung.Lade(Handbewertungsdatei) : null;
+        await File.WriteAllTextAsync(ausgabe, Report.Erzeuge(LaufDatei.LadeAlle("laeufe"), handbewertungen));
         Console.WriteLine($"Report geschrieben: {ausgabe}");
         return 0;
 
+    case "handbewertung":
+        // Nie überschreiben: die Datei enthält Handarbeit.
+        if (File.Exists(Handbewertungsdatei)) throw new InvalidOperationException($"{Handbewertungsdatei} existiert schon und wird nicht überschrieben");
+        var quelllauf = LaufDatei.Lade(Opt("lauf") ?? throw new ArgumentException("--lauf fehlt"));
+        if (quelllauf.Konfiguration.JudgeModell is null) throw new InvalidOperationException("Der Lauf hat keinen Judge, es gibt nichts zu vergleichen");
+        var chunkTexte = new Dictionary<string, string>();
+        await using (var cmd = db.CreateCommand("select id, text from chunk where id = any($1)"))
+        {
+            cmd.Parameters.Add(new() { Value = quelllauf.Ergebnisse.SelectMany(e => e.Antwort?.AbgerufeneChunks ?? []).Select(c => c.ChunkId).Distinct().ToArray() });
+            await using var r = await cmd.ExecuteReaderAsync();
+            while (await r.ReadAsync()) chunkTexte[r.GetString(0)] = r.GetString(1);
+        }
+        Directory.CreateDirectory(Path.GetDirectoryName(Handbewertungsdatei)!);
+        await File.WriteAllTextAsync(Handbewertungsdatei, Judgevalidierung.Vorlage(quelllauf, chunkTexte, int.Parse(Opt("anzahl", "30")!)));
+        Console.WriteLine($"Vorlage geschrieben: {Handbewertungsdatei}");
+        return 0;
+
     default:
-        Console.Error.WriteLine("Befehle: ingest | lauf | report (siehe Kommentar in Program.cs)");
+        Console.Error.WriteLine("Befehle: ingest | lauf | handbewertung | report (siehe Kommentar in Program.cs)");
         return 1;
 }
 
@@ -77,4 +96,9 @@ static Dictionary<string, List<string>> Optionen(string[] a)
         liste.Add(a[i + 1]);
     }
     return d;
+}
+
+partial class Program
+{
+    const string Handbewertungsdatei = "bewertungen/handbewertung.yaml";
 }

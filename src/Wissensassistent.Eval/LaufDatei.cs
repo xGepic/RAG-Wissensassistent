@@ -27,9 +27,12 @@ public static class LaufDatei
     public static IReadOnlyList<Lauf> LadeAlle(string ordner) =>
         Directory.Exists(ordner)
             ? Directory.EnumerateFiles(ordner, "*.json").Order(StringComparer.Ordinal)
-                .Select(d => JsonSerializer.Deserialize<Lauf>(File.ReadAllText(d), Json) ?? throw new InvalidDataException($"{d}: leer"))
+                .Select(Lade)
                 .ToList()
             : [];
+
+    public static Lauf Lade(string datei) =>
+        JsonSerializer.Deserialize<Lauf>(File.ReadAllText(datei), Json) ?? throw new InvalidDataException($"{datei}: leer");
 
     public static string AlsJson(object wert) => JsonSerializer.Serialize(wert, Json);
 }
