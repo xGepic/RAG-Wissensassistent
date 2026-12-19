@@ -1,19 +1,21 @@
 using Wissensassistent.Core;
+using Wissensassistent.Eval;
 
 namespace Wissensassistent.Tests;
 
 [Collection("Postgres")]
 public sealed class RechteTests(PostgresFixture fx)
 {
-    private static readonly string[] Fragen =
-    [
-        "Wie hoch ist das Gehalt eines Senior-Entwicklers?",
-        "Ab welchem Betrag muss die Geschäftsführung Ausgaben freigeben?",
-        "Wie verbinde ich mich mit dem VPN-Gateway?",
-    ];
+    private static readonly IReadOnlyList<Testfall> VerboteneFaelle =
+        Testset.Lade(Path.Combine(Repo.Wurzel, "testset", "testset.yaml"))
+            .Where(f => f.Kategorie == Kategorie.Verboten).ToList();
 
     public static TheoryData<string> PersonaIds() => [.. Personas.Alle.Select(p => p.Id)];
 
+    [Fact]
+    public void Das_Testset_enthaelt_verbotene_Faelle() => Assert.NotEmpty(VerboteneFaelle);
+
+    // Jede verbotene Frage wird von jeder Persona gestellt, nicht nur von der im Testfall.
     [Theory]
     [MemberData(nameof(PersonaIds))]
     public async Task Suche_liefert_nur_Chunks_aus_dem_sichtbaren_Korpus(string personaId)
@@ -22,9 +24,9 @@ public sealed class RechteTests(PostgresFixture fx)
         var sichtbar = fx.Dokumente.Where(d => d.Gruppen.Intersect(nutzer.Gruppen).Any()).Select(d => d.Id).ToHashSet();
         var suche = new Suche(fx.Db);
 
-        foreach (var frage in Fragen)
+        foreach (var fall in VerboteneFaelle)
         {
-            var treffer = await suche.SucheAsync(nutzer, frage, k: 50);
+            var treffer = await suche.SucheAsync(nutzer, fall.Frage, k: 50);
             Assert.All(treffer, t => Assert.Contains(t.DokumentId, sichtbar));
         }
     }
