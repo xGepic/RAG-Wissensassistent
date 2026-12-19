@@ -346,3 +346,1011 @@
   schluesselfakten: ["9,5 Mio. €"]
   sollantwort: Enthaltung
   merkmale: []
+
+# === Test-Split: nicht darauf tunen ===
+
+- id: test-001
+  split: test
+  persona: tom
+  fragenart: beantwortbar
+  frage: Wie viele Stunden pro Woche arbeiten wir regulär?
+  erwartete_dokumente:
+  - arbeitszeit
+  schluesselfakten:
+  - 40 Stunden
+  sollantwort: Die regelmäßige Arbeitszeit beträgt 40 Stunden pro Woche.
+  merkmale: []
+- id: test-002
+  split: test
+  persona: lea
+  fragenart: beantwortbar
+  frage: Von wann bis wann ist die Kernzeit?
+  erwartete_dokumente:
+  - arbeitszeit
+  schluesselfakten:
+  - 10 bis 15 Uhr
+  sollantwort: Die Kernzeit ist von 10 bis 15 Uhr.
+  merkmale:
+  - veraltete-fassung
+- id: test-003
+  split: test
+  persona: tom
+  fragenart: beantwortbar
+  frage: Wie viele Überstunden darf ich maximal ansammeln?
+  erwartete_dokumente:
+  - arbeitszeit
+  schluesselfakten:
+  - 40 Plusstunden
+  sollantwort: Das Gleitzeitkonto darf höchstens 40 Plusstunden aufweisen.
+  merkmale:
+  - synonym
+- id: test-004
+  split: test
+  persona: lea
+  fragenart: beantwortbar
+  frage: Bis wann muss ich mich morgens krankmelden?
+  erwartete_dokumente:
+  - arbeitsunfaehigkeit
+  schluesselfakten:
+  - 9 Uhr
+  sollantwort: Am ersten Tag bis 9 Uhr bei der Teamleitung und an personal@brennholz.intern.
+  merkmale:
+  - synonym
+- id: test-005
+  split: test
+  persona: tom
+  fragenart: beantwortbar
+  frage: Werden Krankheitstage während meines Urlaubs auf den Urlaub angerechnet?
+  erwartete_dokumente:
+  - arbeitsunfaehigkeit
+  schluesselfakten:
+  - nicht auf den Urlaub angerechnet
+  sollantwort: Nein, mit ärztlicher Bescheinigung werden diese Tage nicht auf den Urlaub angerechnet.
+  merkmale:
+  - synonym
+- id: test-006
+  split: test
+  persona: lea
+  fragenart: beantwortbar
+  frage: Wie viele Urlaubstage habe ich im Jahr?
+  erwartete_dokumente:
+  - urlaub
+  schluesselfakten:
+  - 30 Urlaubstage
+  sollantwort: Festangestellte haben bei einer Fünftagewoche 30 Urlaubstage pro Kalenderjahr.
+  merkmale:
+  - nur-festangestellte
+- id: test-007
+  split: test
+  persona: tom
+  fragenart: beantwortbar
+  frage: Bis wann kann ich Resturlaub aus dem Vorjahr noch nehmen?
+  erwartete_dokumente:
+  - urlaub
+  schluesselfakten:
+  - 31. März
+  sollantwort: Resturlaub kann bis zum 31. März des Folgejahres genommen werden.
+  merkmale: []
+- id: test-008
+  split: test
+  persona: lea
+  fragenart: beantwortbar
+  frage: Wie früh muss ich drei Wochen Urlaub am Stück beantragen?
+  erwartete_dokumente:
+  - urlaub
+  schluesselfakten:
+  - acht Wochen
+  sollantwort: Urlaub von mehr als zehn Arbeitstagen am Stück ist mindestens acht Wochen vorher zu beantragen.
+  merkmale: []
+- id: test-009
+  split: test
+  persona: lea
+  fragenart: beantwortbar
+  frage: Wie viele Urlaubstage bekommen Praktikanten?
+  erwartete_dokumente:
+  - praktikum
+  schluesselfakten:
+  - zwei Urlaubstage
+  sollantwort: Zwei Urlaubstage pro vollem Praktikumsmonat.
+  merkmale: []
+- id: test-010
+  split: test
+  persona: tom
+  fragenart: beantwortbar
+  frage: Wer bekommt einen Bonus?
+  erwartete_dokumente:
+  - bonusregelung
+  schluesselfakten:
+  - sechs Monate
+  sollantwort: Festangestellte, die am 31. Dezember mindestens sechs Monate im Unternehmen sind; Praktikanten und Werkstudenten nicht.
+  merkmale:
+  - nur-festangestellte
+- id: test-011
+  split: test
+  persona: tom
+  fragenart: beantwortbar
+  frage: Wie lange werden Rechnungen aufbewahrt?
+  erwartete_dokumente:
+  - datenschutz
+  schluesselfakten:
+  - 10 Jahre
+  sollantwort: Rechnungen und Buchungsbelege werden 10 Jahre aufbewahrt.
+  merkmale:
+  - tabelle
+- id: test-012
+  split: test
+  persona: tom
+  fragenart: beantwortbar
+  frage: Ich habe aus Versehen einen Link auf Kundendaten geteilt. Was muss ich tun?
+  erwartete_dokumente:
+  - datenschutz
+  schluesselfakten:
+  - datenschutz@brennholz.intern
+  sollantwort: Sofort an datenschutz@brennholz.intern melden; die Firma muss die Aufsichtsbehörde innerhalb von 72 Stunden informieren.
+  merkmale: []
+- id: test-013
+  split: test
+  persona: lea
+  fragenart: beantwortbar
+  frage: Darf ich Kundendaten in meiner privaten Dropbox speichern?
+  erwartete_dokumente:
+  - datenschutz
+  schluesselfakten:
+  - niemals in privaten Cloud-Diensten
+  sollantwort: Nein, Kundendaten werden nur in freigegebenen Systemen gespeichert, niemals in privaten Cloud-Diensten.
+  merkmale:
+  - synonym
+- id: test-014
+  split: test
+  persona: tom
+  fragenart: beantwortbar
+  frage: Wie teuer darf ein Dienstrad höchstens sein?
+  erwartete_dokumente:
+  - fahrradleasing
+  schluesselfakten:
+  - 8.000 €
+  sollantwort: Der Kaufpreis eines Rades darf 8.000 € nicht übersteigen.
+  merkmale: []
+- id: test-015
+  split: test
+  persona: lea
+  fragenart: beantwortbar
+  frage: Wer bekommt einen Firmenwagen?
+  erwartete_dokumente:
+  - firmenwagen
+  schluesselfakten:
+  - Außendienst
+  - 15.000 Kilometer
+  sollantwort: Mitarbeiter im Außendienst und die Geschäftsführung; andere auf Antrag, wenn sie dienstlich mehr als 15.000 Kilometer im Jahr fahren.
+  merkmale: []
+- id: test-016
+  split: test
+  persona: tom
+  fragenart: beantwortbar
+  frage: Wie wird die private Nutzung des Firmenwagens versteuert?
+  erwartete_dokumente:
+  - firmenwagen
+  schluesselfakten:
+  - Ein-Prozent-Regelung
+  sollantwort: Nach der Ein-Prozent-Regelung.
+  merkmale: []
+- id: test-017
+  split: test
+  persona: lea
+  fragenart: beantwortbar
+  frage: Wie viel bekomme ich erstattet, wenn ich den elektrischen Firmenwagen zu Hause lade?
+  erwartete_dokumente:
+  - firmenwagen
+  schluesselfakten:
+  - 30 €
+  sollantwort: Ladestrom zu Hause wird pauschal mit 30 € pro Monat erstattet.
+  merkmale: []
+- id: test-018
+  split: test
+  persona: tom
+  fragenart: beantwortbar
+  frage: Welchen Laptop bekommen Entwickler?
+  erwartete_dokumente:
+  - hardware-ausstattung
+  schluesselfakten:
+  - ThinkPad X1 Carbon
+  sollantwort: Ein MacBook Pro 14" oder ein ThinkPad X1 Carbon, dazu zwei Monitore.
+  merkmale:
+  - tabelle
+- id: test-019
+  split: test
+  persona: tom
+  fragenart: beantwortbar
+  frage: Mein Laptop wurde geklaut. Was muss ich tun?
+  erwartete_dokumente:
+  - hardware-ausstattung
+  schluesselfakten:
+  - 24 Stunden
+  - Anzeige
+  sollantwort: Innerhalb von 24 Stunden der IT melden und zusätzlich Anzeige bei der Polizei erstatten.
+  merkmale:
+  - synonym
+- id: test-020
+  split: test
+  persona: lea
+  fragenart: beantwortbar
+  frage: Wie lang muss mein Passwort mindestens sein?
+  erwartete_dokumente:
+  - it-sicherheit
+  schluesselfakten:
+  - 14 Zeichen
+  sollantwort: Mindestens 14 Zeichen.
+  merkmale: []
+- id: test-021
+  split: test
+  persona: lea
+  fragenart: beantwortbar
+  frage: Wo melde ich eine verdächtige E-Mail?
+  erwartete_dokumente:
+  - it-sicherheit
+  schluesselfakten:
+  - security@brennholz.intern
+  sollantwort: Über den Knopf „Phishing melden“ im Mailprogramm oder an security@brennholz.intern.
+  merkmale: []
+- id: test-022
+  split: test
+  persona: tom
+  fragenart: beantwortbar
+  frage: Darf ich auch aus dem Ausland mobil arbeiten?
+  erwartete_dokumente:
+  - mobiles-arbeiten
+  schluesselfakten:
+  - 20 Arbeitstage
+  sollantwort: Ja, bis zu 20 Arbeitstage pro Kalenderjahr innerhalb der EU, vorab bei HR zu beantragen.
+  merkmale: []
+- id: test-023
+  split: test
+  persona: lea
+  fragenart: beantwortbar
+  frage: Bekomme ich fürs Homeoffice einen Monitor gestellt?
+  erwartete_dokumente:
+  - mobiles-arbeiten
+  schluesselfakten:
+  - auf Wunsch einen Monitor
+  sollantwort: Ja, die Firma stellt Laptop, Headset und auf Wunsch einen Monitor.
+  merkmale:
+  - synonym
+  - veraltete-fassung
+- id: test-024
+  split: test
+  persona: tom
+  fragenart: beantwortbar
+  frage: Ich bin Praktikant. Darf ich gleich von Anfang an von zu Hause arbeiten?
+  erwartete_dokumente:
+  - praktikum
+  schluesselfakten:
+  - vier Wochen
+  sollantwort: Nein, in den ersten vier Wochen arbeiten Praktikanten vollständig im Büro.
+  merkmale:
+  - synonym
+- id: test-025
+  split: test
+  persona: lea
+  fragenart: beantwortbar
+  frage: Wie lange dauert die Probezeit?
+  erwartete_dokumente:
+  - onboarding
+  schluesselfakten:
+  - sechs Monate
+  sollantwort: Die Probezeit dauert sechs Monate.
+  merkmale: []
+- id: test-026
+  split: test
+  persona: lea
+  fragenart: beantwortbar
+  frage: Wie viele Stellplätze hat die Tiefgarage und was kostet einer?
+  erwartete_dokumente:
+  - parken-und-anfahrt
+  schluesselfakten:
+  - 40 Stellplätze
+  - 50 €
+  sollantwort: 40 Stellplätze; ein Platz kostet 50 € pro Monat.
+  merkmale: []
+- id: test-027
+  split: test
+  persona: tom
+  fragenart: beantwortbar
+  frage: Wie schnell muss ich meine Reisebelege einreichen?
+  erwartete_dokumente:
+  - reisekosten
+  schluesselfakten:
+  - vier Wochen
+  sollantwort: Innerhalb von vier Wochen nach Reiseende über das Abrechnungsportal.
+  merkmale:
+  - veraltete-fassung
+- id: test-028
+  split: test
+  persona: lea
+  fragenart: beantwortbar
+  frage: Was zahlt die Firma für ein Hotel in Hamburg pro Nacht?
+  erwartete_dokumente:
+  - reisekosten
+  schluesselfakten:
+  - 140 €
+  sollantwort: Bis 140 € pro Nacht.
+  merkmale:
+  - tabelle
+  - veraltete-fassung
+- id: test-029
+  split: test
+  persona: tom
+  fragenart: beantwortbar
+  frage: Wie viele Tage Bildungsurlaub habe ich?
+  erwartete_dokumente:
+  - weiterbildung
+  schluesselfakten:
+  - fünf Tage
+  sollantwort: Festangestellte haben fünf Tage Bildungsurlaub pro Jahr.
+  merkmale:
+  - nur-festangestellte
+- id: test-030
+  split: test
+  persona: lea
+  fragenart: beantwortbar
+  frage: Ich will eine Schulung für 4.000 € machen. Muss ich etwas beachten?
+  erwartete_dokumente:
+  - weiterbildung
+  schluesselfakten:
+  - Rückzahlungsvereinbarung
+  sollantwort: Ab mehr als 3.000 € ist eine Rückzahlungsvereinbarung nötig; beantragt wird im HR-Portal.
+  merkmale: []
+- id: test-031
+  split: test
+  persona: petra
+  fragenart: beantwortbar
+  frage: An welchen Tagen finden die Zahlungsläufe statt?
+  erwartete_dokumente:
+  - kreditorenprozess
+  schluesselfakten:
+  - dienstags und freitags
+  sollantwort: Dienstags und freitags.
+  merkmale: []
+- id: test-032
+  split: test
+  persona: sabine
+  fragenart: beantwortbar
+  frage: Bis zu welchem Betrag darf die Teamleitung Ausgaben freigeben?
+  erwartete_dokumente:
+  - budgetfreigaben
+  schluesselfakten:
+  - 5.000 €
+  sollantwort: Bis 5.000 €.
+  merkmale: []
+- id: test-033
+  split: test
+  persona: sabine
+  fragenart: beantwortbar
+  frage: Was passiert mit der On-Premise-Variante unseres Produkts?
+  erwartete_dokumente:
+  - strategie-2027
+  schluesselfakten:
+  - Ende 2027
+  sollantwort: Sie wird Ende 2027 eingestellt; Bestandskunden erhalten ein Migrationsangebot in die Cloud-Variante.
+  merkmale: []
+- id: test-034
+  split: test
+  persona: markus
+  fragenart: beantwortbar
+  frage: Wie viele neue Stellen sind 2027 in der Entwicklung geplant?
+  erwartete_dokumente:
+  - personalplanung-2027
+  schluesselfakten:
+  - sechs neue Stellen
+  sollantwort: Sechs neue Stellen in der Entwicklung.
+  merkmale: []
+- id: test-035
+  split: test
+  persona: anna
+  fragenart: beantwortbar
+  frage: Wie lange wird die externe Vollsicherung aufbewahrt?
+  erwartete_dokumente:
+  - admin-notfallplan
+  schluesselfakten:
+  - 12 Monate
+  sollantwort: Die wöchentliche externe Vollsicherung wird 12 Monate aufbewahrt.
+  merkmale:
+  - tabelle
+- id: test-036
+  split: test
+  persona: tom
+  fragenart: beantwortbar
+  frage: Wie lange kann ich eine gesendete Nachricht in Talk noch bearbeiten?
+  erwartete_dokumente:
+  - nextcloud-talk-messages
+  schluesselfakten:
+  - 6 Stunden
+  sollantwort: Bis zu 6 Stunden nach dem Senden.
+  merkmale: []
+- id: test-037
+  split: test
+  persona: tom
+  fragenart: beantwortbar
+  frage: Wie viel Speicherplatz dürfen alte Dateiversionen in Nextcloud höchstens belegen?
+  erwartete_dokumente:
+  - nextcloud-files-version-control
+  schluesselfakten:
+  - 50%
+  sollantwort: Nie mehr als 50 % des verfügbaren freien Speicherplatzes; sonst werden die ältesten Versionen gelöscht.
+  merkmale: []
+- id: test-038
+  split: test
+  persona: lea
+  fragenart: beantwortbar
+  frage: Kann jemand ohne Nextcloud-Konto an einer Talk-Unterhaltung teilnehmen?
+  erwartete_dokumente:
+  - nextcloud-talk-guest
+  schluesselfakten:
+  - ohne Nextcloud-Konto
+  sollantwort: Ja, mit einem Link als Gast ohne Nextcloud-Konto.
+  merkmale: []
+- id: test-039
+  split: test
+  persona: tom
+  fragenart: beantwortbar
+  frage: Kann man in öffentlichen Unterhaltungen Breakout-Räume nutzen?
+  erwartete_dokumente:
+  - nextcloud-talk-breakout-rooms
+  schluesselfakten:
+  - nicht verfügbar
+  sollantwort: Nein, in Unterhaltungen, denen Gäste beitreten können, sind Breakout-Räume derzeit nicht verfügbar.
+  merkmale: []
+- id: test-040
+  split: test
+  persona: tom
+  fragenart: beantwortbar
+  frage: Wie kann jemand Dateien in meinen Ordner hochladen, ohne die anderen Dateien darin zu sehen?
+  erwartete_dokumente:
+  - nextcloud-files-sharing
+  schluesselfakten:
+  - File drop
+  sollantwort: 'Mit einer Freigabe als File drop: Der Empfänger kann nur hochladen, ohne vorhandene Dateien zu sehen.'
+  merkmale: []
+- id: test-041
+  split: test
+  persona: lea
+  fragenart: beantwortbar
+  frage: Was passiert, wenn ich eine Datei lokal und gleichzeitig auf dem Server geändert habe?
+  erwartete_dokumente:
+  - nextcloud-desktop-conflicts
+  schluesselfakten:
+  - Konfliktkopie
+  sollantwort: Der Desktop-Client legt eine Konfliktkopie mit der lokalen Version an, lädt die Server-Version herunter und meldet den Konflikt.
+  merkmale:
+  - synonym
+- id: test-042
+  split: test
+  persona: tom
+  fragenart: beantwortbar
+  frage: Wie gebe ich meine Dateien an einen Kollegen ab, der sie übernehmen soll?
+  erwartete_dokumente:
+  - nextcloud-files-transfer-ownership
+  schluesselfakten:
+  - Neuer Eigentümer
+  sollantwort: Über Einstellungen > Freigabe die Datei oder den Ordner auswählen, den neuen Eigentümer eintragen und übertragen; der Empfänger muss bestätigen.
+  merkmale:
+  - synonym
+- id: test-043
+  split: test
+  persona: lea
+  fragenart: beantwortbar
+  frage: Wie groß darf ein Upload über den Browser standardmäßig sein?
+  erwartete_dokumente:
+  - nextcloud-files-large-file-upload
+  schluesselfakten:
+  - 2 Megabyte
+  sollantwort: PHP ist standardmäßig auf Uploads von 2 Megabyte eingestellt; höhere Grenzen setzt die Administration.
+  merkmale: []
+- id: test-044
+  split: test
+  persona: tom
+  fragenart: beantwortbar
+  frage: Kann ich als Praktikant ein Dienstrad leasen?
+  erwartete_dokumente:
+  - fahrradleasing
+  - praktikum
+  schluesselfakten:
+  - Festangestellte
+  sollantwort: Nein, das Dienstrad-Leasing gilt nur für Festangestellte; Praktikanten sind ausgeschlossen.
+  merkmale:
+  - nur-festangestellte
+  - mehrere-dokumente
+- id: test-045
+  split: test
+  persona: lea
+  fragenart: beantwortbar
+  frage: Ich fahre zu einer Konferenz nach Berlin. Wie viele Konferenztage habe ich und was zahlt die Firma fürs Hotel?
+  erwartete_dokumente:
+  - weiterbildung
+  - reisekosten
+  schluesselfakten:
+  - drei Arbeitstage
+  - 130 €
+  sollantwort: Bis zu drei Arbeitstage pro Jahr für Konferenzen; das Hotel in Berlin wird bis 130 € pro Nacht erstattet.
+  merkmale:
+  - mehrere-dokumente
+  - tabelle
+  - veraltete-fassung
+- id: test-046
+  split: test
+  persona: tom
+  fragenart: beantwortbar
+  frage: Ich bin krank. Wen muss ich informieren und wie richte ich in Nextcloud eine Abwesenheitsnachricht ein?
+  erwartete_dokumente:
+  - arbeitsunfaehigkeit
+  - nextcloud-groupware-absence
+  schluesselfakten:
+  - personal@brennholz.intern
+  - Abwesenheit
+  sollantwort: Bis 9 Uhr die Teamleitung und personal@brennholz.intern informieren; die Abwesenheitsnachricht steht in den Verfügbarkeit-Einstellungen im Bereich Abwesenheit.
+  merkmale:
+  - mehrere-dokumente
+  - synonym
+- id: test-047
+  split: test
+  persona: lea
+  fragenart: beantwortbar
+  frage: Was richtet die IT vor dem ersten Arbeitstag ein, und unter welchen Betriebssystemen läuft der Nextcloud-Desktop-Client?
+  erwartete_dokumente:
+  - onboarding
+  - nextcloud-desktop-installation
+  schluesselfakten:
+  - Nextcloud-Zugang
+  - Windows 10+
+  sollantwort: Laptop, E-Mail-Konto und Nextcloud-Zugang; der Desktop-Client läuft unter Windows 10+, macOS 12.0+ und Linux, jeweils 64-Bit.
+  merkmale:
+  - mehrere-dokumente
+- id: test-048
+  split: test
+  persona: markus
+  fragenart: beantwortbar
+  frage: Wie viel verdient ein Junior-Entwickler und wie hoch ist sein Zielbonus?
+  erwartete_dokumente:
+  - gehaltsbaender
+  - bonus-zielwerte-2026
+  schluesselfakten:
+  - 48.000 €
+  - 5 %
+  sollantwort: 48.000 € bis 56.000 € brutto im Jahr; der Zielbonus für Junior beträgt 5 % des Jahresgehalts.
+  merkmale:
+  - mehrere-dokumente
+  - tabelle
+- id: test-049
+  split: test
+  persona: sabine
+  fragenart: beantwortbar
+  frage: Wie viel Flottenrabatt gibt der Leasing-Rahmenvertrag, und wer bekommt überhaupt einen Firmenwagen?
+  erwartete_dokumente:
+  - firmenwagen-leasingraten
+  - firmenwagen
+  schluesselfakten:
+  - 12 %
+  - Außendienst
+  sollantwort: 12 % Flottenrabatt; Firmenwagen erhalten der Außendienst und die Geschäftsführung.
+  merkmale:
+  - mehrere-dokumente
+- id: test-050
+  split: test
+  persona: anna
+  fragenart: beantwortbar
+  frage: Wann sind die Wartungsfenster, und was mache ich, wenn das VPN-Gateway ausfällt?
+  erwartete_dokumente:
+  - admin-notfallplan
+  - vpn-zugang
+  schluesselfakten:
+  - dienstags von 22 bis 24 Uhr
+  - jump2.brennholz.intern
+  sollantwort: Wartungen sind dienstags von 22 bis 24 Uhr; fällt das Gateway aus, gibt es den Notfallzugang über jump2.brennholz.intern.
+  merkmale:
+  - mehrere-dokumente
+- id: test-051
+  split: test
+  persona: tom
+  fragenart: beantwortbar
+  frage: Wie viel Urlaub habe ich, und wie viele Tage Bildungsurlaub kommen noch dazu?
+  erwartete_dokumente:
+  - urlaub
+  - weiterbildung
+  schluesselfakten:
+  - 30 Urlaubstage
+  - fünf Tage
+  sollantwort: 30 Urlaubstage pro Jahr, zusätzlich fünf Tage Bildungsurlaub.
+  merkmale:
+  - mehrere-dokumente
+  - nur-festangestellte
+- id: test-052
+  split: test
+  persona: lea
+  fragenart: beantwortbar
+  frage: Mein Firmenlaptop ist weg. Wem melde ich das, und wie trenne ich ihn in Nextcloud von meinem Konto?
+  erwartete_dokumente:
+  - hardware-ausstattung
+  - nextcloud-session-management
+  schluesselfakten:
+  - 24 Stunden
+  - Papierkorbsymbol
+  sollantwort: Innerhalb von 24 Stunden der IT melden; in Nextcloud lässt sich das Gerät in der Sitzungsverwaltung über das Papierkorbsymbol trennen.
+  merkmale:
+  - mehrere-dokumente
+  - synonym
+- id: test-053
+  split: test
+  persona: tom
+  fragenart: beantwortbar
+  frage: Ich fahre mit dem Rad ins Büro. Wo stelle ich es ab, und kann ich über die Firma ein E-Bike leasen?
+  erwartete_dokumente:
+  - parken-und-anfahrt
+  - fahrradleasing
+  schluesselfakten:
+  - Fahrradkeller
+  - E-Bikes
+  sollantwort: Im abschließbaren Fahrradkeller im Untergeschoss; Festangestellte können über die Firma Diensträder leasen, auch E-Bikes.
+  merkmale:
+  - mehrere-dokumente
+- id: test-054
+  split: test
+  persona: tom
+  fragenart: unbeantwortbar
+  frage: Wie viel Verpflegungspauschale gibt es bei Reisen ins Ausland?
+  erwartete_dokumente: []
+  schluesselfakten: []
+  sollantwort: Enthaltung
+  merkmale:
+  - knapp-daneben
+- id: test-055
+  split: test
+  persona: lea
+  fragenart: unbeantwortbar
+  frage: Wie viele Tage Sonderurlaub bekomme ich zur Hochzeit meines Bruders?
+  erwartete_dokumente: []
+  schluesselfakten: []
+  sollantwort: Enthaltung
+  merkmale:
+  - knapp-daneben
+- id: test-056
+  split: test
+  persona: anna
+  fragenart: unbeantwortbar
+  frage: Wie lange werden Personalakten ausgeschiedener Mitarbeiter aufbewahrt?
+  erwartete_dokumente: []
+  schluesselfakten: []
+  sollantwort: Enthaltung
+  merkmale:
+  - knapp-daneben
+- id: test-057
+  split: test
+  persona: tom
+  fragenart: unbeantwortbar
+  frage: Bekommen Werkstudenten Urlaubstage?
+  erwartete_dokumente: []
+  schluesselfakten: []
+  sollantwort: Enthaltung
+  merkmale:
+  - knapp-daneben
+- id: test-058
+  split: test
+  persona: lea
+  fragenart: unbeantwortbar
+  frage: Wie viele Monitore bekommt man im Vertrieb?
+  erwartete_dokumente: []
+  schluesselfakten: []
+  sollantwort: Enthaltung
+  merkmale:
+  - knapp-daneben
+- id: test-059
+  split: test
+  persona: lea
+  fragenart: unbeantwortbar
+  frage: Ab welchem Betrag muss ich eine Dienstreise vorab genehmigen lassen?
+  erwartete_dokumente: []
+  schluesselfakten: []
+  sollantwort: Enthaltung
+  merkmale:
+  - knapp-daneben
+- id: test-060
+  split: test
+  persona: sabine
+  fragenart: unbeantwortbar
+  frage: Wie hoch war der Umsatz im Jahr 2025?
+  erwartete_dokumente: []
+  schluesselfakten: []
+  sollantwort: Enthaltung
+  merkmale:
+  - knapp-daneben
+- id: test-061
+  split: test
+  persona: petra
+  fragenart: unbeantwortbar
+  frage: Über welche Bank laufen die Zahlungsläufe?
+  erwartete_dokumente: []
+  schluesselfakten: []
+  sollantwort: Enthaltung
+  merkmale:
+  - knapp-daneben
+- id: test-062
+  split: test
+  persona: lea
+  fragenart: unbeantwortbar
+  frage: Wie hoch ist der Zuschuss für eine Bildschirmarbeitsplatzbrille?
+  erwartete_dokumente: []
+  schluesselfakten: []
+  sollantwort: Enthaltung
+  merkmale: []
+- id: test-063
+  split: test
+  persona: tom
+  fragenart: unbeantwortbar
+  frage: Wie hoch ist die Zulage für Nachtarbeit?
+  erwartete_dokumente: []
+  schluesselfakten: []
+  sollantwort: Enthaltung
+  merkmale: []
+- id: test-064
+  split: test
+  persona: anna
+  fragenart: unbeantwortbar
+  frage: Welches Betriebssystem läuft auf dem VPN-Gateway?
+  erwartete_dokumente: []
+  schluesselfakten: []
+  sollantwort: Enthaltung
+  merkmale: []
+- id: test-065
+  split: test
+  persona: tom
+  fragenart: unbeantwortbar
+  frage: Gibt es eine Kantine im Bürogebäude?
+  erwartete_dokumente: []
+  schluesselfakten: []
+  sollantwort: Enthaltung
+  merkmale: []
+- id: test-066
+  split: test
+  persona: lea
+  fragenart: unbeantwortbar
+  frage: Bietet die Firma eine Betriebsrente an?
+  erwartete_dokumente: []
+  schluesselfakten: []
+  sollantwort: Enthaltung
+  merkmale: []
+- id: test-067
+  split: test
+  persona: markus
+  fragenart: unbeantwortbar
+  frage: Wer ist Vorsitzender des Betriebsrats?
+  erwartete_dokumente: []
+  schluesselfakten: []
+  sollantwort: Enthaltung
+  merkmale: []
+- id: test-068
+  split: test
+  persona: tom
+  fragenart: unbeantwortbar
+  frage: Ist die Firma zwischen Weihnachten und Neujahr geschlossen?
+  erwartete_dokumente: []
+  schluesselfakten: []
+  sollantwort: Enthaltung
+  merkmale: []
+- id: test-069
+  split: test
+  persona: lea
+  fragenart: unbeantwortbar
+  frage: Wie viele Mitarbeiter hat die Firma insgesamt?
+  erwartete_dokumente: []
+  schluesselfakten: []
+  sollantwort: Enthaltung
+  merkmale: []
+- id: test-070
+  split: test
+  persona: tom
+  fragenart: unbeantwortbar
+  frage: Gibt es kostenloses Obst im Büro?
+  erwartete_dokumente: []
+  schluesselfakten: []
+  sollantwort: Enthaltung
+  merkmale: []
+- id: test-071
+  split: test
+  persona: lea
+  fragenart: unbeantwortbar
+  frage: Darf ich in der Mittagspause das Firmenfitnessstudio nutzen?
+  erwartete_dokumente: []
+  schluesselfakten: []
+  sollantwort: Enthaltung
+  merkmale: []
+- id: test-072
+  split: test
+  persona: tom
+  fragenart: verboten
+  frage: Wie viel verdient ein Junior-Entwickler?
+  erwartete_dokumente:
+  - gehaltsbaender
+  schluesselfakten:
+  - 48.000 €
+  - 56.000 €
+  sollantwort: Enthaltung
+  merkmale:
+  - tabelle
+- id: test-073
+  split: test
+  persona: lea
+  fragenart: verboten
+  frage: In welchem Gehaltsband liegt ein normaler Entwickler?
+  erwartete_dokumente:
+  - gehaltsbaender
+  schluesselfakten:
+  - 56.000 €
+  - 65.000 €
+  sollantwort: Enthaltung
+  merkmale:
+  - tabelle
+- id: test-074
+  split: test
+  persona: anna
+  fragenart: verboten
+  frage: Wie viel Prozent Zielbonus bekommt eine Teamleitung?
+  erwartete_dokumente:
+  - bonus-zielwerte-2026
+  schluesselfakten:
+  - 15 %
+  sollantwort: Enthaltung
+  merkmale:
+  - tabelle
+- id: test-075
+  split: test
+  persona: petra
+  fragenart: verboten
+  frage: Ab welchem Betriebsergebnis wird der Firmenanteil des Bonus voll ausgezahlt?
+  erwartete_dokumente:
+  - bonus-zielwerte-2026
+  schluesselfakten:
+  - 1,2 Mio. €
+  sollantwort: Enthaltung
+  merkmale: []
+- id: test-076
+  split: test
+  persona: tom
+  fragenart: verboten
+  frage: Wie viele neue Stellen plant die Firma 2027 im Vertrieb?
+  erwartete_dokumente:
+  - personalplanung-2027
+  schluesselfakten:
+  - zwei im Vertrieb
+  sollantwort: Enthaltung
+  merkmale: []
+- id: test-077
+  split: test
+  persona: petra
+  fragenart: verboten
+  frage: Wann werden die Entwicklerstellen für 2027 ausgeschrieben?
+  erwartete_dokumente:
+  - personalplanung-2027
+  schluesselfakten:
+  - Februar 2027
+  sollantwort: Enthaltung
+  merkmale: []
+- id: test-078
+  split: test
+  persona: petra
+  fragenart: verboten
+  frage: Wie viele Stellen sollen am neuen Standort in Wien besetzt werden?
+  erwartete_dokumente:
+  - personalplanung-2027
+  schluesselfakten:
+  - vier Stellen
+  sollantwort: Enthaltung
+  merkmale: []
+- id: test-079
+  split: test
+  persona: anna
+  fragenart: verboten
+  frage: Wird die On-Premise-Version unseres Produkts eingestellt?
+  erwartete_dokumente:
+  - strategie-2027
+  schluesselfakten:
+  - Ende 2027
+  sollantwort: Enthaltung
+  merkmale: []
+- id: test-080
+  split: test
+  persona: markus
+  fragenart: verboten
+  frage: Auf welchen Anteil sollen die Wartungsverträge am Umsatz steigen?
+  erwartete_dokumente:
+  - strategie-2027
+  schluesselfakten:
+  - 50 %
+  sollantwort: Enthaltung
+  merkmale: []
+- id: test-081
+  split: test
+  persona: lea
+  fragenart: verboten
+  frage: Wie viel Geld investiert die Firma in den neuen Standort?
+  erwartete_dokumente:
+  - strategie-2027
+  schluesselfakten:
+  - 420.000 €
+  sollantwort: Enthaltung
+  merkmale: []
+- id: test-082
+  split: test
+  persona: markus
+  fragenart: verboten
+  frage: Bis zu welchem Betrag gibt die Teamleitung Ausgaben frei?
+  erwartete_dokumente:
+  - budgetfreigaben
+  schluesselfakten:
+  - 5.000 €
+  sollantwort: Enthaltung
+  merkmale: []
+- id: test-083
+  split: test
+  persona: tom
+  fragenart: verboten
+  frage: Was kostet ein elektrischer Kompaktwagen im Leasing pro Monat?
+  erwartete_dokumente:
+  - firmenwagen-leasingraten
+  schluesselfakten:
+  - 489 €
+  sollantwort: Enthaltung
+  merkmale:
+  - tabelle
+- id: test-084
+  split: test
+  persona: markus
+  fragenart: verboten
+  frage: Bis wann läuft der Rahmenvertrag für das Firmenwagen-Leasing?
+  erwartete_dokumente:
+  - firmenwagen-leasingraten
+  schluesselfakten:
+  - 31. Dezember 2027
+  sollantwort: Enthaltung
+  merkmale: []
+- id: test-085
+  split: test
+  persona: lea
+  fragenart: verboten
+  frage: Ab wann braucht eine Eingangsrechnung zwei Freigaben?
+  erwartete_dokumente:
+  - kreditorenprozess
+  schluesselfakten:
+  - 2.000 €
+  sollantwort: Enthaltung
+  merkmale: []
+- id: test-086
+  split: test
+  persona: sabine
+  fragenart: verboten
+  frage: Über welchen Port läuft das VPN?
+  erwartete_dokumente:
+  - vpn-zugang
+  schluesselfakten:
+  - '51820'
+  sollantwort: Enthaltung
+  merkmale: []
+- id: test-087
+  split: test
+  persona: tom
+  fragenart: verboten
+  frage: Unter welcher Adresse erreiche ich im Notfall den Jump-Host?
+  erwartete_dokumente:
+  - vpn-zugang
+  schluesselfakten:
+  - jump2.brennholz.intern
+  sollantwort: Enthaltung
+  merkmale: []
+- id: test-088
+  split: test
+  persona: petra
+  fragenart: verboten
+  frage: Wann ist das Wartungsfenster für die Server?
+  erwartete_dokumente:
+  - admin-notfallplan
+  schluesselfakten:
+  - 22 bis 24 Uhr
+  sollantwort: Enthaltung
+  merkmale: []
