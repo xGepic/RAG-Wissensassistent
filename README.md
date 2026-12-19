@@ -79,6 +79,8 @@ Ollama__Chat=<chat-modell> dotnet run --project src/Wissensassistent.Api
 
 ## Korpus und Lizenz
 
+- **Code:** [MIT](LICENSE). Gilt nicht für den Korpus, siehe unten.
+
 - **Richtlinien:** 26 synthetische Richtlinien der fiktiven Firma, in [korpus/richtlinien](korpus/richtlinien), mit LLM-Hilfe entworfen.
 - **Nextcloud-Benutzerhandbuch** (deutsch), in [korpus/nextcloud](korpus/nextcloud):
   - Urheber: Nextcloud GmbH und die Nextcloud-Mitwirkenden.
