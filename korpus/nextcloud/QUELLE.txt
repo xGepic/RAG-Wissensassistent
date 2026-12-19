@@ -1,0 +1,12 @@
+Nextcloud-Benutzerhandbuch (deutsch), importiert mit tools/nextcloud-import.sh
+
+Quelle:  https://github.com/nextcloud/documentation (Zweig stable35, Commit 71122782988b7ab265a15e6050b8f725e90d8b99 vom 2026-12-18)
+Urheber: Nextcloud GmbH und Nextcloud-Mitwirkende; deutsche Übersetzung durch die Nextcloud-Community (Transifex)
+Lizenz:  Creative Commons Namensnennung 3.0 Unported (CC BY 3.0), https://creativecommons.org/licenses/by/3.0/
+Änderungen: aus RST und Übersetzungsdateien per Sphinx in Markdown umgewandelt, Bilder entfernt,
+            Frontmatter (ID, Titel, Gruppen, Gültig-ab) ergänzt, Seiten ohne nennenswerten Text weggelassen.
+
+Seiten mit eigener Lizenzangabe (SPDX) statt CC BY 3.0:
+talk/call_from_anywhere.md: CC-BY-4.0
+talk/conversation_organization.md: CC-BY-4.0
+talk/conversation_presets.md: CC-BY-4.0

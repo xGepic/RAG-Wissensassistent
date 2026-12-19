@@ -7,7 +7,7 @@ namespace Wissensassistent.Tests;
 /// Ersetzt Ollama in Tests: deterministische Bag-of-Words-Embeddings, Chat-Antwort vom Test vorgegeben.
 public sealed partial class FakeLlm(Func<string, string>? chat = null) : ILlm
 {
-    private const int Dimensionen = 64;
+    private const int Dimensionen = 512;
 
     public string EmbeddingModell => "fake";
 
