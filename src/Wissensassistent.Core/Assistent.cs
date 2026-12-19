@@ -1,5 +1,6 @@
 using System.Text;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 
 namespace Wissensassistent.Core;
 
@@ -8,7 +9,7 @@ public sealed record Quellenangabe(string DokumentId, string ChunkId);
 /// Text mit Verweismarken, Quellenangaben, Enthaltung ja/nein, "ungültig verworfen" und die abgerufenen Treffer (für die Eval).
 public sealed record Antwort(string Text, IReadOnlyList<Quellenangabe> Quellen, bool Enthaltung, bool Ungueltig, IReadOnlyList<Treffer> Treffer);
 
-public sealed class Assistent(Suche suche, ILlm llm, int k = 5)
+public sealed partial class Assistent(Suche suche, ILlm llm, int k = 5)
 {
     /// Fester Text des Systems, wortgleich für unbeantwortbare und verbotene Fragen (ADR 0001). Nie vom LLM formuliert.
     public const string Enthaltungstext = "Dazu habe ich in den Dokumenten, die dir zur Verfügung stehen, keine Antwort gefunden.";
@@ -44,7 +45,8 @@ public sealed class Assistent(Suche suche, ILlm llm, int k = 5)
         public sealed record Gueltig(string Text, IReadOnlyList<string> Quellen) : Ergebnis;
     }
 
-    /// Harte Prüfung (Spec): kaputtes JSON oder ein Zitat außerhalb des Retrievals macht die Antwort ungültig.
+    /// Harte Prüfung (Spec): kaputtes JSON oder eine Quellenangabe außerhalb des Retrievals macht die Antwort ungültig,
+    /// auch als Verweismarke im Antworttext.
     private static Ergebnis Pruefe(string roh, IReadOnlyDictionary<string, Treffer> abgerufen)
     {
         JsonDocument doc;
@@ -69,9 +71,14 @@ public sealed class Assistent(Suche suche, ILlm llm, int k = 5)
             if (q.ValueKind != JsonValueKind.String || !abgerufen.ContainsKey(q.GetString()!)) return new Ergebnis.Ungueltig();
             if (!ids.Contains(q.GetString()!)) ids.Add(q.GetString()!);
         }
+        if (Verweismarke().Matches(antwort.GetString()!).Any(m => !abgerufen.ContainsKey(m.Groups[1].Value)))
+            return new Ergebnis.Ungueltig();
         // Jede Antwort muss belegt sein.
         return ids.Count == 0 ? new Ergebnis.Ungueltig() : new Ergebnis.Gueltig(antwort.GetString()!, ids);
     }
+
+    [GeneratedRegex(@"\[([^\[\]\s]+#\d+)\]")]
+    private static partial Regex Verweismarke();
 
     private static string Prompt(IReadOnlyList<Treffer> treffer, string frage)
     {

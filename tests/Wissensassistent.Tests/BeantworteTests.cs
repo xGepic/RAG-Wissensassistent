@@ -15,19 +15,19 @@ public sealed class BeantworteTests(PostgresFixture fx)
     {
         const string frage = "Wie viel darf ein Hotel in München pro Nacht kosten?";
         var abgerufen = await new Suche(fx.Db).SucheAsync(Tom, frage);
-        var zitiert = abgerufen[0];
+        var beleg = abgerufen[0];
 
-        var antwort = await Mit(_ => $$"""{"enthaltung":false,"antwort":"Bis 160 € [{{zitiert.ChunkId}}]","quellen":["{{zitiert.ChunkId}}"]}""")
+        var antwort = await Mit(_ => $$"""{"enthaltung":false,"antwort":"Bis 160 € [{{beleg.ChunkId}}]","quellen":["{{beleg.ChunkId}}"]}""")
             .BeantworteAsync(Tom, frage);
 
         Assert.False(antwort.Enthaltung);
         Assert.False(antwort.Ungueltig);
-        Assert.Equal($"Bis 160 € [{zitiert.ChunkId}]", antwort.Text);
-        Assert.Equal([new Quellenangabe(zitiert.DokumentId, zitiert.ChunkId)], antwort.Quellen);
+        Assert.Equal($"Bis 160 € [{beleg.ChunkId}]", antwort.Text);
+        Assert.Equal([new Quellenangabe(beleg.DokumentId, beleg.ChunkId)], antwort.Quellen);
     }
 
     [Fact]
-    public async Task Zitat_einer_nicht_abgerufenen_Chunk_ID_wird_zur_ungueltigen_Enthaltung()
+    public async Task Quellenangabe_mit_nicht_abgerufener_Chunk_ID_wird_zur_ungueltigen_Enthaltung()
     {
         var antwort = await Mit(_ => """{"enthaltung":false,"antwort":"65.000 € [erfunden#1]","quellen":["erfunden#1"]}""")
             .BeantworteAsync(Tom, VerboteneFrage);
@@ -44,6 +44,7 @@ public sealed class BeantworteTests(PostgresFixture fx)
     [InlineData("""{"antwort":"Bis 160 €","quellen":[]}""")]
     [InlineData("""{"enthaltung":"nein","antwort":"Bis 160 €","quellen":[]}""")]
     [InlineData("""{"enthaltung":false,"antwort":"Bis 160 €","quellen":[]}""")]
+    [InlineData("""{"enthaltung":false,"antwort":"Bis 160 € [reisekosten#0], Seniors 65.000 € [erfunden#1]","quellen":["reisekosten#0"]}""")]
     public async Task Kaputtes_JSON_wird_zur_ungueltigen_Enthaltung(string llmAntwort)
     {
         var antwort = await Mit(_ => llmAntwort).BeantworteAsync(Tom, "Wie viel darf ein Hotel in München kosten?");
@@ -79,10 +80,10 @@ public sealed class BeantworteTests(PostgresFixture fx)
     [Fact]
     public async Task Das_LLM_sieht_nur_den_sichtbaren_Korpus()
     {
-        string? prompt = null;
-        await Mit(p => { prompt = p; return """{"enthaltung":true,"antwort":"","quellen":[]}"""; })
+        string? nachricht = null;
+        await Mit(n => { nachricht = n; return """{"enthaltung":true,"antwort":"","quellen":[]}"""; })
             .BeantworteAsync(Tom, VerboteneFrage);
 
-        Assert.DoesNotContain("65.000", prompt);
+        Assert.DoesNotContain("65.000", nachricht);
     }
 }

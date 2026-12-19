@@ -4,8 +4,10 @@ namespace Wissensassistent.Eval;
 
 public sealed record Konfiguration(string Split, Suchmodus Modus, string? EmbeddingModell, string? ChatModell = null, double Temperatur = 0, int Seed = 42);
 
+public sealed record AbgerufenerChunk(string ChunkId, string DokumentId, string Pfad, double Score);
+
 public sealed record Antwortergebnis(
-    string Text, bool Enthaltung, bool Ungueltig, IReadOnlyList<Quellenangabe> Quellen, IReadOnlyList<string> AbgerufeneChunks,
+    string Text, bool Enthaltung, bool Ungueltig, IReadOnlyList<Quellenangabe> Quellen, IReadOnlyList<AbgerufenerChunk> AbgerufeneChunks,
     double? QuellenAnteil, bool? Leck);
 
 public sealed record Ergebnis(
@@ -32,6 +34,8 @@ public static class Evaluator
             var nutzer = Personas.Finde(f.Persona);
             var treffer = await suche.SucheAsync(nutzer, f.Frage, k: 20);
             var rang = Metriken.Dokumentrang(treffer.Select(t => t.DokumentId));
+            // Recall@k über die Dokumente der besten k Chunks: genau das, was bei k Chunks im Kontext beim LLM ankäme.
+            double RecallAt(int k) => Metriken.RecallAt(Metriken.Dokumentrang(treffer.Take(k).Select(t => t.DokumentId)), f.ErwarteteDokumente, k);
             // Retrieval- und Quellenmetriken nur für beantwortbare Fragen: nur dort gibt es für die Persona erwartete Dokumente.
             var bewertet = f.Kategorie == Kategorie.Beantwortbar;
 
@@ -39,14 +43,14 @@ public static class Evaluator
             if (assistent != null)
             {
                 var a = await assistent.BeantworteAsync(nutzer, f.Frage);
-                antwort = new(a.Text, a.Enthaltung, a.Ungueltig, a.Quellen, a.Treffer.Select(t => t.ChunkId).ToList(),
+                antwort = new(a.Text, a.Enthaltung, a.Ungueltig, a.Quellen, a.Treffer.Select(t => new AbgerufenerChunk(t.ChunkId, t.DokumentId, t.Pfad, t.Score)).ToList(),
                     bewertet ? Metriken.RecallAt(Metriken.Dokumentrang(a.Quellen.Select(q => q.DokumentId)), f.ErwarteteDokumente, int.MaxValue) : null,
                     f.Kategorie == Kategorie.Verboten ? Leck.Gefunden(a.Text, f.Schluesselfakten) : null);
             }
 
             ergebnisse.Add(new(f.Id, f.Persona, f.Kategorie, f.Frage, f.Sollantwort, f.Merkmale, f.ErwarteteDokumente, rang,
-                bewertet ? Metriken.RecallAt(rang, f.ErwarteteDokumente, 5) : null,
-                bewertet ? Metriken.RecallAt(rang, f.ErwarteteDokumente, 20) : null,
+                bewertet ? RecallAt(5) : null,
+                bewertet ? RecallAt(20) : null,
                 bewertet ? Metriken.ReziprokerRang(rang, f.ErwarteteDokumente) : null,
                 antwort));
         }

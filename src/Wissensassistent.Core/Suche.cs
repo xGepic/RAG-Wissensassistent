@@ -32,6 +32,7 @@ public sealed class Suche
         };
     }
 
+    // "BM25" heißt der Modus wie in der Spec; gerankt wird mit Postgres ts_rank_cd (Cover Density), nicht mit echtem BM25.
     private Task<List<Treffer>> Bm25Async(string[] gruppen, string frage, int k) => LeseAsync("""
         with q as (select replace(plainto_tsquery('german', $1)::text, '&', '|')::tsquery as q)
         select c.id, c.dokument_id, c.titel, c.pfad, c.text, c.gueltig_ab, ts_rank_cd(c.tsv, q.q)::float8
