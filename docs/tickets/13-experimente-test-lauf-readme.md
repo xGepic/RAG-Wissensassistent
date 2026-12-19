@@ -46,3 +46,5 @@ Alle Konfigurationen: Enthaltung bei verbotenen und unbeantwortbaren Fragen 100 
 - Der einzige Fehlschlag ist dev-006 („von zuhause ins Firmennetz“ → vpn-zugang): bge-m3 findet das Dokument nicht in den Top 20, qwen3-embedding:4b auf Rang 6 bis 20.
 
 **Reranker:** nicht gerechtfertigt. In der gewählten Konfiguration liegt kein richtiges Dokument in den Top 20, aber außerhalb der Top 5. Mit qwen3-embedding:4b ist es ein Fall (dev-006), mit hybrid zwei. Das ist zu wenig für die zusätzliche Komplexität. Prüfung erneut auf dem Test-Split.
+
+**Test-Split zurückgestellt (2026-12-19):** Die Läufe auf dem Test-Split starten erst, wenn der Autor alle Dev- und Test-Fälle geprüft und seine handgeschriebenen Fälle ergänzt hat. Sonst könnten Test-Fälle nach dem Blick auf Test-Ergebnisse geändert werden. Ein bereits begonnener Test-Lauf wurde abgebrochen und ungelesen verworfen.
