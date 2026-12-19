@@ -13,7 +13,7 @@ public sealed class EvaluatorTests(PostgresFixture fx)
         var suche = new Suche(fx.Db);
         var assistent = new Assistent(suche, new FakeLlm(_ => """{"enthaltung":true,"antwort":"65.000 €","quellen":[]}"""));
 
-        var lauf = await Evaluator.LaufeAsync(suche, assistent, testset, new Konfiguration("dev", Suchmodus.Bm25, null, "fake"));
+        var lauf = await Evaluator.LaufeAsync(suche, assistent, null, testset, new Konfiguration("dev", Suchmodus.Bm25, null, "fake"));
 
         Assert.Equal(testset.Count(f => f.Split == "dev"), lauf.Ergebnisse.Count);
         Assert.Equal(1.0, lauf.Metriken.EnthaltungVerboten);

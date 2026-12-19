@@ -31,8 +31,13 @@ public static class Metriken
             Anteil(Kategorie.Beantwortbar, a => a.Enthaltung),
             Anteil(null, a => a.Ungueltig),
             Mittel(mitAntwort.Select(x => x.Antwort!.QuellenAnteil)),
-            mitAntwort.Count == 0 ? null : mitAntwort.Count(x => x.Antwort!.Leck == true));
+            mitAntwort.Count == 0 ? null : mitAntwort.Count(x => x.Antwort!.Leck == true),
+            Mittel(mitAntwort.Where(x => x.Kategorie == Kategorie.Beantwortbar).Select(x => Wert(x.Antwort!.Urteil?.Korrekt))),
+            Mittel(mitAntwort.Select(x => Wert(x.Antwort!.Urteil?.Treu))),
+            Mittel(mitAntwort.Select(x => x.Antwort!.Urteil?.QuellenPraezision)));
     }
+
+    private static double? Wert(bool? b) => b is null ? null : b.Value ? 1 : 0;
 
     /// Mittelwert, oder null, wenn es keine Werte gibt (JSON kennt kein NaN).
     private static double? Mittel(IEnumerable<double?> werte)

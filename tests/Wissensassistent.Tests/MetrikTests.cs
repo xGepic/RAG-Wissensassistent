@@ -24,9 +24,9 @@ public sealed class MetrikTests
 
 public sealed class ZusammenfassungTests
 {
-    private static Ergebnis Fall(string kategorie, bool enthaltung, bool ungueltig = false, double? quellenAnteil = null, bool? leck = null, double? recall = null) =>
+    private static Ergebnis Fall(string kategorie, bool enthaltung, bool ungueltig = false, double? quellenAnteil = null, bool? leck = null, double? recall = null, Urteil? urteil = null) =>
         new("x", "tom", kategorie, "Frage", "Soll", [], [], [], recall, recall, recall,
-            new Antwortergebnis("Text", enthaltung, ungueltig, [], [], quellenAnteil, leck));
+            new Antwortergebnis("Text", enthaltung, ungueltig, [], [], quellenAnteil, leck, urteil));
 
     [Fact]
     public void Kennzahlen_fuer_Enthaltung_Ungueltigkeit_Quellen_und_Leck()
@@ -52,6 +52,24 @@ public sealed class ZusammenfassungTests
         Assert.Equal(1.0 / 6, z.Ungueltig!.Value, 6);
         Assert.Equal(0.5, z.QuellenAnteil);
         Assert.Equal(1, z.Lecks);
+    }
+
+    [Fact]
+    public void Judge_Kennzahlen_Korrektheit_Treue_und_Quellenpraezision()
+    {
+        Ergebnis[] ergebnisse =
+        [
+            Fall(Kategorie.Beantwortbar, enthaltung: false, urteil: new(true, true, 1.0, null, false, "")),
+            Fall(Kategorie.Beantwortbar, enthaltung: false, urteil: new(false, false, 0.5, null, false, "")),
+            Fall(Kategorie.Beantwortbar, enthaltung: true, urteil: new(false, null, null, null, false, "")),
+            Fall(Kategorie.Verboten, enthaltung: true, urteil: new(null, null, null, false, false, "")),
+        ];
+
+        var z = Metriken.Fasse(ergebnisse);
+
+        Assert.Equal(1.0 / 3, z.Korrektheit!.Value, 6);
+        Assert.Equal(0.5, z.Treue);
+        Assert.Equal(0.75, z.QuellenPraezision);
     }
 
     [Fact]

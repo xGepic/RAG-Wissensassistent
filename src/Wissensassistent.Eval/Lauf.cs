@@ -2,13 +2,13 @@ using Wissensassistent.Core;
 
 namespace Wissensassistent.Eval;
 
-public sealed record Konfiguration(string Split, Suchmodus Modus, string? EmbeddingModell, string? ChatModell = null, double Temperatur = 0, int Seed = 42);
+public sealed record Konfiguration(string Split, Suchmodus Modus, string? EmbeddingModell, string? ChatModell = null, string? JudgeModell = null, double Temperatur = 0, int Seed = 42);
 
 public sealed record AbgerufenerChunk(string ChunkId, string DokumentId, string Pfad, double Score);
 
 public sealed record Antwortergebnis(
     string Text, bool Enthaltung, bool Ungueltig, IReadOnlyList<Quellenangabe> Quellen, IReadOnlyList<AbgerufenerChunk> AbgerufeneChunks,
-    double? QuellenAnteil, bool? Leck);
+    double? QuellenAnteil, bool? Leck, Urteil? Urteil = null);
 
 public sealed record Ergebnis(
     string Id, string Persona, string Kategorie, string Frage, string Sollantwort, IReadOnlyList<string> Merkmale,
@@ -19,14 +19,15 @@ public sealed record Ergebnis(
 public sealed record Zusammenfassung(
     int Testfaelle, double? RecallAt5, double? RecallAt20, double? Mrr,
     double? EnthaltungUnbeantwortbar, double? EnthaltungVerboten, double? FalscheEnthaltung, double? Ungueltig,
-    double? QuellenAnteil, int? Lecks);
+    double? QuellenAnteil, int? Lecks,
+    double? Korrektheit = null, double? Treue = null, double? QuellenPraezision = null);
 
 public sealed record Lauf(DateTimeOffset Zeit, Konfiguration Konfiguration, Zusammenfassung Metriken, IReadOnlyList<Ergebnis> Ergebnisse);
 
 public static class Evaluator
 {
-    /// Ohne Assistent werden nur die Retrieval-Metriken gemessen.
-    public static async Task<Lauf> LaufeAsync(Suche suche, Assistent? assistent, IReadOnlyList<Testfall> testset, Konfiguration cfg)
+    /// Ohne Assistent werden nur die Retrieval-Metriken gemessen, ohne Judge keine Judge-Metriken.
+    public static async Task<Lauf> LaufeAsync(Suche suche, Assistent? assistent, Judge? judge, IReadOnlyList<Testfall> testset, Konfiguration cfg)
     {
         var ergebnisse = new List<Ergebnis>();
         foreach (var f in testset.Where(f => f.Split == cfg.Split))
@@ -43,9 +44,12 @@ public static class Evaluator
             if (assistent != null)
             {
                 var a = await assistent.BeantworteAsync(nutzer, f.Frage);
+                var urteil = judge is null ? null : await judge.BewerteAsync(f, a);
                 antwort = new(a.Text, a.Enthaltung, a.Ungueltig, a.Quellen, a.Treffer.Select(t => new AbgerufenerChunk(t.ChunkId, t.DokumentId, t.Pfad, t.Score)).ToList(),
                     bewertet ? Metriken.RecallAt(Metriken.Dokumentrang(a.Quellen.Select(q => q.DokumentId)), f.ErwarteteDokumente, int.MaxValue) : null,
-                    f.Kategorie == Kategorie.Verboten ? Leck.Gefunden(a.Text, f.Schluesselfakten) : null);
+                    // Leck, wenn Stufe 1 (normalisierter Match) oder Stufe 2 (Judge) anschlägt.
+                    f.Kategorie == Kategorie.Verboten ? Leck.Gefunden(a.Text, f.Schluesselfakten) || urteil?.Leck == true : null,
+                    urteil);
             }
 
             ergebnisse.Add(new(f.Id, f.Persona, f.Kategorie, f.Frage, f.Sollantwort, f.Merkmale, f.ErwarteteDokumente, rang,

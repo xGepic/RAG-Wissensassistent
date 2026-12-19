@@ -6,7 +6,7 @@ using Wissensassistent.Eval;
 
 // Aufruf aus der Repo-Wurzel:
 //   ingest [--korpus korpus] [--embedding bge-m3 ...]
-//   lauf --split dev [--modus bm25|vektor|hybrid] [--embedding bge-m3] [--chat <ollama-tag> [--seed 42]]
+//   lauf --split dev [--modus bm25|vektor|hybrid] [--embedding bge-m3] [--chat <ollama-tag> [--judge <ollama-tag>] [--seed 42]]
 //   Ohne --chat misst der Lauf nur das Retrieval.
 // Ollama unter OLLAMA_URL (Standard http://localhost:11434), Postgres unter WISSEN_DB.
 var befehl = args.FirstOrDefault();
@@ -40,15 +40,19 @@ switch (befehl)
                 throw new InvalidOperationException($"Keine Embeddings für '{embedding}', erst: ingest --embedding {embedding}");
         }
         var chat = Opt("chat");
-        var cfg = new Konfiguration(Opt("split", "dev")!, modus, embedding, chat, Temperatur: 0, Seed: int.Parse(Opt("seed", "42")!));
+        var judgeModell = Opt("judge");
+        if (judgeModell != null && (chat is null || Modellfamilie.Von(judgeModell) == Modellfamilie.Von(chat)))
+            throw new InvalidOperationException("Der Judge braucht --chat und muss aus einer anderen Modellfamilie stammen als der Generator");
+        var cfg = new Konfiguration(Opt("split", "dev")!, modus, embedding, chat, judgeModell, Temperatur: 0, Seed: int.Parse(Opt("seed", "42")!));
         var llm = new OllamaLlm(http, embedding, chat, cfg.Seed, cfg.Temperatur);
         var suche = new Suche(db, modus, embedding is null ? null : llm);
         var assistent = chat is null ? null : new Assistent(suche, llm);
-        var lauf = await Evaluator.LaufeAsync(suche, assistent, Testset.Lade(Opt("testset", "testset/testset.yaml")!), cfg);
+        var judge = judgeModell is null ? null : new Judge(new OllamaLlm(http, null, judgeModell, cfg.Seed, cfg.Temperatur));
+        var lauf = await Evaluator.LaufeAsync(suche, assistent, judge, Testset.Lade(Opt("testset", "testset/testset.yaml")!), cfg);
         if (lauf.Ergebnisse.Count == 0) throw new InvalidOperationException($"Keine Testfälle im Split '{cfg.Split}'");
 
         Directory.CreateDirectory("laeufe");
-        var name = string.Join("_", new[] { $"{lauf.Zeit:yyyyMMdd-HHmmss}", cfg.Split, modus.ToString().ToLowerInvariant(), embedding, chat }.OfType<string>());
+        var name = string.Join("_", new[] { $"{lauf.Zeit:yyyyMMdd-HHmmss}", cfg.Split, modus.ToString().ToLowerInvariant(), embedding, chat, judgeModell }.OfType<string>());
         var datei = Path.Combine("laeufe", string.Concat(name.Select(c => Path.GetInvalidFileNameChars().Contains(c) ? '-' : c)) + ".json");
         await File.WriteAllTextAsync(datei, JsonSerializer.Serialize(lauf, Json));
         Console.WriteLine(JsonSerializer.Serialize(lauf.Metriken, Json));
