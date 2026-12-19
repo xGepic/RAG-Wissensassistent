@@ -4,7 +4,7 @@
 
 **Blocked by:** 08 (Testset Dev-Split), 10 (LLM-Judge), 11 (Report-Generator)
 
-**Status:** teilweise (Code fertig, Handbewertung braucht einen Dev-Lauf mit echtem Judge)
+**Status:** teilweise (Vorlage mit 32 Antworten liegt in `bewertungen/handbewertung.yaml`, die Handbewertung durch den Autor steht aus)
 
 - [x] Ein Agent bereitet ~30 Antworten aus Dev-Läufen zur Handbewertung vor (Frage, Antwort, Quellen, Sollantwort, Rubrik)
 - [ ] Die Handbewertungen liegen versioniert im Repo
@@ -16,3 +16,5 @@
 2. `handbewertung --lauf laeufe/<datei>.json` erzeugt `bewertungen/handbewertung.yaml` mit ~30 Antworten, Quellen und Rubrik. Das Judge-Urteil steht bewusst nicht darin. Eine vorhandene Datei wird nie überschrieben.
 3. In der Datei `korrekt` und `treu` ausfüllen und committen.
 4. `report` berechnet Übereinstimmung und Cohens κ.
+
+**Stand 2026-12-19:** Die Vorlage enthält 32 Antworten aus zwei Dev-Läufen mit gemma4:31b-it-q4_K_M als Judge: 16 von qwen3.6:27b und 16 von mistral-small3.2:24b, jeweils vektor/bge-m3. Ein einzelner Dev-Lauf liefert nur 16 inhaltliche Antworten, deshalb zwei Generatoren. Das prüft den Judge zugleich an zwei Modellfamilien. Der Report ordnet jede Bewertung über Lauf und Testfall zu.
