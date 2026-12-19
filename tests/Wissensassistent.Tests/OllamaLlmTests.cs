@@ -49,6 +49,8 @@ public sealed class OllamaLlmTests
         Assert.False((bool)stub.Anfrage["stream"]!);
         Assert.Equal(0, (double)stub.Anfrage["options"]!["temperature"]!);
         Assert.Equal(7, (int)stub.Anfrage["options"]!["seed"]!);
+        Assert.Equal(8192, (int)stub.Anfrage["options"]!["num_ctx"]!);
+        Assert.False((bool)stub.Anfrage["think"]!);
         Assert.NotNull(stub.Anfrage["format"]!["properties"]!["quellen"]);
         Assert.Equal("""{"enthaltung":true}""", inhalt);
     }

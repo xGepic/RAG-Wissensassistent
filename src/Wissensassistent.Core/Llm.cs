@@ -37,7 +37,9 @@ public sealed class OllamaLlm(HttpClient http, string? embeddingModell, string? 
             ["model"] = chatModell ?? throw new InvalidOperationException("Kein Chat-Modell konfiguriert"),
             ["stream"] = false,
             ["format"] = format.DeepClone(),
-            ["options"] = new JsonObject { ["temperature"] = temperatur, ["seed"] = seed },
+            ["think"] = false, // Denkphase aus: Der Judge schrieb sonst über 1.000 Token vor dem JSON
+            // Prompts haben unter 2.000 Token; ohne Grenze reserviert Ollama 32K Kontext, und der Judge passt nicht mehr ganz auf die GPU
+            ["options"] = new JsonObject { ["temperature"] = temperatur, ["seed"] = seed, ["num_ctx"] = 8192 },
             ["messages"] = new JsonArray(
                 new JsonObject { ["role"] = "system", ["content"] = system },
                 new JsonObject { ["role"] = "user", ["content"] = nachricht }),
