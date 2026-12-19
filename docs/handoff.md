@@ -5,7 +5,7 @@ Geschrieben am 2026-12-19 um 11:47 (Ortszeit). Alles hier war zu diesem Zeitpunk
 ## Projekt
 
 - **Ort:** `c:\Users\siman\source\repos\RAG Wissensassistent`
-- **Repo:** lokales Git, Branch `master`, kein Remote. Letzter Commit `9bdcb21`, Arbeitsverzeichnis sauber.
+- **Repo:** Git, Branch `master`, Remote `origin` auf GitHub (xGepic/RAG-Wissensassistent). Prüfe mit `git status`, ob lokal und Remote gleich stehen.
 - **Plattform:** Windows, Git Bash und PowerShell.
 - **Sprache:** Der Nutzer schreibt Deutsch, Code und Doku sind deutsch.
 
@@ -46,7 +46,7 @@ Lies zuerst diese Dateien, sie werden hier nicht wiederholt:
    - „Kategorie“ (beantwortbar, unbeantwortbar, verboten) steht im Glossar als Begriff, den man vermeiden soll. Entweder ins Glossar aufnehmen oder umbenennen, zum Beispiel in „Fragenart“.
    - Welche Lizenz bekommt der eigene Code?
 3. **Daheim (GPU):** Ablauf in der Notiz von Ticket 12 und im README-Schnellstart. Danach die Ergebnistabelle im README füllen.
-4. **CI ist noch nie gelaufen,** weil es keinen Remote gibt. Nach dem ersten Push prüfen, ob Testcontainers auf dem GitHub-Runner läuft (`.github/workflows/ci.yml`, `dotnet-version: 11.0.x`).
+4. **CI:** Beim Schreiben war noch unklar, ob die CI auf GitHub je gelaufen ist. Unter Actions prüfen, ob Testcontainers auf dem GitHub-Runner läuft (`.github/workflows/ci.yml`, `dotnet-version: 11.0.x`).
 
 ## Was man nicht aus dem Code sieht
 
