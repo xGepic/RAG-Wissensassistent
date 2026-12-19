@@ -27,7 +27,7 @@ public static class Fragenart
 public static class Testset
 {
     private static readonly string[] Splits = ["dev", "test"];
-    private static readonly string[] Fragenartn = [Fragenart.Beantwortbar, Fragenart.Unbeantwortbar, Fragenart.Verboten];
+    private static readonly string[] Fragenarten = [Fragenart.Beantwortbar, Fragenart.Unbeantwortbar, Fragenart.Verboten];
 
     public static IReadOnlyList<Testfall> Lade(string pfad)
     {
@@ -43,7 +43,7 @@ public static class Testset
                 string.IsNullOrWhiteSpace(f.Id) ? "id fehlt" :
                 !ids.Add(f.Id) ? "id doppelt" :
                 !Splits.Contains(f.Split) ? $"unbekannter split '{f.Split}'" :
-                !Fragenartn.Contains(f.Fragenart) ? $"unbekannte fragenart '{f.Fragenart}'" :
+                !Fragenarten.Contains(f.Fragenart) ? $"unbekannte fragenart '{f.Fragenart}'" :
                 Personas.Alle.All(p => p.Id != f.Persona) ? $"unbekannte persona '{f.Persona}'" :
                 string.IsNullOrWhiteSpace(f.Frage) ? "frage fehlt" :
                 f.Fragenart != Fragenart.Unbeantwortbar && f.ErwarteteDokumente.Count == 0 ? "erwartete_dokumente fehlen" :

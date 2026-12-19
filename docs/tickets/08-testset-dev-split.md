@@ -6,7 +6,7 @@
 
 **Status:** ready-for-agent
 
-- [ ] ~30 Dev-Testfälle, alle drei Fragenartn vertreten, verbotene und unbeantwortbare getrennt gelabelt
+- [ ] ~30 Dev-Testfälle, alle drei Fragenarten vertreten, verbotene und unbeantwortbare getrennt gelabelt
 - [ ] Jedes Merkmal kommt mindestens einmal vor, inkl. Fälle mit mehreren Dokumenten und „knapp daneben“
 - [ ] Verbotene Testfälle nennen die Schlüsselfakten, die nicht auftauchen dürfen
 - [ ] Jeder Testfall ist von Hand geprüft
