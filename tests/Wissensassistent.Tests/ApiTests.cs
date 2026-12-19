@@ -13,7 +13,7 @@ namespace Wissensassistent.Tests;
 [Collection("Postgres")]
 public sealed class ApiTests(PostgresFixture fx)
 {
-    // Das Fake-LLM gibt den ganzen Kontext als Antwort zurück und zitiert jeden Chunk darin:
+    // Das Fake-LLM gibt den ganzen Kontext als Antwort zurück und nennt jeden Chunk darin als Quelle:
     // was beim LLM ankommt, landet so garantiert beim Nutzer.
     private static string KontextAlsAntwort(string nachricht)
     {

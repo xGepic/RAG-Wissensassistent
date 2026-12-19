@@ -21,6 +21,8 @@ HOST="$(cygpath -w "$TMP/doku" 2>/dev/null || echo "$TMP/doku")"
 
 docker run --rm -v "$HOST:/doku" -w /doku/user_manual -e DATUM="$DATUM" python:3.13-slim bash -euo pipefail -c '
   pip install -q --root-user-action=ignore -r ../requirements.txt sphinx-markdown-builder
+  # Nur reines CC BY ist erlaubt (kein SA/NC/ND); geprüft an den RST-Quellen, nicht erst am Markdown.
+  ! grep -rhoE "SPDX-License-Identifier: [^ ]+" --include=*.rst . | grep -vE ": CC-BY-[0-9.]+$" || { echo "RST-Quelle mit anderer Lizenz als CC BY, Abbruch" >&2; exit 1; }
   # Wie das Makefile des Original-Repos: .pot -> .po, de_DE -> de, dann Sphinx mit language=de.
   sh ../build/change_file_extension.sh
   mv locale/de_DE locale/de
@@ -31,7 +33,7 @@ docker run --rm -v "$HOST:/doku" -w /doku/user_manual -e DATUM="$DATUM" python:3
   find . -name "*.md" ! -name contents.md | sort | while read -r f; do
     rel="${f#./}"
     id="nextcloud-$(echo "${rel%.md}" | tr "/_" "--")"
-    lizenz="$(grep -o "SPDX-License-Identifier: [^ ]*" "$f" | cut -d" " -f2 || true)"
+    lizenz="$(grep -ho "SPDX-License-Identifier: [^ ]*" "/doku/user_manual/${rel%.md}.rst" 2>/dev/null | cut -d" " -f2 || true)"
     [ -z "$lizenz" ] || echo "$rel: $lizenz" >> /doku/korpus/LIZENZEN.txt
     inhalt="$(grep -v -e "^!\[" -e "<img" -e "^<!--.*-->$" -e "^<a id=\"[^\"]*\"></a>$" "$f")"
     titel="$(printf "%s\n" "$inhalt" | grep -m1 "^# " | sed "s/^# //; s/\\\\/\\\\\\\\/g; s/\"/\\\\\"/g")"
@@ -40,7 +42,6 @@ docker run --rm -v "$HOST:/doku" -w /doku/user_manual -e DATUM="$DATUM" python:3
     mkdir -p "/doku/korpus/$(dirname "$rel")"
     printf -- "---\nid: %s\ntitel: \"%s\"\ngruppen: [alle]\ngueltig_ab: %s\n---\n\n%s\n" "$id" "$titel" "$DATUM" "$inhalt" > "/doku/korpus/$rel"
   done
-  ! grep -v ": CC-BY-" /doku/korpus/LIZENZEN.txt 2>/dev/null || { echo "Seite mit anderer Lizenz als CC BY, Abbruch" >&2; exit 1; }
   chmod -R a+rwX /doku/korpus /doku/md
 '
 

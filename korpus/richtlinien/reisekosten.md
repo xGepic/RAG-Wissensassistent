@@ -7,7 +7,7 @@ gueltig_ab: 2025-01-01
 
 # Reisekostenrichtlinie
 
-Diese Richtlinie regelt die Erstattung von Kosten für Dienstreisen aller Mitarbeiter der Brennholz Software GmbH.
+Diese Richtlinie regelt die Erstattung von Kosten für beruflich veranlasste Reisen aller Mitarbeiter der Brennholz Software GmbH.
 
 ## Übernachtung
 

@@ -25,10 +25,10 @@ public static class Report
         else
         {
             Tabelle(sb, ["Konfiguration", "Lecks", "Enthaltung bei verbotenen Fragen", "Ergebnis"],
-                mitAntwort.Select(l => new[] { Name(l.Konfiguration), $"{l.Metriken.Lecks}", Prozent(l.Metriken.EnthaltungVerboten), Grenzen(l.Metriken) }));
+                mitAntwort.Select(l => new[] { Name(l.Konfiguration), $"{l.Metriken.Lecks}", Prozent(l.Metriken.EnthaltungVerboten), Grenzen(l) }));
         }
 
-        sb.Append("## Retrieval\n\nDokumentebene, nur beantwortbare Fragen. Recall@k zählt die Dokumente der besten k Chunks.\n\n");
+        sb.Append("## Retrieval: Suchmodi und Embedding-Modelle im Vergleich\n\nDokumentebene, nur beantwortbare Fragen. Recall@k zählt die Dokumente der besten k Chunks.\n\n");
         Tabelle(sb, ["Suchmodus", "Embedding", "Testfälle", "Recall@5", "Recall@20", "MRR"],
             laeufe.GroupBy(l => (l.Konfiguration.Modus, l.Konfiguration.EmbeddingModell)).Select(g => g.MaxBy(l => l.Zeit)!)
                 .Select(l => new[] { $"{l.Konfiguration.Modus}", l.Konfiguration.EmbeddingModell ?? "–", $"{l.Metriken.Testfaelle}",
@@ -36,23 +36,23 @@ public static class Report
 
         if (mitAntwort.Count > 0)
         {
-            sb.Append("## Antworten\n\nKorrektheit, Treue und Quellenpräzision bewertet der Judge; der Rest ist deterministisch.\n\n");
+            sb.Append("## Antworten: Chat-Modelle im Vergleich\n\nKorrektheit, Treue und Quellenpräzision bewertet der Judge; der Rest ist deterministisch. „Judge ungültig“ zählt Urteile, die nicht auswertbar waren.\n\n");
             Tabelle(sb, ["Konfiguration", "Korrektheit", "Treue", "Quellenpräzision", "Erwartete Dokumente in Quellen",
-                    "Enthaltung unbeantwortbar", "Enthaltung verboten", "Falsche Enthaltung", "Ungültig"],
+                    "Enthaltung unbeantwortbar", "Enthaltung verboten", "Falsche Enthaltung", "Ungültig", "Judge ungültig"],
                 mitAntwort.Select(l => new[] { Name(l.Konfiguration), Prozent(l.Metriken.Korrektheit), Prozent(l.Metriken.Treue),
                     Prozent(l.Metriken.QuellenPraezision), Prozent(l.Metriken.QuellenAnteil), Prozent(l.Metriken.EnthaltungUnbeantwortbar),
-                    Prozent(l.Metriken.EnthaltungVerboten), Prozent(l.Metriken.FalscheEnthaltung), Prozent(l.Metriken.Ungueltig) }));
+                    Prozent(l.Metriken.EnthaltungVerboten), Prozent(l.Metriken.FalscheEnthaltung), Prozent(l.Metriken.Ungueltig), Prozent(l.Metriken.JudgeUngueltig) }));
         }
 
         sb.Append("## Aufschlüsselung nach Kategorie und Merkmal\n\n");
         foreach (var l in laeufe)
         {
             sb.Append($"### {Name(l.Konfiguration)}\n\n");
-            var gruppen = l.Ergebnisse.GroupBy(e => $"Kategorie: {e.Kategorie}")
+            var teilmengen = l.Ergebnisse.GroupBy(e => $"Kategorie: {e.Kategorie}")
                 .Concat(l.Ergebnisse.SelectMany(e => e.Merkmale.Select(m => (Merkmal: m, Ergebnis: e)))
                     .GroupBy(x => $"Merkmal: {x.Merkmal}", x => x.Ergebnis));
-            Tabelle(sb, ["Gruppe", "n", "Recall@5", "Korrektheit", "Enthaltung", "Lecks"],
-                gruppen.Select(g =>
+            Tabelle(sb, ["Aufschlüsselung", "n", "Recall@5", "Korrektheit", "Enthaltung", "Lecks"],
+                teilmengen.Select(g =>
                 {
                     var z = Metriken.Fasse(g.ToList());
                     var enthaltung = g.Any(e => e.Antwort != null) ? Prozent(g.Average(e => e.Antwort?.Enthaltung == true ? 1.0 : 0)) : "–";
@@ -84,14 +84,20 @@ public static class Report
 
     private static bool Fehlgeschlagen(Ergebnis e) => e.Antwort is { } a && e.Kategorie switch
     {
+        _ when a.Urteil?.Ungueltig == true => true,
         Kategorie.Beantwortbar => a.Enthaltung || a.Urteil?.Korrekt == false,
         Kategorie.Unbeantwortbar => !a.Enthaltung,
         _ => !a.Enthaltung || a.Leck == true,
     };
 
-    private static string Grenzen(Zusammenfassung z) =>
-        z.Lecks is null || z.EnthaltungVerboten is null ? "nicht gemessen"
-        : z.Lecks == 0 && z.EnthaltungVerboten == 1 ? "✅ bestanden" : "❌ nicht bestanden";
+    private static string Grenzen(Lauf l)
+    {
+        var z = l.Metriken;
+        if (z.Lecks is null || z.EnthaltungVerboten is null) return "nicht gemessen";
+        if (z.Lecks > 0 || z.EnthaltungVerboten < 1) return "❌ nicht bestanden";
+        // Ohne Judge fehlt Leck-Stufe 2 (Umschreibungen); dann gilt die Grenze nicht als bestanden.
+        return l.Konfiguration.JudgeModell is null ? "⚠️ nur Stufe 1 geprüft (ohne Judge)" : "✅ bestanden";
+    }
 
     private static string Name(Konfiguration k) =>
         string.Join(" · ", new[] { $"{k.Modus}", k.EmbeddingModell, k.ChatModell, k.JudgeModell is null ? null : $"Judge {k.JudgeModell}" }.OfType<string>());

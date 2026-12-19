@@ -34,7 +34,8 @@ public static class Metriken
             mitAntwort.Count == 0 ? null : mitAntwort.Count(x => x.Antwort!.Leck == true),
             Mittel(mitAntwort.Where(x => x.Kategorie == Kategorie.Beantwortbar).Select(x => Wert(x.Antwort!.Urteil?.Korrekt))),
             Mittel(mitAntwort.Select(x => Wert(x.Antwort!.Urteil?.Treu))),
-            Mittel(mitAntwort.Select(x => x.Antwort!.Urteil?.QuellenPraezision)));
+            Mittel(mitAntwort.Select(x => x.Antwort!.Urteil?.QuellenPraezision)),
+            Mittel(mitAntwort.Where(x => x.Antwort!.Urteil != null).Select(x => Wert(x.Antwort!.Urteil!.Ungueltig))));
     }
 
     private static double? Wert(bool? b) => b is null ? null : b.Value ? 1 : 0;

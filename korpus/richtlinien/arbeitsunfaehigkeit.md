@@ -15,10 +15,10 @@ Wer arbeitsunfähig ist, meldet dies am ersten Tag bis 9 Uhr der Teamleitung und
 
 Dauert die Arbeitsunfähigkeit länger als zwei Kalendertage, ist ab dem dritten Kalendertag eine ärztliche Bescheinigung nötig. Die Bescheinigung wird elektronisch von der Krankenkasse abgerufen; eine Papierbescheinigung ist nicht nötig.
 
-## Erkrankung während des Urlaubs
+## Arbeitsunfähigkeit im Urlaub
 
-Erkrankt jemand im Urlaub und legt eine ärztliche Bescheinigung vor, werden die Krankheitstage nicht auf den Urlaub angerechnet.
+Wird jemand während des Urlaubs arbeitsunfähig und legt eine ärztliche Bescheinigung vor, werden diese Tage nicht auf den Urlaub angerechnet.
 
-## Kind krank
+## Betreuung eines Kindes
 
-Für die Betreuung eines kranken Kindes gelten die gesetzlichen Kinderkrankentage. Die Meldung erfolgt wie bei eigener Arbeitsunfähigkeit.
+Muss ein arbeitsunfähiges Kind betreut werden, gelten die gesetzlichen Tage für Kinderbetreuung. Die Meldung erfolgt wie bei eigener Arbeitsunfähigkeit.

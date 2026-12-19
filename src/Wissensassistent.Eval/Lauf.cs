@@ -20,7 +20,7 @@ public sealed record Zusammenfassung(
     int Testfaelle, double? RecallAt5, double? RecallAt20, double? Mrr,
     double? EnthaltungUnbeantwortbar, double? EnthaltungVerboten, double? FalscheEnthaltung, double? Ungueltig,
     double? QuellenAnteil, int? Lecks,
-    double? Korrektheit = null, double? Treue = null, double? QuellenPraezision = null);
+    double? Korrektheit = null, double? Treue = null, double? QuellenPraezision = null, double? JudgeUngueltig = null);
 
 public sealed record Lauf(DateTimeOffset Zeit, Konfiguration Konfiguration, Zusammenfassung Metriken, IReadOnlyList<Ergebnis> Ergebnisse);
 

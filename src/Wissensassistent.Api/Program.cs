@@ -30,7 +30,7 @@ app.MapPost("/api/fragen", async (FrageAnfrage anfrage, Assistent assistent) =>
     var antwort = await assistent.BeantworteAsync(nutzer, anfrage.Frage);
     var treffer = antwort.Treffer.ToDictionary(t => t.ChunkId);
     return Results.Ok(new FrageAntwort(antwort.Text, antwort.Enthaltung,
-        antwort.Quellen.Select(q => treffer[q.ChunkId]).Select(t => new Quelle(t.DokumentId, t.ChunkId, t.Titel, t.Pfad, t.Text)).ToList()));
+        antwort.Quellen.Select(q => treffer[q.ChunkId]).Select(t => new Quellenauszug(t.DokumentId, t.ChunkId, t.Titel, t.Pfad, t.Text)).ToList()));
 });
 
 app.Run();
@@ -38,6 +38,6 @@ app.Run();
 namespace Wissensassistent.Api
 {
     public sealed record FrageAnfrage(string PersonaId, string Frage);
-    public sealed record Quelle(string DokumentId, string ChunkId, string Titel, string Pfad, string Text);
-    public sealed record FrageAntwort(string Text, bool Enthaltung, IReadOnlyList<Quelle> Quellen);
+    public sealed record Quellenauszug(string DokumentId, string ChunkId, string Titel, string Pfad, string Text);
+    public sealed record FrageAntwort(string Text, bool Enthaltung, IReadOnlyList<Quellenauszug> Quellen);
 }

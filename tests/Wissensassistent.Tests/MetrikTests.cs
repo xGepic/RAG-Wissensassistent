@@ -73,6 +73,18 @@ public sealed class ZusammenfassungTests
     }
 
     [Fact]
+    public void Ungueltige_Judge_Urteile_haben_eine_eigene_Quote()
+    {
+        Ergebnis[] ergebnisse =
+        [
+            Fall(Kategorie.Beantwortbar, enthaltung: false, urteil: new(true, true, 1.0, null, false, "")),
+            Fall(Kategorie.Beantwortbar, enthaltung: false, urteil: new(null, null, null, null, true, "ungültig")),
+        ];
+
+        Assert.Equal(0.5, Metriken.Fasse(ergebnisse).JudgeUngueltig);
+    }
+
+    [Fact]
     public void Ohne_Chat_Modell_gibt_es_keine_Antwort_Kennzahlen()
     {
         var z = Metriken.Fasse([new Ergebnis("x", "tom", Kategorie.Beantwortbar, "Frage", "Soll", [], ["a"], ["a"], 1, 1, 1)]);

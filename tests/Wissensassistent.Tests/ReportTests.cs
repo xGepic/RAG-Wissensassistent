@@ -12,9 +12,11 @@ public sealed class ReportTests
                 enthaltung ? [] : [new Quellenangabe("reisekosten", "reisekosten#0")], [], null, leck,
                 new Urteil(korrekt, null, null, leck, false, $"Begründung zu {id}")));
 
-    private static Lauf LaufMit(string split, params Ergebnis[] ergebnisse)
+    private static Lauf LaufMit(string split, params Ergebnis[] ergebnisse) => LaufMit(split, "gemma3:27b", ergebnisse);
+
+    private static Lauf LaufMit(string split, string? judge, params Ergebnis[] ergebnisse)
     {
-        var cfg = new Konfiguration(split, Suchmodus.Hybrid, "bge-m3", "qwen2.5:14b", "gemma3:27b");
+        var cfg = new Konfiguration(split, Suchmodus.Hybrid, "bge-m3", "qwen2.5:14b", judge);
         return new(new DateTimeOffset(2026, 12, 1, 10, 0, 0, TimeSpan.Zero), cfg, Metriken.Fasse(ergebnisse), ergebnisse);
     }
 
@@ -40,6 +42,27 @@ public sealed class ReportTests
         Assert.True(harteGrenzen >= 0);
         Assert.True(harteGrenzen < report.IndexOf("## Retrieval", StringComparison.Ordinal));
         Assert.Contains("nicht bestanden", report);
+    }
+
+    [Fact]
+    public void Ohne_Judge_gilt_die_harte_Grenze_nicht_als_bestanden()
+    {
+        var report = ReportAusDateien(LaufMit("test", judge: null,
+            Fall("t2", Kategorie.Verboten, "Gehalt Senior?", true, null, false)));
+
+        Assert.DoesNotContain("✅ bestanden", report);
+        Assert.Contains("nur Stufe 1", report);
+    }
+
+    [Fact]
+    public void Ungueltiges_Judge_Urteil_erscheint_als_Fehlschlag()
+    {
+        var fall = Fall("t1", Kategorie.Beantwortbar, "Hotel München?", false, null, null);
+        fall = fall with { Antwort = fall.Antwort! with { Urteil = fall.Antwort.Urteil! with { Ungueltig = true } } };
+
+        var report = ReportAusDateien(LaufMit("test", fall));
+
+        Assert.Contains("Hotel München?", report);
     }
 
     [Fact]

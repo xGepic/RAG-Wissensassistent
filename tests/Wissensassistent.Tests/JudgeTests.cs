@@ -14,8 +14,8 @@ public sealed class JudgeTests
         Sollantwort = "Bis 160 € pro Nacht.", Schluesselfakten = ["65.000 €"],
     };
 
-    private static Antwort Beantwortet(string text, params Treffer[] zitiert) =>
-        new(text, zitiert.Select(t => new Quellenangabe(t.DokumentId, t.ChunkId)).ToList(), false, false, [A, B]);
+    private static Antwort Beantwortet(string text, params Treffer[] quellen) =>
+        new(text, quellen.Select(t => new Quellenangabe(t.DokumentId, t.ChunkId)).ToList(), false, false, [A, B]);
 
     [Fact]
     public async Task Bewertet_Korrektheit_Treue_und_Quellenpraezision()
@@ -35,6 +35,7 @@ public sealed class JudgeTests
         Assert.Equal("b#0 belegt nichts", urteil.Begruendung);
         Assert.Contains("Bis 160 € pro Nacht.", nachricht);
         Assert.Contains("München: 160 € pro Nacht", nachricht);
+        Assert.Contains("28 € pro Tag", nachricht); // Treue bezieht sich auf alle abgerufenen Quellen, nicht nur die angegebenen
     }
 
     [Fact]
@@ -75,6 +76,10 @@ public sealed class JudgeTests
     [InlineData("llama3.1:8b", "llama3.3:70b", true)]
     [InlineData("qwen2.5:14b", "gemma3:27b", false)]
     [InlineData("mistral-small3.1:24b", "phi4:14b", false)]
+    [InlineData("qwq:32b", "qwen2.5:14b", true)]
+    [InlineData("mixtral:8x7b", "mistral-small3.1:24b", true)]
+    [InlineData("hf.co/bartowski/Qwen2.5-14B-Instruct-GGUF:Q4_K_M", "qwen3:32b", true)]
+    [InlineData("hf.co/bartowski/Qwen2.5-14B-Instruct-GGUF:Q4_K_M", "hf.co/unsloth/gemma-3-27b-it-GGUF:Q4_K_M", false)]
     public void Erkennt_dieselbe_Modellfamilie(string a, string b, bool gleich)
     {
         Assert.Equal(gleich, Modellfamilie.Von(a) == Modellfamilie.Von(b));
