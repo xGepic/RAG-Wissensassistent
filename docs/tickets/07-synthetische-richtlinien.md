@@ -13,7 +13,7 @@
 - [x] Vertrauliche Teile sind in eigene Dokumente ausgelagert
 - [ ] Alle Dokumente sind von Hand geprüft und ingesten fehlerfrei
 
-**Notiz:** Die Entwürfe stammen von Claude und sind noch nicht von Hand geprüft. Abdeckung:
+**Notiz:** Die Entwürfe stammen von Claude und wurden vom Autor geprüft. Abdeckung:
 - **Exklusive Gruppen:**
   - `hr`: gehaltsbaender, bonus-zielwerte-2026
   - `it`: vpn-zugang, admin-notfallplan

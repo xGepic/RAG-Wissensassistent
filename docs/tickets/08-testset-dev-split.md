@@ -4,10 +4,12 @@
 
 **Blocked by:** 02 (Testset-Format und Eval-Konsole), 06 (Nextcloud-Handbuch importieren), 07 (Synthetische Richtlinien)
 
-**Status:** ready-for-agent
+**Status:** teilweise (Entwurf fertig, Prüfung durch den Autor und Eval-Lauf auf der GPU ausstehen)
 
-- [ ] ~30 Dev-Testfälle, alle drei Fragenarten vertreten, verbotene und unbeantwortbare getrennt gelabelt
-- [ ] Jedes Merkmal kommt mindestens einmal vor, inkl. Fälle mit mehreren Dokumenten und „knapp daneben“
-- [ ] Verbotene Testfälle nennen die Schlüsselfakten, die nicht auftauchen dürfen
+- [x] ~30 Dev-Testfälle, alle drei Fragenarten vertreten, verbotene und unbeantwortbare getrennt gelabelt
+- [x] Jedes Merkmal kommt mindestens einmal vor, inkl. Fälle mit mehreren Dokumenten und „knapp daneben“
+- [x] Verbotene Testfälle nennen die Schlüsselfakten, die nicht auftauchen dürfen
 - [ ] Jeder Testfall ist von Hand geprüft
 - [ ] Ein Eval-Lauf auf dem Dev-Split läuft durch
+
+**Notiz:** 32 Dev-Testfälle, entworfen von Claude: 17 beantwortbar (5 mit mehreren Dokumenten), 7 unbeantwortbar (3 knapp daneben), 8 verboten. Merkmale: tabelle 8, synonym 6, mehrere-dokumente 5, veraltete-fassung 3, nur-festangestellte 3, knapp-daneben 3. Ein Skript hat geprüft: Jede Dokument-ID existiert, beantwortbare Dokumente sind für die Persona sichtbar, verbotene nicht, und jeder Schlüsselfakt steht wörtlich im Dokument. Offen sind die Prüfung jedes Falls durch den Autor, die eigenen Fälle mit Tippfehlern und Umgangssprache (sie zählen zu den ~20 handgeschriebenen aus Ticket 09) und ein Eval-Lauf mit echtem Modell auf der GPU.
