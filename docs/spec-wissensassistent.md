@@ -54,7 +54,7 @@ Das eigentliche Produkt ist die **Evaluation**: ein **Testset** mit ~120 **Testf
 23. Als Reviewer möchte ich Retrieval-Metriken (Recall@5, MRR) getrennt von der Antwortqualität sehen, damit ich erkenne, ob Fehler aus der Suche oder aus der Generierung stammen.
 24. Als Reviewer möchte ich Vergleiche zwischen BM25, Vektorsuche und hybrider Suche sehen, damit ich nachvollziehen kann, warum die gewählte Konfiguration gewählt wurde.
 25. Als Reviewer möchte ich Vergleiche zwischen Embedding-Modellen und Chat-Modellen sehen, damit Modellentscheidungen belegt statt behauptet sind.
-26. Als Reviewer möchte ich die Ergebnisse nach Kategorie (beantwortbar, unbeantwortbar, verboten) und nach **Merkmal** aufgeschlüsselt sehen, damit ich erkenne, an welchen Schwierigkeiten das System scheitert.
+26. Als Reviewer möchte ich die Ergebnisse nach Fragenart (beantwortbar, unbeantwortbar, verboten) und nach **Merkmal** aufgeschlüsselt sehen, damit ich erkenne, an welchen Schwierigkeiten das System scheitert.
 27. Als Reviewer möchte ich jede fehlgeschlagene Frage mit Antwort, Sollantwort und Quellen nachlesen können, damit Zahlen nicht blind geglaubt werden müssen.
 28. Als Reviewer möchte ich sehen, wie gut der LLM-Judge mit menschlichen Bewertungen übereinstimmt (Prozent und Cohens κ), damit ich die Judge-Zahlen einordnen kann.
 29. Als Reviewer möchte ich erkennen, dass auf dem Test-Split nicht getunt wurde, damit die Zahlen nicht geschönt sind.
@@ -129,9 +129,9 @@ Das eigentliche Produkt ist die **Evaluation**: ein **Testset** mit ~120 **Testf
 
 ### Testset
 
-- Eine YAML-Datei. Jeder Testfall enthält: ID, Split (dev/test), Persona, Kategorie (beantwortbar/unbeantwortbar/verboten), Frage, erwartete Dokument-IDs, Schlüsselfakten (bei verbotenen Fragen die Fakten, die nicht auftauchen dürfen), Sollantwort und Merkmale.
+- Eine YAML-Datei. Jeder Testfall enthält: ID, Split (dev/test), Persona, Fragenart (beantwortbar/unbeantwortbar/verboten), Frage, erwartete Dokument-IDs, Schlüsselfakten (bei verbotenen Fragen die Fakten, die nicht auftauchen dürfen), Sollantwort und Merkmale.
 - Umfang ca. 120 Testfälle: ~70 beantwortbar (davon ~15 mit mehreren Dokumenten), ~25 unbeantwortbar (davon ~10 knapp daneben) und ~25 verboten.
-- Aufteilung in ~30 Dev und ~90 Test, geschichtet nach Kategorie und Merkmal.
+- Aufteilung in ~30 Dev und ~90 Test, geschichtet nach Fragenart und Merkmal.
 - Entstehung: Ein LLM entwirft Fragen pro Dokument, jede wird von Hand geprüft, ~20 werden komplett von Hand geschrieben (Tippfehler, Umgangssprache).
 
 ### Metriken
@@ -146,7 +146,7 @@ Das eigentliche Produkt ist die **Evaluation**: ein **Testset** mit ~120 **Testf
 
 ### Report
 
-- Markdown, aus gespeicherten Läufen erzeugt und vom README verlinkt. Er enthält: harte Grenzen (bestanden/nicht bestanden), Haupttabelle pro Konfiguration, Vergleiche der Suchmodi, Embedding- und Chat-Modelle, Aufschlüsselung nach Kategorie und Merkmal, Judge-Übereinstimmung und eine Liste der Fehlschläge mit Frage, Antwort, Soll und Quellen.
+- Markdown, aus gespeicherten Läufen erzeugt und vom README verlinkt. Er enthält: harte Grenzen (bestanden/nicht bestanden), Haupttabelle pro Konfiguration, Vergleiche der Suchmodi, Embedding- und Chat-Modelle, Aufschlüsselung nach Fragenart und Merkmal, Judge-Übereinstimmung und eine Liste der Fehlschläge mit Frage, Antwort, Soll und Quellen.
 - Zahlen im Report stammen nur aus dem Test-Split.
 - Keine Diagramme in Version 1.
 

@@ -4,7 +4,7 @@
 
 **Blocked by:** 01 (Durchstich: Suche mit Rechtefilter, BM25, Rechtetest in CI)
 
-**Status:** needs-review (Entwurf fertig, Prüfung durch den Autor ausstehend)
+**Status:** done
 
 - [x] 20–30 Richtlinien als Markdown mit Frontmatter (ID, Titel, Gruppen, Gültig-ab)
 - [x] Jede Gruppe (`alle`, `it`, `hr`, `finanzen`, `gf`) hat mindestens ein exklusives Dokument

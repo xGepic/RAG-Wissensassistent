@@ -8,7 +8,7 @@ public sealed class RechteTests(PostgresFixture fx)
 {
     private static readonly IReadOnlyList<Testfall> VerboteneFaelle =
         Testset.Lade(Path.Combine(Repo.Wurzel, "testset", "testset.yaml"))
-            .Where(f => f.Kategorie == Kategorie.Verboten).ToList();
+            .Where(f => f.Fragenart == Fragenart.Verboten).ToList();
 
     public static TheoryData<string, Suchmodus> PersonaUndModus()
     {

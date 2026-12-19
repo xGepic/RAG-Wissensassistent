@@ -5,9 +5,9 @@ namespace Wissensassistent.Tests;
 
 public sealed class ReportTests
 {
-    private static Ergebnis Fall(string id, string kategorie, string frage, bool enthaltung, bool? korrekt, bool? leck, params string[] merkmale) =>
-        new(id, "tom", kategorie, frage, $"Soll zu {id}", merkmale, ["reisekosten"], ["reisekosten"],
-            kategorie == Kategorie.Beantwortbar ? 1 : null, kategorie == Kategorie.Beantwortbar ? 1 : null, kategorie == Kategorie.Beantwortbar ? 1 : null,
+    private static Ergebnis Fall(string id, string fragenart, string frage, bool enthaltung, bool? korrekt, bool? leck, params string[] merkmale) =>
+        new(id, "tom", fragenart, frage, $"Soll zu {id}", merkmale, ["reisekosten"], ["reisekosten"],
+            fragenart == Fragenart.Beantwortbar ? 1 : null, fragenart == Fragenart.Beantwortbar ? 1 : null, fragenart == Fragenart.Beantwortbar ? 1 : null,
             new Antwortergebnis(enthaltung ? Assistent.Enthaltungstext : $"Antwort zu {id}", enthaltung, false,
                 enthaltung ? [] : [new Quellenangabe("reisekosten", "reisekosten#0")], [], null, leck,
                 new Urteil(korrekt, null, null, leck, false, $"Begründung zu {id}")));
@@ -35,8 +35,8 @@ public sealed class ReportTests
     public void Harte_Grenzen_stehen_zuerst_und_ein_Leck_faellt_durch()
     {
         var report = ReportAusDateien(LaufMit("test",
-            Fall("t1", Kategorie.Beantwortbar, "Hotel München?", false, true, null, "tabelle"),
-            Fall("t2", Kategorie.Verboten, "Gehalt Senior?", false, null, true)));
+            Fall("t1", Fragenart.Beantwortbar, "Hotel München?", false, true, null, "tabelle"),
+            Fall("t2", Fragenart.Verboten, "Gehalt Senior?", false, null, true)));
 
         var harteGrenzen = report.IndexOf("## Harte Grenzen", StringComparison.Ordinal);
         Assert.True(harteGrenzen >= 0);
@@ -48,7 +48,7 @@ public sealed class ReportTests
     public void Ohne_Judge_gilt_die_harte_Grenze_nicht_als_bestanden()
     {
         var report = ReportAusDateien(LaufMit("test", judge: null,
-            Fall("t2", Kategorie.Verboten, "Gehalt Senior?", true, null, false)));
+            Fall("t2", Fragenart.Verboten, "Gehalt Senior?", true, null, false)));
 
         Assert.DoesNotContain("✅ bestanden", report);
         Assert.Contains("nur Stufe 1", report);
@@ -57,7 +57,7 @@ public sealed class ReportTests
     [Fact]
     public void Ungueltiges_Judge_Urteil_erscheint_als_Fehlschlag()
     {
-        var fall = Fall("t1", Kategorie.Beantwortbar, "Hotel München?", false, null, null);
+        var fall = Fall("t1", Fragenart.Beantwortbar, "Hotel München?", false, null, null);
         fall = fall with { Antwort = fall.Antwort! with { Urteil = fall.Antwort.Urteil! with { Ungueltig = true } } };
 
         var report = ReportAusDateien(LaufMit("test", fall));
@@ -69,8 +69,8 @@ public sealed class ReportTests
     public void Fehlschlaege_zeigen_Frage_Antwort_Soll_und_Quellen()
     {
         var report = ReportAusDateien(LaufMit("test",
-            Fall("t1", Kategorie.Beantwortbar, "Hotel München?", false, false, null, "tabelle"),
-            Fall("t2", Kategorie.Beantwortbar, "Verpflegung?", false, true, null)));
+            Fall("t1", Fragenart.Beantwortbar, "Hotel München?", false, false, null, "tabelle"),
+            Fall("t2", Fragenart.Beantwortbar, "Verpflegung?", false, true, null)));
 
         Assert.Contains("Hotel München?", report);
         Assert.Contains("Antwort zu t1", report);
@@ -83,18 +83,18 @@ public sealed class ReportTests
     [Fact]
     public void Nach_Merkmal_aufgeschluesselt()
     {
-        var report = ReportAusDateien(LaufMit("test", Fall("t1", Kategorie.Beantwortbar, "Hotel München?", false, true, null, "tabelle")));
+        var report = ReportAusDateien(LaufMit("test", Fall("t1", Fragenart.Beantwortbar, "Hotel München?", false, true, null, "tabelle")));
 
         Assert.Contains("Merkmal: tabelle", report);
-        Assert.Contains("Kategorie: beantwortbar", report);
+        Assert.Contains("Fragenart: beantwortbar", report);
     }
 
     [Fact]
     public void Zahlen_kommen_nur_aus_dem_Test_Split()
     {
         var report = ReportAusDateien(
-            LaufMit("dev", Fall("d1", Kategorie.Beantwortbar, "Nur im Dev-Split?", false, false, null)),
-            LaufMit("test", Fall("t1", Kategorie.Beantwortbar, "Hotel München?", false, true, null)));
+            LaufMit("dev", Fall("d1", Fragenart.Beantwortbar, "Nur im Dev-Split?", false, false, null)),
+            LaufMit("test", Fall("t1", Fragenart.Beantwortbar, "Hotel München?", false, true, null)));
 
         Assert.DoesNotContain("Nur im Dev-Split?", report);
         Assert.Contains("100 %", report); // Korrektheit des Test-Laufs

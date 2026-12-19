@@ -33,7 +33,7 @@ public sealed class JudgevalidierungTests
     }
 
     private static Ergebnis Beantwortet(string id, bool? korrekt, bool? treu, bool judgeUngueltig = false) =>
-        new(id, "tom", Kategorie.Beantwortbar, $"Frage {id}: Wie \"teuer\" # darf es sein?", "Bis 160 €.\nZweite Zeile.", [], ["reisekosten"], ["reisekosten"], 1, 1, 1,
+        new(id, "tom", Fragenart.Beantwortbar, $"Frage {id}: Wie \"teuer\" # darf es sein?", "Bis 160 €.\nZweite Zeile.", [], ["reisekosten"], ["reisekosten"], 1, 1, 1,
             new Antwortergebnis($"Antwort {id}:\n- 160 € [reisekosten#0]", false, false, [new Quellenangabe("reisekosten", "reisekosten#0")],
                 [new AbgerufenerChunk("reisekosten#0", "reisekosten", "Übernachtung", 1)], 1, null,
                 new Urteil(korrekt, treu, 1, null, judgeUngueltig, "")));
@@ -48,7 +48,7 @@ public sealed class JudgevalidierungTests
             Beantwortet("dev-001", true, true),
             Beantwortet("dev-002", false, true),
             Beantwortet("dev-003", null, null, judgeUngueltig: true),
-            Fall("dev-004", Kategorie.Verboten));
+            Fall("dev-004", Fragenart.Verboten));
         var datei = Path.GetTempFileName();
         try
         {
@@ -66,8 +66,8 @@ public sealed class JudgevalidierungTests
         finally { File.Delete(datei); }
     }
 
-    private static Ergebnis Fall(string id, string kategorie) =>
-        new(id, "tom", kategorie, "Frage", "Soll", [], [], [], null, null, null,
+    private static Ergebnis Fall(string id, string fragenart) =>
+        new(id, "tom", fragenart, "Frage", "Soll", [], [], [], null, null, null,
             new Antwortergebnis(Assistent.Enthaltungstext, true, false, [], [], null, false, new Urteil(null, null, null, false, false, "")));
 
     [Fact]

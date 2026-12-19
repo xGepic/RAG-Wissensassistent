@@ -17,7 +17,7 @@ Der vollständige Report liegt in [docs/report.md](docs/report.md). Er wird aus 
 
 ## Was gemessen wird
 
-Ein Testset mit ca. 120 Testfällen ([testset/testset.yaml](testset/testset.yaml)). Jeder Testfall ist eine Frage einer festen Persona mit einer von Hand festgelegten Sollantwort. Kategorien:
+Ein Testset mit ca. 120 Testfällen ([testset/testset.yaml](testset/testset.yaml)). Jeder Testfall ist eine Frage einer festen Persona mit einer von Hand festgelegten Sollantwort. Fragenartn:
 
 - **beantwortbar:** Die Antwort steht im sichtbaren Korpus der Persona.
 - **unbeantwortbar:** Die Antwort steht in keinem Dokument.

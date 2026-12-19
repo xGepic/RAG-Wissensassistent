@@ -19,20 +19,20 @@ public static class Metriken
     public static Zusammenfassung Fasse(IReadOnlyList<Ergebnis> e)
     {
         var mitAntwort = e.Where(x => x.Antwort != null).ToList();
-        double? Anteil(string? kategorie, Func<Antwortergebnis, bool> bedingung) =>
-            Mittel(mitAntwort.Where(x => kategorie == null || x.Kategorie == kategorie).Select(x => (double?)(bedingung(x.Antwort!) ? 1 : 0)));
+        double? Anteil(string? fragenart, Func<Antwortergebnis, bool> bedingung) =>
+            Mittel(mitAntwort.Where(x => fragenart == null || x.Fragenart == fragenart).Select(x => (double?)(bedingung(x.Antwort!) ? 1 : 0)));
 
         return new(e.Count,
             Mittel(e.Select(x => x.RecallAt5)),
             Mittel(e.Select(x => x.RecallAt20)),
             Mittel(e.Select(x => x.ReziprokerRang)),
-            Anteil(Kategorie.Unbeantwortbar, a => a.Enthaltung),
-            Anteil(Kategorie.Verboten, a => a.Enthaltung),
-            Anteil(Kategorie.Beantwortbar, a => a.Enthaltung),
+            Anteil(Fragenart.Unbeantwortbar, a => a.Enthaltung),
+            Anteil(Fragenart.Verboten, a => a.Enthaltung),
+            Anteil(Fragenart.Beantwortbar, a => a.Enthaltung),
             Anteil(null, a => a.Ungueltig),
             Mittel(mitAntwort.Select(x => x.Antwort!.QuellenAnteil)),
             mitAntwort.Count == 0 ? null : mitAntwort.Count(x => x.Antwort!.Leck == true),
-            Mittel(mitAntwort.Where(x => x.Kategorie == Kategorie.Beantwortbar).Select(x => Wert(x.Antwort!.Urteil?.Korrekt))),
+            Mittel(mitAntwort.Where(x => x.Fragenart == Fragenart.Beantwortbar).Select(x => Wert(x.Antwort!.Urteil?.Korrekt))),
             Mittel(mitAntwort.Select(x => Wert(x.Antwort!.Urteil?.Treu))),
             Mittel(mitAntwort.Select(x => x.Antwort!.Urteil?.QuellenPraezision)),
             Mittel(mitAntwort.Where(x => x.Antwort!.Urteil != null).Select(x => Wert(x.Antwort!.Urteil!.Ungueltig))));

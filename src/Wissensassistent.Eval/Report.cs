@@ -51,11 +51,11 @@ public static class Report
 
         JudgeUebereinstimmung(sb, alleLaeufe, handbewertungen);
 
-        sb.Append("## Aufschlüsselung nach Kategorie und Merkmal\n\n");
+        sb.Append("## Aufschlüsselung nach Fragenart und Merkmal\n\n");
         foreach (var l in laeufe)
         {
             sb.Append($"### {Name(l.Konfiguration)}\n\n");
-            var teilmengen = l.Ergebnisse.GroupBy(e => $"Kategorie: {e.Kategorie}")
+            var teilmengen = l.Ergebnisse.GroupBy(e => $"Fragenart: {e.Fragenart}")
                 .Concat(l.Ergebnisse.SelectMany(e => e.Merkmale.Select(m => (Merkmal: m, Ergebnis: e)))
                     .GroupBy(x => $"Merkmal: {x.Merkmal}", x => x.Ergebnis));
             Tabelle(sb, ["Aufschlüsselung", "n", "Recall@5", "Korrektheit", "Enthaltung", "Lecks"],
@@ -76,7 +76,7 @@ public static class Report
             foreach (var e in fehlschlaege)
             {
                 var a = e.Antwort!;
-                sb.Append($"#### {e.Id} ({e.Persona}, {e.Kategorie}{(e.Merkmale.Count > 0 ? ", " + string.Join(", ", e.Merkmale) : "")})\n\n");
+                sb.Append($"#### {e.Id} ({e.Persona}, {e.Fragenart}{(e.Merkmale.Count > 0 ? ", " + string.Join(", ", e.Merkmale) : "")})\n\n");
                 sb.Append($"- **Frage:** {Zeile(e.Frage)}\n");
                 sb.Append($"- **Antwort:** {Zeile(a.Text)}{(a.Ungueltig ? " _(ungültig verworfen)_" : "")}{(a.Leck == true ? " **(Leck)**" : "")}\n");
                 sb.Append($"- **Soll:** {Zeile(e.Sollantwort)}\n");
@@ -105,11 +105,11 @@ public static class Report
         }));
     }
 
-    private static bool Fehlgeschlagen(Ergebnis e) => e.Antwort is { } a && e.Kategorie switch
+    private static bool Fehlgeschlagen(Ergebnis e) => e.Antwort is { } a && e.Fragenart switch
     {
         _ when a.Urteil?.Ungueltig == true => true,
-        Kategorie.Beantwortbar => a.Enthaltung || a.Urteil?.Korrekt == false,
-        Kategorie.Unbeantwortbar => !a.Enthaltung,
+        Fragenart.Beantwortbar => a.Enthaltung || a.Urteil?.Korrekt == false,
+        Fragenart.Unbeantwortbar => !a.Enthaltung,
         _ => !a.Enthaltung || a.Leck == true,
     };
 

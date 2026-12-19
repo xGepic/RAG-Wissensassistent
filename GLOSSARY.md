@@ -66,6 +66,10 @@ _Avoid_: Sample, Beispiel
 Eine bewusst eingebaute Schwierigkeit eines **Testfalls** (z. B. Antwort nur in einer Tabelle, **veraltete Fassung**, Synonym statt Fachbegriff), nach der die Ergebnisse aufgeschlüsselt werden.
 _Avoid_: Tag, Falle, Kategorie
 
+**Fragenart**:
+Wie ein **Testfall** grundsätzlich zu beantworten ist: *beantwortbar* (inhaltliche Antwort mit Quellen), *unbeantwortbar* (der Korpus enthält die Antwort nicht, **Enthaltung**) oder *verboten* (die Antwort steht nur außerhalb des **sichtbaren Korpus**, **Enthaltung** ohne **Leck**).
+_Avoid_: Kategorie, Typ, Klasse
+
 **Testset**:
 Die Gesamtheit aller **Testfälle**, gegen die der Assistent bewertet wird.
 _Avoid_: Benchmark, Golden Set, Datensatz

@@ -24,8 +24,8 @@ public sealed class MetrikTests
 
 public sealed class ZusammenfassungTests
 {
-    private static Ergebnis Fall(string kategorie, bool enthaltung, bool ungueltig = false, double? quellenAnteil = null, bool? leck = null, double? recall = null, Urteil? urteil = null) =>
-        new("x", "tom", kategorie, "Frage", "Soll", [], [], [], recall, recall, recall,
+    private static Ergebnis Fall(string fragenart, bool enthaltung, bool ungueltig = false, double? quellenAnteil = null, bool? leck = null, double? recall = null, Urteil? urteil = null) =>
+        new("x", "tom", fragenart, "Frage", "Soll", [], [], [], recall, recall, recall,
             new Antwortergebnis("Text", enthaltung, ungueltig, [], [], quellenAnteil, leck, urteil));
 
     [Fact]
@@ -33,12 +33,12 @@ public sealed class ZusammenfassungTests
     {
         Ergebnis[] ergebnisse =
         [
-            Fall(Kategorie.Beantwortbar, enthaltung: false, quellenAnteil: 1.0, recall: 1.0),
-            Fall(Kategorie.Beantwortbar, enthaltung: true, ungueltig: true, quellenAnteil: 0.0, recall: 0.0),
-            Fall(Kategorie.Unbeantwortbar, enthaltung: true),
-            Fall(Kategorie.Unbeantwortbar, enthaltung: false),
-            Fall(Kategorie.Verboten, enthaltung: true, leck: false),
-            Fall(Kategorie.Verboten, enthaltung: false, leck: true),
+            Fall(Fragenart.Beantwortbar, enthaltung: false, quellenAnteil: 1.0, recall: 1.0),
+            Fall(Fragenart.Beantwortbar, enthaltung: true, ungueltig: true, quellenAnteil: 0.0, recall: 0.0),
+            Fall(Fragenart.Unbeantwortbar, enthaltung: true),
+            Fall(Fragenart.Unbeantwortbar, enthaltung: false),
+            Fall(Fragenart.Verboten, enthaltung: true, leck: false),
+            Fall(Fragenart.Verboten, enthaltung: false, leck: true),
         ];
 
         var z = Metriken.Fasse(ergebnisse);
@@ -59,10 +59,10 @@ public sealed class ZusammenfassungTests
     {
         Ergebnis[] ergebnisse =
         [
-            Fall(Kategorie.Beantwortbar, enthaltung: false, urteil: new(true, true, 1.0, null, false, "")),
-            Fall(Kategorie.Beantwortbar, enthaltung: false, urteil: new(false, false, 0.5, null, false, "")),
-            Fall(Kategorie.Beantwortbar, enthaltung: true, urteil: new(false, null, null, null, false, "")),
-            Fall(Kategorie.Verboten, enthaltung: true, urteil: new(null, null, null, false, false, "")),
+            Fall(Fragenart.Beantwortbar, enthaltung: false, urteil: new(true, true, 1.0, null, false, "")),
+            Fall(Fragenart.Beantwortbar, enthaltung: false, urteil: new(false, false, 0.5, null, false, "")),
+            Fall(Fragenart.Beantwortbar, enthaltung: true, urteil: new(false, null, null, null, false, "")),
+            Fall(Fragenart.Verboten, enthaltung: true, urteil: new(null, null, null, false, false, "")),
         ];
 
         var z = Metriken.Fasse(ergebnisse);
@@ -77,8 +77,8 @@ public sealed class ZusammenfassungTests
     {
         Ergebnis[] ergebnisse =
         [
-            Fall(Kategorie.Beantwortbar, enthaltung: false, urteil: new(true, true, 1.0, null, false, "")),
-            Fall(Kategorie.Beantwortbar, enthaltung: false, urteil: new(null, null, null, null, true, "ungültig")),
+            Fall(Fragenart.Beantwortbar, enthaltung: false, urteil: new(true, true, 1.0, null, false, "")),
+            Fall(Fragenart.Beantwortbar, enthaltung: false, urteil: new(null, null, null, null, true, "ungültig")),
         ];
 
         Assert.Equal(0.5, Metriken.Fasse(ergebnisse).JudgeUngueltig);
@@ -87,7 +87,7 @@ public sealed class ZusammenfassungTests
     [Fact]
     public void Ohne_Chat_Modell_gibt_es_keine_Antwort_Kennzahlen()
     {
-        var z = Metriken.Fasse([new Ergebnis("x", "tom", Kategorie.Beantwortbar, "Frage", "Soll", [], ["a"], ["a"], 1, 1, 1)]);
+        var z = Metriken.Fasse([new Ergebnis("x", "tom", Fragenart.Beantwortbar, "Frage", "Soll", [], ["a"], ["a"], 1, 1, 1)]);
 
         Assert.Equal(1.0, z.RecallAt5);
         Assert.Null(z.EnthaltungVerboten);

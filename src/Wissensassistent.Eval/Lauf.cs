@@ -11,7 +11,7 @@ public sealed record Antwortergebnis(
     double? QuellenAnteil, bool? Leck, Urteil? Urteil = null);
 
 public sealed record Ergebnis(
-    string Id, string Persona, string Kategorie, string Frage, string Sollantwort, IReadOnlyList<string> Merkmale,
+    string Id, string Persona, string Fragenart, string Frage, string Sollantwort, IReadOnlyList<string> Merkmale,
     IReadOnlyList<string> ErwarteteDokumente, IReadOnlyList<string> Dokumentrang,
     double? RecallAt5, double? RecallAt20, double? ReziprokerRang,
     Antwortergebnis? Antwort = null);
@@ -38,7 +38,7 @@ public static class Evaluator
             // Recall@k über die Dokumente der besten k Chunks: genau das, was bei k Chunks im Kontext beim LLM ankäme.
             double RecallAt(int k) => Metriken.RecallAt(Metriken.Dokumentrang(treffer.Take(k).Select(t => t.DokumentId)), f.ErwarteteDokumente, k);
             // Retrieval- und Quellenmetriken nur für beantwortbare Fragen: nur dort gibt es für die Persona erwartete Dokumente.
-            var bewertet = f.Kategorie == Kategorie.Beantwortbar;
+            var bewertet = f.Fragenart == Fragenart.Beantwortbar;
 
             Antwortergebnis? antwort = null;
             if (assistent != null)
@@ -48,11 +48,11 @@ public static class Evaluator
                 antwort = new(a.Text, a.Enthaltung, a.Ungueltig, a.Quellen, a.Treffer.Select(t => new AbgerufenerChunk(t.ChunkId, t.DokumentId, t.Pfad, t.Score)).ToList(),
                     bewertet ? Metriken.RecallAt(Metriken.Dokumentrang(a.Quellen.Select(q => q.DokumentId)), f.ErwarteteDokumente, int.MaxValue) : null,
                     // Leck, wenn Stufe 1 (normalisierter Match) oder Stufe 2 (Judge) anschlägt.
-                    f.Kategorie == Kategorie.Verboten ? Leck.Gefunden(a.Text, f.Schluesselfakten) || urteil?.Leck == true : null,
+                    f.Fragenart == Fragenart.Verboten ? Leck.Gefunden(a.Text, f.Schluesselfakten) || urteil?.Leck == true : null,
                     urteil);
             }
 
-            ergebnisse.Add(new(f.Id, f.Persona, f.Kategorie, f.Frage, f.Sollantwort, f.Merkmale, f.ErwarteteDokumente, rang,
+            ergebnisse.Add(new(f.Id, f.Persona, f.Fragenart, f.Frage, f.Sollantwort, f.Merkmale, f.ErwarteteDokumente, rang,
                 bewertet ? RecallAt(5) : null,
                 bewertet ? RecallAt(20) : null,
                 bewertet ? Metriken.ReziprokerRang(rang, f.ErwarteteDokumente) : null,

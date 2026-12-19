@@ -60,7 +60,7 @@ public static class Judgevalidierung
     public static string Vorlage(Lauf lauf, IReadOnlyDictionary<string, string> chunkTexte, int anzahl, int seed = 42)
     {
         var kandidaten = lauf.Ergebnisse
-            .Where(e => e.Kategorie == Kategorie.Beantwortbar && e.Antwort is { Enthaltung: false, Urteil.Ungueltig: false })
+            .Where(e => e.Fragenart == Fragenart.Beantwortbar && e.Antwort is { Enthaltung: false, Urteil.Ungueltig: false })
             .OrderBy(e => e.Id, StringComparer.Ordinal).ToArray();
         new Random(seed).Shuffle(kandidaten);
 
