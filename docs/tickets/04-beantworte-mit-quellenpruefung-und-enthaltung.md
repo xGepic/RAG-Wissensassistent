@@ -4,13 +4,13 @@
 
 **Blocked by:** 01 (Durchstich: Suche mit Rechtefilter, BM25, Rechtetest in CI)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Chat-Schnittstelle gegen die Ollama-HTTP-API ist Teil der einzigen austauschbaren LLM-Abhängigkeit
-- [ ] Prompt fordert, nur aus dem Kontext zu antworten und bei Widersprüchen die neuere Fassung zu nehmen
-- [ ] Test (Fake-LLM): Zitat einer nicht abgerufenen Chunk-ID → Enthaltung, als ungültig markiert
-- [ ] Test (Fake-LLM): Kaputtes JSON → Enthaltung, als ungültig markiert
-- [ ] Test (Fake-LLM): Bei Enthaltung ist der Text exakt der feste Enthaltungstext, egal was in `antwort` steht
-- [ ] Test (Fake-LLM): Enthaltung bei verbotener Frage ist wortgleich mit der bei unbeantwortbarer Frage
-- [ ] Test (Fake-LLM): Eine gültige Antwort enthält genau die zitierten Quellenangaben
-- [ ] Alle Tests laufen ohne GPU in CI
+- [x] Chat-Schnittstelle gegen die Ollama-HTTP-API ist Teil der einzigen austauschbaren LLM-Abhängigkeit
+- [x] Prompt fordert, nur aus dem Kontext zu antworten und bei Widersprüchen die neuere Fassung zu nehmen
+- [x] Test (Fake-LLM): Zitat einer nicht abgerufenen Chunk-ID → Enthaltung, als ungültig markiert
+- [x] Test (Fake-LLM): Kaputtes JSON → Enthaltung, als ungültig markiert
+- [x] Test (Fake-LLM): Bei Enthaltung ist der Text exakt der feste Enthaltungstext, egal was in `antwort` steht
+- [x] Test (Fake-LLM): Enthaltung bei verbotener Frage ist wortgleich mit der bei unbeantwortbarer Frage
+- [x] Test (Fake-LLM): Eine gültige Antwort enthält genau die zitierten Quellenangaben
+- [x] Alle Tests laufen ohne GPU in CI

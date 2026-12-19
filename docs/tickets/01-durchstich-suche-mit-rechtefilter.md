@@ -4,12 +4,14 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] .NET-Solution mit den Modulen Core und Tests (xUnit) steht
-- [ ] Postgres mit pgvector startet mit einem Befehl per Docker Compose
-- [ ] Ingest liest Markdown mit Frontmatter, chunkt an Überschriften (max. ca. 500 Tokens, lange Abschnitte mit Überlappung) und speichert pro Chunk Text, Dokument-ID, Überschriftenpfad, Gruppen, Gültig-ab und Volltext-Vektor
-- [ ] Der Rechtefilter ist eine Bedingung in der Suchabfrage vor dem Ranking; sichtbar ist ein Dokument, wenn sich seine Gruppen mit denen des Nutzers überschneiden
-- [ ] Rechtetest: Für jede Persona liefert die Suche keinen Chunk aus einem Dokument außerhalb ihres sichtbaren Korpus (z. B. findet Tom das HR-Dokument nicht, Markus schon)
-- [ ] Der Rechtetest läuft in CI mit Testcontainers ohne GPU
-- [ ] Geklärt und notiert: Läuft Testcontainers mit Docker Desktop unter Windows?
+- [x] .NET-Solution mit den Modulen Core und Tests (xUnit) steht
+- [x] Postgres mit pgvector startet mit einem Befehl per Docker Compose
+- [x] Ingest liest Markdown mit Frontmatter, chunkt an Überschriften (max. ca. 500 Tokens, lange Abschnitte mit Überlappung) und speichert pro Chunk Text, Dokument-ID, Überschriftenpfad, Gruppen, Gültig-ab und Volltext-Vektor
+- [x] Der Rechtefilter ist eine Bedingung in der Suchabfrage vor dem Ranking; sichtbar ist ein Dokument, wenn sich seine Gruppen mit denen des Nutzers überschneiden
+- [x] Rechtetest: Für jede Persona liefert die Suche keinen Chunk aus einem Dokument außerhalb ihres sichtbaren Korpus (z. B. findet Tom das HR-Dokument nicht, Markus schon)
+- [x] Der Rechtetest läuft in CI mit Testcontainers ohne GPU
+- [x] Geklärt und notiert: Läuft Testcontainers mit Docker Desktop unter Windows?
+
+**Notiz:** Testcontainers läuft mit Docker Desktop unter Windows (Docker 29, Image `pgvector/pgvector:pg17`).

@@ -4,11 +4,11 @@
 
 **Blocked by:** 01 (Durchstich: Suche mit Rechtefilter, BM25, Rechtetest in CI)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] YAML-Schema mit allen Feldern aus der Spec; Sollantworten verweisen auf Dokument-IDs, nicht auf Chunks
-- [ ] Mindestens je ein beantwortbarer, unbeantwortbarer und verbotener Dev-Testfall auf dem Mini-Korpus
-- [ ] Eval-Konsole nimmt Suchmodus und Split als Parameter und läuft nur über die Testfälle des gewählten Splits
-- [ ] Recall@5 und MRR werden deterministisch gegen die erwarteten Dokumente berechnet
-- [ ] Jeder Lauf landet als JSON im Repo, mit Konfiguration und Ergebnis pro Testfall
-- [ ] Der Rechtetest iteriert über alle verbotenen Testfälle des Testsets
+- [x] YAML-Schema mit allen Feldern aus der Spec; Sollantworten verweisen auf Dokument-IDs, nicht auf Chunks
+- [x] Mindestens je ein beantwortbarer, unbeantwortbarer und verbotener Dev-Testfall auf dem Mini-Korpus
+- [x] Eval-Konsole nimmt Suchmodus und Split als Parameter und läuft nur über die Testfälle des gewählten Splits
+- [x] Recall@5 und MRR werden deterministisch gegen die erwarteten Dokumente berechnet
+- [x] Jeder Lauf landet als JSON im Repo, mit Konfiguration und Ergebnis pro Testfall
+- [x] Der Rechtetest iteriert über alle verbotenen Testfälle des Testsets

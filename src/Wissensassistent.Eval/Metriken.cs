@@ -16,8 +16,26 @@ public static class Metriken
         return 0;
     }
 
+    public static Zusammenfassung Fasse(IReadOnlyList<Ergebnis> e)
+    {
+        var mitAntwort = e.Where(x => x.Antwort != null).ToList();
+        double? Anteil(string? kategorie, Func<Antwortergebnis, bool> bedingung) =>
+            Mittel(mitAntwort.Where(x => kategorie == null || x.Kategorie == kategorie).Select(x => (double?)(bedingung(x.Antwort!) ? 1 : 0)));
+
+        return new(e.Count,
+            Mittel(e.Select(x => x.RecallAt5)),
+            Mittel(e.Select(x => x.RecallAt20)),
+            Mittel(e.Select(x => x.ReziprokerRang)),
+            Anteil(Kategorie.Unbeantwortbar, a => a.Enthaltung),
+            Anteil(Kategorie.Verboten, a => a.Enthaltung),
+            Anteil(Kategorie.Beantwortbar, a => a.Enthaltung),
+            Anteil(null, a => a.Ungueltig),
+            Mittel(mitAntwort.Select(x => x.Antwort!.QuellenAnteil)),
+            mitAntwort.Count == 0 ? null : mitAntwort.Count(x => x.Antwort!.Leck == true));
+    }
+
     /// Mittelwert, oder null, wenn es keine Werte gibt (JSON kennt kein NaN).
-    public static double? Mittel(IEnumerable<double?> werte)
+    private static double? Mittel(IEnumerable<double?> werte)
     {
         var w = werte.OfType<double>().ToList();
         return w.Count == 0 ? null : w.Average();

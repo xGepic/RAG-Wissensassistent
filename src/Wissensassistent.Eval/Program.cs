@@ -6,7 +6,8 @@ using Wissensassistent.Eval;
 
 // Aufruf aus der Repo-Wurzel:
 //   ingest [--korpus korpus] [--embedding bge-m3 ...]
-//   lauf --split dev [--modus bm25|vektor|hybrid] [--embedding bge-m3]
+//   lauf --split dev [--modus bm25|vektor|hybrid] [--embedding bge-m3] [--chat <ollama-tag> [--seed 42]]
+//   Ohne --chat misst der Lauf nur das Retrieval.
 // Ollama unter OLLAMA_URL (Standard http://localhost:11434), Postgres unter WISSEN_DB.
 var befehl = args.FirstOrDefault();
 var opt = Optionen(args.Skip(1).ToArray());
@@ -38,13 +39,16 @@ switch (befehl)
             if (!(bool)(await pruefung.ExecuteScalarAsync())!)
                 throw new InvalidOperationException($"Keine Embeddings für '{embedding}', erst: ingest --embedding {embedding}");
         }
-        var cfg = new Konfiguration(Opt("split", "dev")!, modus, embedding);
-        var suche = new Suche(db, modus, embedding is null ? null : new OllamaLlm(http, embedding));
-        var lauf = await Evaluator.LaufeAsync(suche, Testset.Lade(Opt("testset", "testset/testset.yaml")!), cfg);
+        var chat = Opt("chat");
+        var cfg = new Konfiguration(Opt("split", "dev")!, modus, embedding, chat, Temperatur: 0, Seed: int.Parse(Opt("seed", "42")!));
+        var llm = new OllamaLlm(http, embedding, chat, cfg.Seed, cfg.Temperatur);
+        var suche = new Suche(db, modus, embedding is null ? null : llm);
+        var assistent = chat is null ? null : new Assistent(suche, llm);
+        var lauf = await Evaluator.LaufeAsync(suche, assistent, Testset.Lade(Opt("testset", "testset/testset.yaml")!), cfg);
         if (lauf.Ergebnisse.Count == 0) throw new InvalidOperationException($"Keine Testfälle im Split '{cfg.Split}'");
 
         Directory.CreateDirectory("laeufe");
-        var name = string.Join("_", new[] { $"{lauf.Zeit:yyyyMMdd-HHmmss}", cfg.Split, modus.ToString().ToLowerInvariant(), embedding }.OfType<string>());
+        var name = string.Join("_", new[] { $"{lauf.Zeit:yyyyMMdd-HHmmss}", cfg.Split, modus.ToString().ToLowerInvariant(), embedding, chat }.OfType<string>());
         var datei = Path.Combine("laeufe", string.Concat(name.Select(c => Path.GetInvalidFileNameChars().Contains(c) ? '-' : c)) + ".json");
         await File.WriteAllTextAsync(datei, JsonSerializer.Serialize(lauf, Json));
         Console.WriteLine(JsonSerializer.Serialize(lauf.Metriken, Json));

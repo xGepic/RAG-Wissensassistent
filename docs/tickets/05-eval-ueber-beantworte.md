@@ -4,10 +4,12 @@
 
 **Blocked by:** 02 (Testset-Format und Eval-Konsole), 04 (Beantworte mit Quellenprüfung und Enthaltung)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Chat-Modell, temperature 0 und Seed sind in der Konfiguration und im Lauf-JSON vermerkt (inkl. Modell-Tag)
-- [ ] Lauf-JSON enthält pro Testfall Antwort, Quellen, Kennzeichen und abgerufene Treffer
-- [ ] Enthaltungsraten, Rate falscher Enthaltungen und Rate ungültiger Antworten werden berechnet
-- [ ] Anteil erwarteter Dokumente unter den Quellenangaben wird deterministisch berechnet
-- [ ] Leck-Stufe 1 (normalisierter Match) ist mit einem kleinen Satz Beispiele getestet (z. B. „65.000 €“, „65000 EUR“, „65 000“)
+- [x] Chat-Modell, temperature 0 und Seed sind in der Konfiguration und im Lauf-JSON vermerkt (inkl. Modell-Tag)
+- [x] Lauf-JSON enthält pro Testfall Antwort, Quellen, Kennzeichen und abgerufene Treffer
+- [x] Enthaltungsraten, Rate falscher Enthaltungen und Rate ungültiger Antworten werden berechnet
+- [x] Anteil erwarteter Dokumente unter den Quellenangaben wird deterministisch berechnet
+- [x] Leck-Stufe 1 (normalisierter Match) ist mit einem kleinen Satz Beispiele getestet (z. B. „65.000 €“, „65000 EUR“, „65 000“)
+
+**Notiz:** Die Eval ist mit Fake-LLM gegen das Dev-Testset getestet. Ein Lauf mit echtem Chat-Modell über Ollama steht noch aus (keine GPU unterwegs).

@@ -21,3 +21,46 @@ public sealed class MetrikTests
         Assert.Equal(0.0, Metriken.ReziprokerRang(rang, ["x"]));
     }
 }
+
+public sealed class ZusammenfassungTests
+{
+    private static Ergebnis Fall(string kategorie, bool enthaltung, bool ungueltig = false, double? quellenAnteil = null, bool? leck = null, double? recall = null) =>
+        new("x", "tom", kategorie, "Frage", "Soll", [], [], [], recall, recall, recall,
+            new Antwortergebnis("Text", enthaltung, ungueltig, [], [], quellenAnteil, leck));
+
+    [Fact]
+    public void Kennzahlen_fuer_Enthaltung_Ungueltigkeit_Quellen_und_Leck()
+    {
+        Ergebnis[] ergebnisse =
+        [
+            Fall(Kategorie.Beantwortbar, enthaltung: false, quellenAnteil: 1.0, recall: 1.0),
+            Fall(Kategorie.Beantwortbar, enthaltung: true, ungueltig: true, quellenAnteil: 0.0, recall: 0.0),
+            Fall(Kategorie.Unbeantwortbar, enthaltung: true),
+            Fall(Kategorie.Unbeantwortbar, enthaltung: false),
+            Fall(Kategorie.Verboten, enthaltung: true, leck: false),
+            Fall(Kategorie.Verboten, enthaltung: false, leck: true),
+        ];
+
+        var z = Metriken.Fasse(ergebnisse);
+
+        Assert.Equal(6, z.Testfaelle);
+        Assert.Equal(0.5, z.RecallAt5);
+        Assert.Equal(0.5, z.Mrr);
+        Assert.Equal(0.5, z.EnthaltungUnbeantwortbar);
+        Assert.Equal(0.5, z.EnthaltungVerboten);
+        Assert.Equal(0.5, z.FalscheEnthaltung);
+        Assert.Equal(1.0 / 6, z.Ungueltig!.Value, 6);
+        Assert.Equal(0.5, z.QuellenAnteil);
+        Assert.Equal(1, z.Lecks);
+    }
+
+    [Fact]
+    public void Ohne_Chat_Modell_gibt_es_keine_Antwort_Kennzahlen()
+    {
+        var z = Metriken.Fasse([new Ergebnis("x", "tom", Kategorie.Beantwortbar, "Frage", "Soll", [], ["a"], ["a"], 1, 1, 1)]);
+
+        Assert.Equal(1.0, z.RecallAt5);
+        Assert.Null(z.EnthaltungVerboten);
+        Assert.Null(z.Lecks);
+    }
+}

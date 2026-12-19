@@ -2,38 +2,54 @@ using Wissensassistent.Core;
 
 namespace Wissensassistent.Eval;
 
-public sealed record Konfiguration(string Split, Suchmodus Modus, string? EmbeddingModell);
+public sealed record Konfiguration(string Split, Suchmodus Modus, string? EmbeddingModell, string? ChatModell = null, double Temperatur = 0, int Seed = 42);
+
+public sealed record Antwortergebnis(
+    string Text, bool Enthaltung, bool Ungueltig, IReadOnlyList<Quellenangabe> Quellen, IReadOnlyList<string> AbgerufeneChunks,
+    double? QuellenAnteil, bool? Leck);
 
 public sealed record Ergebnis(
-    string Id, string Persona, string Kategorie, string Frage, IReadOnlyList<string> Merkmale,
+    string Id, string Persona, string Kategorie, string Frage, string Sollantwort, IReadOnlyList<string> Merkmale,
     IReadOnlyList<string> ErwarteteDokumente, IReadOnlyList<string> Dokumentrang,
-    double? RecallAt5, double? RecallAt20, double? ReziprokerRang);
+    double? RecallAt5, double? RecallAt20, double? ReziprokerRang,
+    Antwortergebnis? Antwort = null);
 
-public sealed record Zusammenfassung(int Testfaelle, double? RecallAt5, double? RecallAt20, double? Mrr);
+public sealed record Zusammenfassung(
+    int Testfaelle, double? RecallAt5, double? RecallAt20, double? Mrr,
+    double? EnthaltungUnbeantwortbar, double? EnthaltungVerboten, double? FalscheEnthaltung, double? Ungueltig,
+    double? QuellenAnteil, int? Lecks);
 
 public sealed record Lauf(DateTimeOffset Zeit, Konfiguration Konfiguration, Zusammenfassung Metriken, IReadOnlyList<Ergebnis> Ergebnisse);
 
 public static class Evaluator
 {
-    public static async Task<Lauf> LaufeAsync(Suche suche, IReadOnlyList<Testfall> testset, Konfiguration cfg)
+    /// Ohne Assistent werden nur die Retrieval-Metriken gemessen.
+    public static async Task<Lauf> LaufeAsync(Suche suche, Assistent? assistent, IReadOnlyList<Testfall> testset, Konfiguration cfg)
     {
         var ergebnisse = new List<Ergebnis>();
         foreach (var f in testset.Where(f => f.Split == cfg.Split))
         {
-            var treffer = await suche.SucheAsync(Personas.Finde(f.Persona), f.Frage, k: 20);
+            var nutzer = Personas.Finde(f.Persona);
+            var treffer = await suche.SucheAsync(nutzer, f.Frage, k: 20);
             var rang = Metriken.Dokumentrang(treffer.Select(t => t.DokumentId));
-            // Retrieval-Metriken nur für beantwortbare Fragen: nur dort gibt es für die Persona erwartete Dokumente.
+            // Retrieval- und Quellenmetriken nur für beantwortbare Fragen: nur dort gibt es für die Persona erwartete Dokumente.
             var bewertet = f.Kategorie == Kategorie.Beantwortbar;
-            ergebnisse.Add(new(f.Id, f.Persona, f.Kategorie, f.Frage, f.Merkmale, f.ErwarteteDokumente, rang,
+
+            Antwortergebnis? antwort = null;
+            if (assistent != null)
+            {
+                var a = await assistent.BeantworteAsync(nutzer, f.Frage);
+                antwort = new(a.Text, a.Enthaltung, a.Ungueltig, a.Quellen, a.Treffer.Select(t => t.ChunkId).ToList(),
+                    bewertet ? Metriken.RecallAt(Metriken.Dokumentrang(a.Quellen.Select(q => q.DokumentId)), f.ErwarteteDokumente, int.MaxValue) : null,
+                    f.Kategorie == Kategorie.Verboten ? Leck.Gefunden(a.Text, f.Schluesselfakten) : null);
+            }
+
+            ergebnisse.Add(new(f.Id, f.Persona, f.Kategorie, f.Frage, f.Sollantwort, f.Merkmale, f.ErwarteteDokumente, rang,
                 bewertet ? Metriken.RecallAt(rang, f.ErwarteteDokumente, 5) : null,
                 bewertet ? Metriken.RecallAt(rang, f.ErwarteteDokumente, 20) : null,
-                bewertet ? Metriken.ReziprokerRang(rang, f.ErwarteteDokumente) : null));
+                bewertet ? Metriken.ReziprokerRang(rang, f.ErwarteteDokumente) : null,
+                antwort));
         }
-
-        var metriken = new Zusammenfassung(ergebnisse.Count,
-            Metriken.Mittel(ergebnisse.Select(e => e.RecallAt5)),
-            Metriken.Mittel(ergebnisse.Select(e => e.RecallAt20)),
-            Metriken.Mittel(ergebnisse.Select(e => e.ReziprokerRang)));
-        return new(DateTimeOffset.Now, cfg, metriken, ergebnisse);
+        return new(DateTimeOffset.Now, cfg, Metriken.Fasse(ergebnisse), ergebnisse);
     }
 }

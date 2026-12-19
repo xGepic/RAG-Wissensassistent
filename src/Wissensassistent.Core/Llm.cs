@@ -14,9 +14,9 @@ public interface ILlm
 }
 
 /// Spricht die Ollama-HTTP-API an. HttpClient.BaseAddress zeigt auf den Ollama-Server.
-public sealed class OllamaLlm(HttpClient http, string embeddingModell, string? chatModell = null, int seed = 42, double temperatur = 0) : ILlm
+public sealed class OllamaLlm(HttpClient http, string? embeddingModell, string? chatModell = null, int seed = 42, double temperatur = 0) : ILlm
 {
-    public string EmbeddingModell => embeddingModell;
+    public string EmbeddingModell => embeddingModell ?? throw new InvalidOperationException("Kein Embedding-Modell konfiguriert");
 
     /// JSON-Schema der strukturierten Antwort (Spec: enthaltung, antwort, quellen).
     public static readonly JsonObject Format = JsonNode.Parse("""
@@ -35,7 +35,7 @@ public sealed class OllamaLlm(HttpClient http, string embeddingModell, string? c
     {
         var antwort = await PostAsync("api/embed", new JsonObject
         {
-            ["model"] = embeddingModell,
+            ["model"] = EmbeddingModell,
             ["input"] = new JsonArray([.. texte.Select(t => JsonValue.Create(t))]),
         }, ct);
         var vektoren = antwort["embeddings"]!.Deserialize<float[][]>()!;
