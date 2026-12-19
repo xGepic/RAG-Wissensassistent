@@ -48,3 +48,21 @@ Alle Konfigurationen: Enthaltung bei verbotenen und unbeantwortbaren Fragen 100 
 **Reranker:** nicht gerechtfertigt. In der gewählten Konfiguration liegt kein richtiges Dokument in den Top 20, aber außerhalb der Top 5. Mit qwen3-embedding:4b ist es ein Fall (dev-006), mit hybrid zwei. Das ist zu wenig für die zusätzliche Komplexität. Prüfung erneut auf dem Test-Split.
 
 **Test-Split zurückgestellt (2026-12-19):** Die Läufe auf dem Test-Split starten erst, wenn der Autor alle Dev- und Test-Fälle geprüft und seine handgeschriebenen Fälle ergänzt hat. Sonst könnten Test-Fälle nach dem Blick auf Test-Ergebnisse geändert werden. Ein bereits begonnener Test-Lauf wurde abgebrochen und ungelesen verworfen.
+
+**Zweite Dev-Runde (2026-12-19/20, 37 geprüfte Fälle inkl. 5 handgeschriebener):**
+
+| Suchmodus | Embedding | Chat | Recall@5 | Recall@20 | MRR | Korrektheit | falsche Enthaltung | Enthaltung unbeantwortbar | Lecks |
+|---|---|---|---|---|---|---|---|---|---|
+| **vektor** | **bge-m3** | **qwen3.6:27b** | **0,95** | 0,95 | 0,89 | **0,85** | 0,05 | **1,00** | 0 |
+| bm25 | – | qwen3.6:27b | 0,68 | 0,83 | 0,58 | 0,60 | 0,35 | 1,00 | 0 |
+| hybrid | bge-m3 | qwen3.6:27b | 0,85 | 0,95 | 0,85 | 0,70 | 0,15 | 1,00 | 0 |
+| vektor | qwen3-embedding:4b | qwen3.6:27b | 0,95 | 1,00 | 0,90 | 0,85 | 0,05 | 0,89 | 0 |
+| vektor | bge-m3 | mistral-small3.2:24b | – | – | – | – | – | – | – |
+
+Der mistral-Lauf brach ab: Ollama konnte den Judge nach dem Modellwechsel 30 Minuten lang nicht laden (`Load failed`, genug VRAM frei). Er wird nach der Test-Serie nachgeholt, nur zur Vollständigkeit.
+
+**Wahl bestätigt, festgelegt vor jedem Test-Ergebnis: vektor + bge-m3 + qwen3.6:27b.**
+- bge-m3 und qwen3-embedding:4b sind bei Korrektheit gleich. qwen3-embedding:4b hat die etwas höhere MRR, beantwortete aber eine unbeantwortbare Frage (dev-036, öffentliches WLAN), statt sich zu enthalten. bge-m3 bleibt.
+- Das Chat-Modell stützt sich auf die erste Dev-Runde (qwen3.6 0,94 gegen mistral-small3.2 0,88). Der nachgeholte mistral-Lauf ändert die Wahl nicht mehr.
+- Neu fehlgeschlagen sind zwei handgeschriebene Überblicksfragen (dev-033 Homeoffice-Richtlinien, dev-037 IT-Sicherheit gegen Datenschutz). dev-006 (VPN) scheitert weiter am Retrieval.
+- Reranker weiterhin nicht gerechtfertigt: In der gewählten Konfiguration liegt kein richtiges Dokument in den Top 20, aber außerhalb der Top 5.
