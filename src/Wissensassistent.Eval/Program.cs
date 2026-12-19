@@ -1,6 +1,3 @@
-using System.Text.Encodings.Web;
-using System.Text.Json;
-using System.Text.Json.Serialization;
 using Wissensassistent.Core;
 using Wissensassistent.Eval;
 
@@ -8,6 +5,7 @@ using Wissensassistent.Eval;
 //   ingest [--korpus korpus] [--embedding bge-m3 ...]
 //   lauf --split dev [--modus bm25|vektor|hybrid] [--embedding bge-m3] [--chat <ollama-tag> [--judge <ollama-tag>] [--seed 42]]
 //   Ohne --chat misst der Lauf nur das Retrieval.
+//   report [--ausgabe docs/report.md]   erzeugt den Report aus laeufe/, ohne Modellaufruf
 // Ollama unter OLLAMA_URL (Standard http://localhost:11434), Postgres unter WISSEN_DB.
 var befehl = args.FirstOrDefault();
 var opt = Optionen(args.Skip(1).ToArray());
@@ -51,16 +49,19 @@ switch (befehl)
         var lauf = await Evaluator.LaufeAsync(suche, assistent, judge, Testset.Lade(Opt("testset", "testset/testset.yaml")!), cfg);
         if (lauf.Ergebnisse.Count == 0) throw new InvalidOperationException($"Keine Testfälle im Split '{cfg.Split}'");
 
-        Directory.CreateDirectory("laeufe");
-        var name = string.Join("_", new[] { $"{lauf.Zeit:yyyyMMdd-HHmmss}", cfg.Split, modus.ToString().ToLowerInvariant(), embedding, chat, judgeModell }.OfType<string>());
-        var datei = Path.Combine("laeufe", string.Concat(name.Select(c => Path.GetInvalidFileNameChars().Contains(c) ? '-' : c)) + ".json");
-        await File.WriteAllTextAsync(datei, JsonSerializer.Serialize(lauf, Json));
-        Console.WriteLine(JsonSerializer.Serialize(lauf.Metriken, Json));
+        var datei = LaufDatei.Speichere(lauf, "laeufe");
+        Console.WriteLine(LaufDatei.AlsJson(lauf.Metriken));
         Console.WriteLine($"Gespeichert: {datei}");
         return 0;
 
+    case "report":
+        var ausgabe = Opt("ausgabe", "docs/report.md")!;
+        await File.WriteAllTextAsync(ausgabe, Report.Erzeuge(LaufDatei.LadeAlle("laeufe")));
+        Console.WriteLine($"Report geschrieben: {ausgabe}");
+        return 0;
+
     default:
-        Console.Error.WriteLine("Befehle: ingest | lauf (siehe Kommentar in Program.cs)");
+        Console.Error.WriteLine("Befehle: ingest | lauf | report (siehe Kommentar in Program.cs)");
         return 1;
 }
 
@@ -76,14 +77,4 @@ static Dictionary<string, List<string>> Optionen(string[] a)
         liste.Add(a[i + 1]);
     }
     return d;
-}
-
-partial class Program
-{
-    static readonly JsonSerializerOptions Json = new()
-    {
-        WriteIndented = true,
-        Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping, // Umlaute lesbar lassen
-        Converters = { new JsonStringEnumConverter() },
-    };
 }

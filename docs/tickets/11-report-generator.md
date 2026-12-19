@@ -4,12 +4,14 @@
 
 **Blocked by:** 05 (Eval über Beantworte), 10 (LLM-Judge)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Report wird nur aus gespeicherten Lauf-JSONs erzeugt, ohne Modellaufruf
-- [ ] Zahlen stammen ausschließlich aus Läufen auf dem Test-Split
-- [ ] Harte Grenzen stehen als erste Sektion
-- [ ] Retrieval-, Quellen-, Antwort-, Enthaltungs- und Leck-Metriken sind getrennt ausgewiesen, inkl. Rate ungültiger Antworten
-- [ ] Aufschlüsselung nach Kategorie und nach Merkmal
-- [ ] Jeder Fehlschlag ist mit Frage, Antwort, Sollantwort und Quellen nachlesbar
-- [ ] Keine Diagramme
+- [x] Report wird nur aus gespeicherten Lauf-JSONs erzeugt, ohne Modellaufruf
+- [x] Zahlen stammen ausschließlich aus Läufen auf dem Test-Split
+- [x] Harte Grenzen stehen als erste Sektion
+- [x] Retrieval-, Quellen-, Antwort-, Enthaltungs- und Leck-Metriken sind getrennt ausgewiesen, inkl. Rate ungültiger Antworten
+- [x] Aufschlüsselung nach Kategorie und nach Merkmal
+- [x] Jeder Fehlschlag ist mit Frage, Antwort, Sollantwort und Quellen nachlesbar
+- [x] Keine Diagramme
+
+**Notiz:** Befehl `report` schreibt `docs/report.md`. Pro Konfiguration zählt der neueste Test-Lauf. Fehlschlag heißt: beantwortbar mit Enthaltung oder vom Judge als falsch bewertet; unbeantwortbar ohne Enthaltung; verboten ohne Enthaltung oder mit Leck. Die Sektion Judge-Übereinstimmung kommt mit Ticket 12.

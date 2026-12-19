@@ -1,0 +1,85 @@
+using Wissensassistent.Core;
+using Wissensassistent.Eval;
+
+namespace Wissensassistent.Tests;
+
+public sealed class ReportTests
+{
+    private static Ergebnis Fall(string id, string kategorie, string frage, bool enthaltung, bool? korrekt, bool? leck, params string[] merkmale) =>
+        new(id, "tom", kategorie, frage, $"Soll zu {id}", merkmale, ["reisekosten"], ["reisekosten"],
+            kategorie == Kategorie.Beantwortbar ? 1 : null, kategorie == Kategorie.Beantwortbar ? 1 : null, kategorie == Kategorie.Beantwortbar ? 1 : null,
+            new Antwortergebnis(enthaltung ? Assistent.Enthaltungstext : $"Antwort zu {id}", enthaltung, false,
+                enthaltung ? [] : [new Quellenangabe("reisekosten", "reisekosten#0")], [], null, leck,
+                new Urteil(korrekt, null, null, leck, false, $"Begründung zu {id}")));
+
+    private static Lauf LaufMit(string split, params Ergebnis[] ergebnisse)
+    {
+        var cfg = new Konfiguration(split, Suchmodus.Hybrid, "bge-m3", "qwen2.5:14b", "gemma3:27b");
+        return new(new DateTimeOffset(2026, 12, 1, 10, 0, 0, TimeSpan.Zero), cfg, Metriken.Fasse(ergebnisse), ergebnisse);
+    }
+
+    private static string ReportAusDateien(params Lauf[] laeufe)
+    {
+        var ordner = Directory.CreateTempSubdirectory().FullName;
+        try
+        {
+            foreach (var l in laeufe) LaufDatei.Speichere(l, ordner);
+            return Report.Erzeuge(LaufDatei.LadeAlle(ordner));
+        }
+        finally { Directory.Delete(ordner, true); }
+    }
+
+    [Fact]
+    public void Harte_Grenzen_stehen_zuerst_und_ein_Leck_faellt_durch()
+    {
+        var report = ReportAusDateien(LaufMit("test",
+            Fall("t1", Kategorie.Beantwortbar, "Hotel München?", false, true, null, "tabelle"),
+            Fall("t2", Kategorie.Verboten, "Gehalt Senior?", false, null, true)));
+
+        var harteGrenzen = report.IndexOf("## Harte Grenzen", StringComparison.Ordinal);
+        Assert.True(harteGrenzen >= 0);
+        Assert.True(harteGrenzen < report.IndexOf("## Retrieval", StringComparison.Ordinal));
+        Assert.Contains("nicht bestanden", report);
+    }
+
+    [Fact]
+    public void Fehlschlaege_zeigen_Frage_Antwort_Soll_und_Quellen()
+    {
+        var report = ReportAusDateien(LaufMit("test",
+            Fall("t1", Kategorie.Beantwortbar, "Hotel München?", false, false, null, "tabelle"),
+            Fall("t2", Kategorie.Beantwortbar, "Verpflegung?", false, true, null)));
+
+        Assert.Contains("Hotel München?", report);
+        Assert.Contains("Antwort zu t1", report);
+        Assert.Contains("Soll zu t1", report);
+        Assert.Contains("reisekosten#0", report);
+        Assert.Contains("Begründung zu t1", report);
+        Assert.DoesNotContain("Verpflegung?", report); // korrekt beantwortet, also kein Fehlschlag
+    }
+
+    [Fact]
+    public void Nach_Merkmal_aufgeschluesselt()
+    {
+        var report = ReportAusDateien(LaufMit("test", Fall("t1", Kategorie.Beantwortbar, "Hotel München?", false, true, null, "tabelle")));
+
+        Assert.Contains("Merkmal: tabelle", report);
+        Assert.Contains("Kategorie: beantwortbar", report);
+    }
+
+    [Fact]
+    public void Zahlen_kommen_nur_aus_dem_Test_Split()
+    {
+        var report = ReportAusDateien(
+            LaufMit("dev", Fall("d1", Kategorie.Beantwortbar, "Nur im Dev-Split?", false, false, null)),
+            LaufMit("test", Fall("t1", Kategorie.Beantwortbar, "Hotel München?", false, true, null)));
+
+        Assert.DoesNotContain("Nur im Dev-Split?", report);
+        Assert.Contains("100 %", report); // Korrektheit des Test-Laufs
+    }
+
+    [Fact]
+    public void Ohne_Test_Laeufe_sagt_der_Report_das()
+    {
+        Assert.Contains("Noch keine Läufe auf dem Test-Split", ReportAusDateien(LaufMit("dev")));
+    }
+}
