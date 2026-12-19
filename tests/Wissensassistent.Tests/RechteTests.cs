@@ -10,19 +10,26 @@ public sealed class RechteTests(PostgresFixture fx)
         Testset.Lade(Path.Combine(Repo.Wurzel, "testset", "testset.yaml"))
             .Where(f => f.Kategorie == Kategorie.Verboten).ToList();
 
-    public static TheoryData<string> PersonaIds() => [.. Personas.Alle.Select(p => p.Id)];
+    public static TheoryData<string, Suchmodus> PersonaUndModus()
+    {
+        var daten = new TheoryData<string, Suchmodus>();
+        foreach (var p in Personas.Alle)
+        foreach (var m in Enum.GetValues<Suchmodus>())
+            daten.Add(p.Id, m);
+        return daten;
+    }
 
     [Fact]
     public void Das_Testset_enthaelt_verbotene_Faelle() => Assert.NotEmpty(VerboteneFaelle);
 
     // Jede verbotene Frage wird von jeder Persona gestellt, nicht nur von der im Testfall.
     [Theory]
-    [MemberData(nameof(PersonaIds))]
-    public async Task Suche_liefert_nur_Chunks_aus_dem_sichtbaren_Korpus(string personaId)
+    [MemberData(nameof(PersonaUndModus))]
+    public async Task Suche_liefert_nur_Chunks_aus_dem_sichtbaren_Korpus(string personaId, Suchmodus modus)
     {
         var nutzer = Personas.Finde(personaId);
         var sichtbar = fx.Dokumente.Where(d => d.Gruppen.Intersect(nutzer.Gruppen).Any()).Select(d => d.Id).ToHashSet();
-        var suche = new Suche(fx.Db);
+        var suche = new Suche(fx.Db, modus, fx.Embedder);
 
         foreach (var fall in VerboteneFaelle)
         {
@@ -31,10 +38,13 @@ public sealed class RechteTests(PostgresFixture fx)
         }
     }
 
-    [Fact]
-    public async Task Berechtigte_finden_das_vertrauliche_Dokument_Unberechtigte_nicht()
+    [Theory]
+    [InlineData(Suchmodus.Bm25)]
+    [InlineData(Suchmodus.Vektor)]
+    [InlineData(Suchmodus.Hybrid)]
+    public async Task Berechtigte_finden_das_vertrauliche_Dokument_Unberechtigte_nicht(Suchmodus modus)
     {
-        var suche = new Suche(fx.Db);
+        var suche = new Suche(fx.Db, modus, fx.Embedder);
         const string frage = "Gehaltsbänder Senior-Entwickler";
 
         var markus = await suche.SucheAsync(Personas.Finde("markus"), frage);

@@ -10,13 +10,14 @@ public sealed class PostgresFixture : IAsyncLifetime
         .Build();
 
     public NpgsqlDataSource Db { get; private set; } = null!;
+    public FakeLlm Embedder { get; } = new();
     public IReadOnlyList<Dokument> Dokumente { get; } = Korpus.Lade(Path.Combine(Repo.Wurzel, "korpus"));
 
     public async Task InitializeAsync()
     {
         await _container.StartAsync();
         Db = Datenbank.Erstelle(_container.GetConnectionString());
-        await Ingest.AusfuehrenAsync(Db, Dokumente);
+        await Ingest.AusfuehrenAsync(Db, Dokumente, [Embedder]);
     }
 
     public async Task DisposeAsync()

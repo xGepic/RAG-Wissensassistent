@@ -2,7 +2,7 @@ using Wissensassistent.Core;
 
 namespace Wissensassistent.Eval;
 
-public sealed record Konfiguration(string Split, string Modus);
+public sealed record Konfiguration(string Split, Suchmodus Modus, string? EmbeddingModell);
 
 public sealed record Ergebnis(
     string Id, string Persona, string Kategorie, string Frage, IReadOnlyList<string> Merkmale,

@@ -1,36 +1,53 @@
 using System.Text.Encodings.Web;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using Wissensassistent.Core;
 using Wissensassistent.Eval;
 
 // Aufruf aus der Repo-Wurzel:
-//   ingest [--korpus korpus]
-//   lauf --split dev [--modus bm25]
+//   ingest [--korpus korpus] [--embedding bge-m3 ...]
+//   lauf --split dev [--modus bm25|vektor|hybrid] [--embedding bge-m3]
+// Ollama unter OLLAMA_URL (Standard http://localhost:11434), Postgres unter WISSEN_DB.
 var befehl = args.FirstOrDefault();
 var opt = Optionen(args.Skip(1).ToArray());
-string Opt(string name, string standard) => opt.TryGetValue(name, out var w) ? w[^1] : standard;
+string? Opt(string name, string? standard = null) => opt.TryGetValue(name, out var w) ? w[^1] : standard;
 
 await using var db = Datenbank.Erstelle(Environment.GetEnvironmentVariable("WISSEN_DB") ?? Datenbank.StandardVerbindung);
+using var http = new HttpClient
+{
+    BaseAddress = new Uri(Environment.GetEnvironmentVariable("OLLAMA_URL") ?? "http://localhost:11434/"),
+    Timeout = TimeSpan.FromMinutes(10),
+};
 
 switch (befehl)
 {
     case "ingest":
-        var dokumente = Korpus.Lade(Opt("korpus", "korpus"));
-        await Ingest.AusfuehrenAsync(db, dokumente);
-        Console.WriteLine($"{dokumente.Count} Dokumente ingestet.");
+        var dokumente = Korpus.Lade(Opt("korpus", "korpus")!);
+        var embedder = opt.GetValueOrDefault("embedding", []).Select(m => (ILlm)new OllamaLlm(http, m)).ToList();
+        await Ingest.AusfuehrenAsync(db, dokumente, embedder);
+        Console.WriteLine($"{dokumente.Count} Dokumente ingestet, Embeddings: {string.Join(", ", embedder.Select(e => e.EmbeddingModell).DefaultIfEmpty("keine"))}.");
         return 0;
 
     case "lauf":
-        var cfg = new Konfiguration(Opt("split", "dev"), Opt("modus", "bm25"));
-        var lauf = await Evaluator.LaufeAsync(new Suche(db), Testset.Lade(Opt("testset", "testset/testset.yaml")), cfg);
-        Directory.CreateDirectory("laeufe");
-        var datei = Path.Combine("laeufe", $"{lauf.Zeit:yyyyMMdd-HHmmss}_{cfg.Split}_{cfg.Modus}.json");
-        await File.WriteAllTextAsync(datei, JsonSerializer.Serialize(lauf, new JsonSerializerOptions
+        var modus = Enum.Parse<Suchmodus>(Opt("modus", "bm25")!, ignoreCase: true);
+        var embedding = modus == Suchmodus.Bm25 ? null : Opt("embedding", "bge-m3");
+        if (embedding != null)
         {
-            WriteIndented = true,
-            Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping, // Umlaute lesbar lassen
-        }));
-        Console.WriteLine(JsonSerializer.Serialize(lauf.Metriken));
+            await using var pruefung = db.CreateCommand("select exists(select 1 from embedding where modell = $1)");
+            pruefung.Parameters.Add(new() { Value = embedding });
+            if (!(bool)(await pruefung.ExecuteScalarAsync())!)
+                throw new InvalidOperationException($"Keine Embeddings für '{embedding}', erst: ingest --embedding {embedding}");
+        }
+        var cfg = new Konfiguration(Opt("split", "dev")!, modus, embedding);
+        var suche = new Suche(db, modus, embedding is null ? null : new OllamaLlm(http, embedding));
+        var lauf = await Evaluator.LaufeAsync(suche, Testset.Lade(Opt("testset", "testset/testset.yaml")!), cfg);
+        if (lauf.Ergebnisse.Count == 0) throw new InvalidOperationException($"Keine Testfälle im Split '{cfg.Split}'");
+
+        Directory.CreateDirectory("laeufe");
+        var name = string.Join("_", new[] { $"{lauf.Zeit:yyyyMMdd-HHmmss}", cfg.Split, modus.ToString().ToLowerInvariant(), embedding }.OfType<string>());
+        var datei = Path.Combine("laeufe", string.Concat(name.Select(c => Path.GetInvalidFileNameChars().Contains(c) ? '-' : c)) + ".json");
+        await File.WriteAllTextAsync(datei, JsonSerializer.Serialize(lauf, Json));
+        Console.WriteLine(JsonSerializer.Serialize(lauf.Metriken, Json));
         Console.WriteLine($"Gespeichert: {datei}");
         return 0;
 
@@ -41,8 +58,8 @@ switch (befehl)
 
 static Dictionary<string, List<string>> Optionen(string[] a)
 {
-    var d = new Dictionary<string, List<string>>();
     if (a.Length % 2 != 0) throw new ArgumentException("Optionen kommen paarweise: --name wert");
+    var d = new Dictionary<string, List<string>>();
     for (var i = 0; i < a.Length; i += 2)
     {
         if (!a[i].StartsWith("--")) throw new ArgumentException($"Unerwartetes Argument '{a[i]}'");
@@ -51,4 +68,14 @@ static Dictionary<string, List<string>> Optionen(string[] a)
         liste.Add(a[i + 1]);
     }
     return d;
+}
+
+partial class Program
+{
+    static readonly JsonSerializerOptions Json = new()
+    {
+        WriteIndented = true,
+        Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping, // Umlaute lesbar lassen
+        Converters = { new JsonStringEnumConverter() },
+    };
 }
