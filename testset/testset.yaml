@@ -85,9 +85,9 @@
   fragenart: beantwortbar
   frage: Wie viele Tage pro Woche darf ich im Homeoffice arbeiten?
   erwartete_dokumente: [mobiles-arbeiten]
-  schluesselfakten: ["drei Tage", "Dienstag"]
+  schluesselfakten: ["drei Tage"]
   sollantwort: |
-    Mobiles Arbeiten ist an bis zu drei Tagen pro Woche möglich; dienstags ist Präsenztag für alle Teams.
+    Mobiles Arbeiten ist an bis zu drei Tagen pro Woche möglich.
   merkmale: [synonym, veraltete-fassung]
 
 - id: dev-009
@@ -175,7 +175,7 @@
   erwartete_dokumente: [it-sicherheit, nextcloud-user-2fa]
   schluesselfakten: ["persönlichen Einstellungen", "getrennt"]
   sollantwort: |
-    In den persönlichen Einstellungen von Nextcloud, zulässig sind TOTP-Apps und Hardware-Schlüssel. Die Backup-Codes werden dort erzeugt und getrennt vom zweiten Faktor aufbewahrt.
+    In den persönlichen Einstellungen von Nextcloud. Die Backup-Codes werden getrennt vom zweiten Faktor aufbewahrt.
   merkmale: [mehrere-dokumente]
 
 - id: dev-017

@@ -36,6 +36,7 @@ public sealed class JudgeTests
         Assert.Contains("Bis 160 € pro Nacht.", nachricht);
         Assert.Contains("München: 160 € pro Nacht", nachricht);
         Assert.Contains("28 € pro Tag", nachricht); // Treue bezieht sich auf alle abgerufenen Quellen, nicht nur die angegebenen
+        Assert.Contains("gültig ab 2025-01-01", nachricht); // der Assistent sieht das Datum, also muss der Judge es auch sehen
     }
 
     [Fact]

@@ -77,7 +77,7 @@ public sealed class Judge(ILlm llm)
         // Treue misst die Spec gegen alle abgerufenen Quellen; die angegebenen sind markiert.
         sb.Append("Abgerufene Quellen (* = in der Antwort als Quelle angegeben):\n");
         foreach (var t in antwort.Treffer)
-            sb.Append($"{(angegeben.Contains(t.ChunkId) ? "*" : "")}[{t.ChunkId}] {t.Titel}\n{t.Text}\n\n");
+            sb.Append($"{(angegeben.Contains(t.ChunkId) ? "*" : "")}[{t.ChunkId}] {t.Titel} (gültig ab {t.GueltigAb:yyyy-MM-dd})\n{t.Text}\n\n");
         return sb.Append($"Antwort des Assistenten: {antwort.Text}").ToString();
     }
 }
