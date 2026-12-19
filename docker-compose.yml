@@ -6,7 +6,7 @@ services:
       POSTGRES_PASSWORD: wissen
       POSTGRES_DB: wissen
     ports:
-      - "5432:5432"
+      - "${WISSEN_PG_PORT:-5432}:5432"  # anderer Port, falls lokal schon ein Postgres auf 5432 läuft
     volumes:
       - pgdata:/var/lib/postgresql/data
 volumes:

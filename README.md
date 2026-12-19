@@ -48,6 +48,8 @@ Voraussetzungen: .NET SDK 11 und Docker. Für Läufe mit Modellen zusätzlich Ol
 
 ```bash
 docker compose up -d                                   # Postgres mit pgvector
+# Läuft lokal schon ein Postgres auf 5432: WISSEN_PG_PORT=5433 in .env setzen
+# und WISSEN_DB="Host=localhost;Port=5433;Username=wissen;Password=wissen;Database=wissen" exportieren.
 dotnet test                                            # Kernlogik und Rechtetest, ohne GPU
 
 ollama pull bge-m3
