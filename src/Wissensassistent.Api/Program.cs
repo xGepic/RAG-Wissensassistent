@@ -21,6 +21,17 @@ app.UseStaticFiles();
 // Kein echtes Login (Spec): die Persona kommt mit jeder Anfrage.
 app.MapGet("/api/personas", () => Personas.Alle);
 
+// Gespeicherte Eval-Läufe für die Diagramme: pro Konfiguration der neueste Lauf auf dem Test-Split.
+app.MapGet("/api/laeufe", (IWebHostEnvironment env) =>
+{
+    var ordner = Path.Combine(env.ContentRootPath, cfg["Laeufe:Ordner"] ?? "laeufe");
+    if (!Directory.Exists(ordner)) return Results.Text("[]", "application/json");
+    var neueste = Directory.EnumerateFiles(ordner, "*_test_*.json").Order(StringComparer.Ordinal)
+        .GroupBy(d => Path.GetFileName(d)[16..]) // Dateiname ohne Zeitstempel "yyyyMMdd-HHmmss_" = Konfiguration
+        .Select(g => File.ReadAllText(g.Last()));
+    return Results.Text($"[{string.Join(',', neueste)}]", "application/json");
+});
+
 app.MapPost("/api/fragen", async (FrageAnfrage anfrage, Assistent assistent) =>
 {
     var nutzer = Personas.Alle.FirstOrDefault(p => p.Id == anfrage.PersonaId);

@@ -66,6 +66,23 @@ public sealed partial class ApiTests(PostgresFixture fx)
     }
 
     [Fact]
+    public async Task Liefert_pro_Konfiguration_den_neuesten_Testlauf()
+    {
+        var ordner = Directory.CreateTempSubdirectory().FullName;
+        File.WriteAllText(Path.Combine(ordner, "20261220-010000_test_vektor_a.json"), """{"Lauf":"alt"}""");
+        File.WriteAllText(Path.Combine(ordner, "20261220-020000_test_vektor_a.json"), """{"Lauf":"neu"}""");
+        File.WriteAllText(Path.Combine(ordner, "20261220-030000_test_bm25_a.json"), """{"Lauf":"bm25"}""");
+        File.WriteAllText(Path.Combine(ordner, "20261220-040000_dev_vektor_a.json"), """{"Lauf":"dev"}""");
+        using var http = new WebApplicationFactory<FrageAnfrage>()
+            .WithWebHostBuilder(b => b.UseSetting("Laeufe:Ordner", ordner))
+            .CreateClient();
+
+        var laeufe = await http.GetFromJsonAsync<List<JsonElement>>("/api/laeufe");
+
+        Assert.Equal(["bm25", "neu"], laeufe!.Select(l => l.GetProperty("Lauf").GetString()).Order());
+    }
+
+    [Fact]
     public async Task Liefert_die_sechs_Personas_und_die_Seite()
     {
         using var http = Client();

@@ -19,6 +19,9 @@ services:
       ConnectionStrings__Wissen: "Host=postgres;Port=5432;Username=wissen;Password=wissen;Database=wissen"
       Ollama__Url: "http://host.docker.internal:11434/"  # Ollama läuft auf dem Rechner, nicht im Container
       Ollama__Chat: "qwen3.6:27b"
+      Laeufe__Ordner: "/laeufe"
+    volumes:
+      - ./laeufe:/laeufe:ro  # Eval-Läufe für die Diagramme der Startseite
     extra_hosts:
       - "host.docker.internal:host-gateway"
     depends_on:

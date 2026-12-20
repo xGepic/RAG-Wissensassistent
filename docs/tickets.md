@@ -334,3 +334,19 @@ Der mistral-Lauf brach ab: Ollama konnte den Judge nach dem Modellwechsel 30 Min
 - [x] Ein Test prüft, dass die API für Tom keine HR-Inhalte liefert
 
 **Notiz:** Start mit `dotnet run --project src/Wissensassistent.Api`. Vorher in der Konfiguration `Ollama:Chat` setzen, z. B. per Umgebungsvariable `Ollama__Chat=<tag>`. Die Quellenangaben bringen den Text des zitierten Chunks mit und klappen auf der Seite auf. Einen eigenen Dokument-Endpunkt mit weiterer Rechteprüfung braucht es deshalb nicht. Mit einem echten Modell und im Browser ist die Seite noch nicht ausprobiert (keine GPU unterwegs).
+
+## 15: Startseite mit Messergebnissen, UI im Fluent-Stil
+
+**What to build:** Die Einzelseite bekommt eine Startseite für Portfolio-Besucher: Kernaussage, Kennzahlen und Diagramme aus den gespeicherten Läufen, darunter der Assistent. Optik einer Business-App im Fluent-2-Stil (Wunsch des Autors: „Microsoft-Dynamics-Look“), ohne Microsoft-Marken.
+
+**Blocked by:** 13, 14
+
+**Status:** done
+
+- [x] `GET /api/laeufe` liefert pro Konfiguration den neuesten Lauf auf dem Test-Split (Ordner `Laeufe:Ordner`, in Docker als `/laeufe` eingebunden)
+- [x] Startbanner mit echtem Beispiel aus dem Prüflauf, Kacheln für die harten Grenzen, Korrektheit und Recall@5
+- [x] Diagramme: Varianten im Vergleich (umschaltbare Messgröße), Ergebnis nach Fragenart, MRR je Suche, Heatmap Merkmal × Variante, Tabelle aller Kennzahlen
+- [x] Assistent zeigt die sichtbaren und gesperrten Bereiche der gewählten Persona
+- [x] Ein Test prüft, dass der Endpunkt nur den neuesten Test-Lauf pro Konfiguration liefert
+
+**Notiz:** Produkt- und Designentscheidungen stehen in `PRODUCT.md` und `DESIGN.md`. Der Assistent selbst ist nach dem Umbau nicht mit echtem Modell ausprobiert; seine Antwortdarstellung ist bis auf die Optik unverändert.

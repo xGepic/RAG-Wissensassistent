@@ -78,7 +78,7 @@ Danach genügt zum Starten:
 docker compose up -d
 ```
 
-Dann im Browser http://localhost:5147 öffnen, eine Person wählen und eine Frage stellen. Die erste Antwort dauert etwas länger, weil Ollama das Modell erst lädt. Beenden mit `docker compose stop`.
+Dann im Browser http://localhost:5147 öffnen. Die Startseite zeigt die Messergebnisse als Diagramme, darunter kann man eine Person wählen und eine Frage stellen. Die erste Antwort dauert etwas länger, weil Ollama das Modell erst lädt. Beenden mit `docker compose stop`.
 
 Läuft auf deinem Rechner schon ein Postgres auf Port 5432, setze `WISSEN_PG_PORT=5433` in einer Datei `.env` und für die Konsole `WISSEN_DB="Host=localhost;Port=5433;Username=wissen;Password=wissen;Database=wissen"` als Umgebungsvariable.
 
