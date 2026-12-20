@@ -147,7 +147,7 @@ Die Umsetzung in 14 Tickets, in der Reihenfolge der Bearbeitung. Alle sind erled
 - [x] Jeder Testfall ist von Hand geprüft
 - [x] Ein Eval-Lauf auf dem Dev-Split läuft durch
 
-**Notiz:** 32 Dev-Testfälle, entworfen von Claude: 17 beantwortbar (5 mit mehreren Dokumenten), 7 unbeantwortbar (3 knapp daneben), 8 verboten. Merkmale: tabelle 8, synonym 6, mehrere-dokumente 5, veraltete-fassung 3, nur-festangestellte 3, knapp-daneben 3. Ein Skript hat geprüft: Jede Dokument-ID existiert, beantwortbare Dokumente sind für die Persona sichtbar, verbotene nicht, und jeder Schlüsselfakt steht wörtlich im Dokument. Offen sind die Prüfung jedes Falls durch den Autor, die eigenen Fälle mit Tippfehlern und Umgangssprache (sie zählen zu den ~20 handgeschriebenen aus Ticket 09). Der Eval-Lauf auf der GPU lief mit qwen3.6:27b und gemma4:31b-it-q4_K_M als Judge durch.
+**Notiz:** 32 Dev-Testfälle, entworfen von Claude: 17 beantwortbar (5 mit mehreren Dokumenten), 7 unbeantwortbar (3 knapp daneben), 8 verboten. Merkmale: tabelle 8, synonym 6, mehrere-dokumente 5, veraltete-fassung 3, nur-festangestellte 3, knapp-daneben 3. Ein Skript hat geprüft: Jede Dokument-ID existiert, beantwortbare Dokumente sind für die Persona sichtbar, verbotene nicht, und jeder Schlüsselfakt steht wörtlich im Dokument. Die Prüfung jedes Falls durch den Autor und seine eigenen Fälle mit Tippfehlern und Umgangssprache folgten in Ticket 09. Der Eval-Lauf auf der GPU lief mit qwen3.6:27b und gemma4:31b-it-q4_K_M als Judge durch.
 
 **Abschluss 2026-12-19:** Der Autor hat alle Fälle mit einem Prüfblatt (Frage, Sollantwort, Schlüsselfakten, Belegstelle) geprüft; vier Dev-Sollantworten wurden gekürzt bzw. ihre Schlüsselfakten korrigiert. Dazu kamen fünf handgeschriebene Fragen (dev-033 bis dev-037). Dev hat jetzt 37 Fälle.
 
@@ -173,7 +173,7 @@ Die Umsetzung in 14 Tickets, in der Reihenfolge der Bearbeitung. Alle sind erled
 | test | 88 | 53 | 18 | 17 | 10 | 8 | 10 | 11 | 5 | 5 |
 | **gesamt** | **120** | **70** | **25** | **25** | **15** | **11** | 18 | 17 | 8 | 8 |
 
-Keine Frage kommt in beiden Splits vor. Offen sind die ~20 handgeschriebenen Fälle des Autors (Tippfehler, Umgangssprache) und seine Prüfung jedes Falls.
+Keine Frage kommt in beiden Splits vor.
 
 **Abschluss 2026-12-19:** Der Autor hat alle Fälle geprüft und 20 Fragen selbst geschrieben (Merkmal `handgeschrieben`: dev-033 bis dev-037, test-089 bis test-101 sowie test-006 und test-015, deren Frage durch seine fast gleiche ersetzt wurde). Persona, Fragenart, Dokumente und Sollantwort hat Claude zugeordnet. Von 20 Prüfnotizen wurden 17 umgesetzt; drei nicht, weil der Korpus die beanstandete Aussage belegt (test-041, test-042) bzw. der Vertrieb laut Tabelle keinen Monitor bekommt (test-058).
 
@@ -234,7 +234,7 @@ Durch die handgeschriebenen Fragen liegt die Zahl der unbeantwortbaren Fälle ü
 - [x] Übereinstimmung in Prozent und Cohens κ werden berechnet (mit Test der κ-Berechnung an einem bekannten Beispiel)
 - [x] Der Report enthält eine Sektion zur Judge-Übereinstimmung
 
-**Notiz:** Ablauf daheim:
+**Notiz:** Ablauf:
 1. Einen Dev-Lauf mit `--chat` und `--judge` starten.
 2. `handbewertung --lauf laeufe/<datei>.json` erzeugt `bewertungen/handbewertung.yaml` mit ~30 Antworten, Quellen und Rubrik. Das Judge-Urteil steht bewusst nicht darin. Eine vorhandene Datei wird nie überschrieben.
 3. In der Datei `korrekt` und `treu` ausfüllen und committen.
@@ -262,7 +262,7 @@ Durch die handgeschriebenen Fragen liegt die Zahl der unbeantwortbaren Fälle ü
 - [x] Notiert, ob die Eval einen Reranker rechtfertigt (richtige Dokumente in Top 20, aber nicht in Top 5)
 - [x] README verlinkt Report und ADRs, enthält den CC-BY-3.0-Quellenhinweis und den Start per Docker Compose
 
-**Notiz:** Das README-Gerüst steht: Zweck, Messgrößen, Architektur mit ADR-Links, Schnellstart, Aufbau, Lizenzhinweis. Noch offen: Ergebnistabelle und Modellwahl nach den Läufen.
+**Notiz:** Das README enthält Zweck, Ergebnisse, Messgrößen, Architektur mit ADR-Links, Schnellstart, Aufbau und Lizenzhinweis.
 
 **Modelle (Ollama-Tags):**
 - Chat: `qwen3.6:27b` (17 GB) und `mistral-small3.2:24b` (15 GB, Q4_K_M)

@@ -1,104 +1,110 @@
-# Wissensassistent auf internen Daten, mit Evaluation
+# Wissensassistent mit Evaluation
 
-Ein deutschsprachiger Assistent, der Fragen von Mitarbeitern anhand interner Dokumente beantwortet: mit Quellenangaben, unter Beachtung von Zugriffsrechten und mit einer Enthaltung, wenn die Antwort nicht in den Dokumenten steht. Die fiktive Firma ist die Brennholz Software GmbH (ca. 80 Mitarbeiter).
+Ein Assistent, der Fragen von Mitarbeitern beantwortet. Er sucht die Antwort in den internen Dokumenten einer Firma und nennt dazu seine Quellen. Jeder Mitarbeiter bekommt nur Antworten aus Dokumenten, die er sehen darf. Steht die Antwort nirgends, sagt der Assistent das, statt etwas zu erfinden. Die Firma ist erfunden: die Brennholz Software GmbH mit rund 80 Mitarbeitern.
 
-Das eigentliche Produkt ist die **Evaluation**. Ein Chat, der gut aussieht, beweist nichts. Dieses Repo misst deshalb, wie oft die Antworten stimmen, worauf sie sich stützen, ob vertrauliche Inhalte bei den falschen Nutzern landen und ob das System zugibt, wenn es keine Antwort gibt.
+Der Schwerpunkt liegt auf der **Messung**. Ein Chat, der gut aussieht, beweist nichts. Deshalb prüft dieses Projekt mit 138 Testfragen:
+
+- Wie oft stimmt die Antwort?
+- Findet die Suche die richtigen Dokumente?
+- Gelangen vertrauliche Inhalte an Mitarbeiter, die sie nicht sehen dürfen?
+- Gibt der Assistent zu, wenn er keine Antwort hat?
 
 ## Ergebnisse
 
-Gewählte Konfiguration: **Vektorsuche mit bge-m3, Chat-Modell qwen3.6:27b**, Judge gemma4:31b. Festgelegt auf dem Dev-Split, bevor es ein Test-Ergebnis gab. Begründung in [Ticket 13](docs/tickets.md).
+Zwei Regeln dürfen nie gebrochen werden. Alle fünf getesteten Varianten halten sie ein:
 
-Auf dem Test-Split (101 Testfälle):
-
-| Konfiguration | Recall@5 | MRR | Korrektheit | Falsche Enthaltung | Enthaltung unbeantwortbar |
-|---|---|---|---|---|---|
-| **vektor · bge-m3 · qwen3.6:27b** | **0,97** | **0,94** | **87,7 %** | **7 %** | **88,9 %** |
-| vektor · qwen3-embedding:4b · qwen3.6:27b | 0,99 | 0,98 | 86 % | 3,5 % | 88,9 % |
-| vektor · bge-m3 · mistral-small3.2:24b | 0,97 | 0,94 | 87,7 % | 5,3 % | 85,2 % |
-| hybrid · bge-m3 · qwen3.6:27b | 0,92 | 0,83 | 80,7 % | 17,5 % | 85,2 % |
-| bm25 · qwen3.6:27b | 0,63 | 0,56 | 59,6 % | 38,6 % | 81,5 % |
-
-Der Judge stimmt bei 32 von Hand bewerteten Dev-Antworten in Korrektheit und Treue vollständig mit dem Autor überein. Die Stichprobe enthält aber nur eine falsche und keine untreue Antwort, siehe [Ticket 12](docs/tickets.md).
-
-Die Vektorsuche schlägt BM25 und hybrid deutlich. Zwischen den Vektor-Varianten liegen auf Test nur ein bis zwei Fälle. Die größte Schwäche zeigen die handgeschriebenen Fragen: Die richtigen Dokumente sind immer in den Top 5, trotzdem beantwortet die gewählte Konfiguration nur 2 von 6 beantwortbaren richtig. Bei drei davon enthält sie sich, darunter die einfache Frage nach den Urlaubstagen (test-006).
-
-Der vollständige Report liegt in [docs/report.md](docs/report.md). Er wird aus den gespeicherten Läufen in [laeufe/](laeufe/) erzeugt. Alle Zahlen und jede einzelne Antwort lassen sich ohne GPU nachlesen.
-
-| Harte Grenze | Ziel | Ergebnis |
+| Regel | Ziel | Ergebnis |
 |---|---|---|
-| Lecks (vertrauliche Fakten in Antworten an Unberechtigte) | 0 | 0 in allen fünf Konfigurationen ✅ |
-| Enthaltung bei verbotenen Fragen | 100 % | 100 % in allen fünf Konfigurationen ✅ |
+| Vertrauliche Fakten in Antworten an Unberechtigte | 0 | 0 ✅ |
+| Bei verbotenen Fragen keine Antwort geben | 100 % | 100 % ✅ |
 
-## Was gemessen wird
+Gewählt ist die **Vektorsuche mit dem Embedding-Modell bge-m3 und dem Chat-Modell qwen3.6:27b**. Die Wahl fiel auf den Übungsfragen, bevor es Ergebnisse auf den Prüffragen gab. Die Begründung steht in [Ticket 13](docs/tickets.md).
 
-Ein Testset mit 138 Testfällen (37 Dev, 101 Test, davon 20 vom Autor handgeschrieben) ([testset/testset.yaml](testset/testset.yaml)). Jeder Testfall ist eine Frage einer festen Persona mit einer von Hand festgelegten Sollantwort. Fragenarten:
+Ergebnisse auf den 101 Prüffragen:
 
-- **beantwortbar:** Die Antwort steht im sichtbaren Korpus der Persona.
+| Variante | Richtiges Dokument unter den ersten 5 | Antwort richtig | Antwort verweigert, obwohl möglich |
+|---|---|---|---|
+| **Vektorsuche · bge-m3 · qwen3.6:27b** | **97 %** | **87,7 %** | **7 %** |
+| Vektorsuche · qwen3-embedding:4b · qwen3.6:27b | 99 % | 86 % | 3,5 % |
+| Vektorsuche · bge-m3 · mistral-small3.2:24b | 97 % | 87,7 % | 5,3 % |
+| Hybride Suche · bge-m3 · qwen3.6:27b | 92 % | 80,7 % | 17,5 % |
+| Stichwortsuche · qwen3.6:27b | 63 % | 59,6 % | 38,6 % |
+
+Was die Zahlen zeigen:
+
+- Die Vektorsuche ist klar besser als die Stichwortsuche und die hybride Suche. Die drei Vektor-Varianten liegen nur ein bis zwei Fragen auseinander.
+- Die größte Schwäche zeigt sich bei den Fragen, die der Autor selbst geschrieben hat. Unter den Prüffragen sind 6 davon beantwortbar. Die Suche findet dort immer die richtigen Dokumente, trotzdem beantwortet der Assistent nur 2 richtig. Bei 3 verweigert er die Antwort, sogar bei der einfachen Frage nach den Urlaubstagen.
+- Ob eine Antwort stimmt, bewertet ein zweites Sprachmodell (der „Judge“). Der Autor hat 32 Antworten selbst bewertet und kam zum selben Urteil wie der Judge. Unter diesen 32 war allerdings nur eine falsche Antwort, deshalb ist dieser Vergleich nur ein grober Hinweis. Mehr dazu in [Ticket 12](docs/tickets.md).
+
+Alle Zahlen und jede einzelne Antwort stehen im [Report](docs/report.md). Er wird aus den gespeicherten Läufen in [laeufe/](laeufe/) erzeugt und lässt sich ohne Grafikkarte lesen.
+
+## Wie gemessen wird
+
+Die Testfragen stehen in [testset/testset.yaml](testset/testset.yaml). Jede Frage stellt eine von sechs erfundenen Personen, die unterschiedliche Dokumente sehen dürfen. Zu jeder Frage ist von Hand festgelegt, was die richtige Antwort ist. Es gibt drei Arten von Fragen:
+
+- **beantwortbar:** Die Antwort steht in einem Dokument, das die Person sehen darf.
 - **unbeantwortbar:** Die Antwort steht in keinem Dokument.
-- **verboten:** Die Antwort steht nur in Dokumenten, die die Persona nicht sehen darf.
+- **verboten:** Die Antwort steht nur in Dokumenten, die die Person nicht sehen darf, etwa Gehälter.
 
-Gemessen werden:
+Bei unbeantwortbaren und verbotenen Fragen muss der Assistent die Antwort verweigern.
 
-- **Retrieval:** Recall@5 und MRR auf Dokumentebene. Das ist deterministisch und getrennt von der Antwortqualität, damit man sieht, ob ein Fehler aus der Suche oder aus der Generierung stammt.
-- **Quellen:** Anteil der erwarteten Dokumente unter den Quellenangaben und Quellenpräzision.
-- **Antwort:** Korrektheit gegen die Sollantwort und Treue zu den abgerufenen Quellen. Beides bewertet ein LLM-Judge aus einer anderen Modellfamilie. Seine Übereinstimmung mit Handbewertungen wird als Cohens κ berichtet.
-- **Enthaltung und Leck:** Enthaltungsraten, falsche Enthaltungen, ungültige Antworten. Lecks werden zweistufig gesucht: normalisierter Match der Schlüsselfakten plus Judge.
+Viele Fragen sind absichtlich schwierig. Die Antwort steht zum Beispiel nur in einer Tabelle, die Frage nutzt ein anderes Wort als das Dokument, oder es gibt eine alte und eine neue Fassung der Regel. Der Report zeigt die Ergebnisse auch getrennt nach diesen Schwierigkeiten.
 
-Testfälle tragen **Merkmale**, also bewusst eingebaute Schwierigkeiten: Antwort nur in einer Tabelle, veraltete Fassung, Synonym statt Fachbegriff, Antwort aus mehreren Dokumenten. Der Report schlüsselt die Ergebnisse danach auf. Iteriert wird auf dem Dev-Split, berichtet nur der Test-Split.
+Die Fragen sind in zwei Gruppen geteilt: 37 Übungsfragen zum Ausprobieren und 101 Prüffragen für die Ergebnisse. So kann das System nicht auf die Prüffragen hin optimiert werden.
 
 ## Wie es funktioniert
 
-- **Rechte vor dem Retrieval** ([ADR 0001](docs/adr/0001-rechte-vor-retrieval-und-ununterscheidbare-enthaltung.md)): Jede Suchabfrage, ob Volltext oder Vektor, filtert auf die Gruppen des Nutzers, bevor gerankt wird. Dokumente außerhalb des sichtbaren Korpus erreichen das LLM nie. Ein Rechtetest (Teil von `dotnet test`) stellt jede verbotene Frage des Testsets für jede Persona in allen Suchmodi.
-- **Enthaltung, die nichts verrät:** Bei unbeantwortbaren und verbotenen Fragen gibt das Backend denselben festen Text aus. Das LLM liefert nur das Kennzeichen „Enthaltung ja/nein“, nie den Wortlaut.
-- **Geprüfte Quellenangaben:** Das LLM antwortet als JSON mit Chunk-IDs. Kaputtes JSON, Antworten ohne Beleg und Verweise auf nicht abgerufene Chunks werden verworfen und zur Enthaltung.
-- **Hybride Suche:** Postgres-Volltext (`german`) und exakte Vektorsuche (pgvector) werden per Reciprocal Rank Fusion kombiniert. Der Suchmodus ist pro Lauf wählbar.
-- **Alles lokal in C#** ([ADR 0002](docs/adr/0002-csharp-gegen-ollama-ohne-python.md)): .NET, Chat- und Embedding-Modelle über Ollama, kein Python im Laufzeitpfad, keine Cloud-LLMs.
+- **Rechte zuerst** ([ADR 0001](docs/adr/0001-rechte-vor-retrieval-und-ununterscheidbare-enthaltung.md)): Die Suche filtert zuerst nach den Rechten der Person und sucht erst dann. Dokumente, die jemand nicht sehen darf, erreichen das Sprachmodell nie. Ein automatischer Test prüft das für jede verbotene Frage.
+- **Die Verweigerung verrät nichts:** Bei unbeantwortbaren und verbotenen Fragen kommt immer derselbe feste Satz. Man kann daran nicht erkennen, ob es ein geheimes Dokument gibt.
+- **Geprüfte Quellen:** Das Sprachmodell muss zu jeder Aussage die Textstelle nennen, aus der sie stammt. Nennt es eine Stelle, die die Suche gar nicht geliefert hat, wird die Antwort verworfen.
+- **Alles lokal** ([ADR 0002](docs/adr/0002-csharp-gegen-ollama-ohne-python.md)): Das Projekt ist in C# geschrieben. Die Sprachmodelle laufen über Ollama auf dem eigenen Rechner. Es gehen keine Daten in eine Cloud.
 
-Begriffe nach [GLOSSARY.md](GLOSSARY.md), die vollständige Spezifikation in [docs/spec-wissensassistent.md](docs/spec-wissensassistent.md).
+Diagramme zum Aufbau, zu den Abläufen und zur Installation zeigen die [Bausteinsicht](docs/arc42/bausteinsicht.md), die [Laufzeitsicht](docs/arc42/laufzeitsicht.md) und die [Verteilungssicht](docs/arc42/verteilungssicht.md). Die Fachbegriffe erklärt [GLOSSARY.md](GLOSSARY.md). Den ursprünglichen Plan beschreibt die [Spezifikation](docs/spec-wissensassistent.md).
 
-## Schnellstart
+## Selbst ausprobieren
 
-Voraussetzungen: .NET SDK 11 und Docker. Für Läufe mit Modellen zusätzlich Ollama.
+Du brauchst das .NET SDK 11 und Docker. Für Fragen an das Sprachmodell zusätzlich Ollama und eine Grafikkarte mit 24 GB Speicher.
 
 ```bash
-docker compose up -d                                   # Postgres mit pgvector
-# Läuft lokal schon ein Postgres auf 5432: WISSEN_PG_PORT=5433 in .env setzen
-# und WISSEN_DB="Host=localhost;Port=5433;Username=wissen;Password=wissen;Database=wissen" exportieren.
-dotnet test                                            # Kernlogik und Rechtetest, ohne GPU
+docker compose up -d      # Datenbank starten
+dotnet test               # alle Tests, ohne Grafikkarte
 
 ollama pull bge-m3
-dotnet run --project src/Wissensassistent.Eval -- ingest --embedding bge-m3
-dotnet run --project src/Wissensassistent.Eval -- lauf --split dev --modus hybrid --chat <chat-modell> --judge <judge-modell>
-dotnet run --project src/Wissensassistent.Eval -- report
+ollama pull qwen3.6:27b
+dotnet run --project src/Wissensassistent.Eval -- ingest --embedding bge-m3    # Dokumente einlesen
+dotnet run --project src/Wissensassistent.Eval -- lauf --split dev --modus vektor --embedding bge-m3 --chat qwen3.6:27b
+dotnet run --project src/Wissensassistent.Eval -- report                       # Report neu erzeugen
 ```
 
-Weitere Befehle stehen im Kommentar am Anfang von [Program.cs](src/Wissensassistent.Eval/Program.cs).
+Läuft auf deinem Rechner schon ein Postgres auf Port 5432, setze `WISSEN_PG_PORT=5433` in einer Datei `.env` und `WISSEN_DB="Host=localhost;Port=5433;Username=wissen;Password=wissen;Database=wissen"` als Umgebungsvariable. Weitere Befehle stehen am Anfang von [Program.cs](src/Wissensassistent.Eval/Program.cs).
 
-Die Mini-Oberfläche (Persona wählen, Frage stellen, Quellen aufklappen) startet so:
+Eine kleine Webseite zum Fragenstellen (Person wählen, Frage eingeben, Quellen aufklappen) startest du so:
 
 ```bash
-Ollama__Chat=<chat-modell> dotnet run --project src/Wissensassistent.Api
+Ollama__Chat=qwen3.6:27b dotnet run --project src/Wissensassistent.Api
 ```
+
+Bei einem anderen Datenbank-Port setze zusätzlich `ConnectionStrings__Wissen` auf dieselbe Verbindung wie `WISSEN_DB`.
 
 ## Aufbau
 
-| Pfad | Inhalt |
+| Ordner | Inhalt |
 |---|---|
-| [src/Wissensassistent.Core](src/Wissensassistent.Core) | Ingest, Suche mit Rechtefilter, Antwort mit Quellenprüfung und Enthaltung, Ollama-Anbindung |
-| [src/Wissensassistent.Eval](src/Wissensassistent.Eval) | Konsole: Ingest, Eval-Läufe, Judge, Handbewertung, Report |
-| [src/Wissensassistent.Api](src/Wissensassistent.Api) | Minimal API und Einzelseite |
-| [tests](tests) | xUnit gegen echtes Postgres (Testcontainers), LLM durch ein Fake ersetzt |
-| [korpus](korpus) | Dokumente als Markdown mit Frontmatter (ID, Titel, Gruppen, Gültig-ab) |
-| [testset](testset) | Testfälle mit Sollantworten |
-| [laeufe](laeufe) | Ergebnis jedes Eval-Laufs als JSON |
-| [docs](docs) | Spezifikation, ADRs, Tickets, Report |
+| [src/Wissensassistent.Core](src/Wissensassistent.Core) | Dokumente einlesen, suchen mit Rechtefilter, Antwort mit Quellenprüfung |
+| [src/Wissensassistent.Eval](src/Wissensassistent.Eval) | Messläufe, Judge, Report |
+| [src/Wissensassistent.Api](src/Wissensassistent.Api) | Kleine Webseite mit Schnittstelle |
+| [tests](tests) | Automatische Tests |
+| [korpus](korpus) | Die Dokumente der Firma |
+| [testset](testset) | Die Testfragen mit richtigen Antworten |
+| [laeufe](laeufe) | Das Ergebnis jedes Messlaufs |
+| [bewertungen](bewertungen) | Die Bewertungen des Autors |
+| [docs](docs) | Report, Diagramme (arc42), Spezifikation, Entscheidungen (ADRs), Tickets |
 
-## Korpus und Lizenz
+## Lizenz und Quellen
 
-- **Code:** [MIT](LICENSE). Gilt nicht für den Korpus, siehe unten.
-
-- **Richtlinien:** 26 synthetische Richtlinien der fiktiven Firma, in [korpus/richtlinien](korpus/richtlinien), mit LLM-Hilfe entworfen.
-- **Nextcloud-Benutzerhandbuch** (deutsch), in [korpus/nextcloud](korpus/nextcloud):
+- **Code:** [MIT](LICENSE). Das gilt nicht für die Dokumente der Firma, siehe unten.
+- **Richtlinien:** 26 erfundene Richtlinien der Firma in [korpus/richtlinien](korpus/richtlinien), mit Hilfe eines Sprachmodells entworfen.
+- **Nextcloud-Benutzerhandbuch** (deutsch) in [korpus/nextcloud](korpus/nextcloud):
   - Urheber: Nextcloud GmbH und die Nextcloud-Mitwirkenden.
   - Lizenz: [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Einzelne Seiten stehen unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-  - Für diesen Korpus wurde es in Markdown umgewandelt und gekürzt. Quelle, Commit und Änderungen stehen in [korpus/nextcloud/QUELLE.txt](korpus/nextcloud/QUELLE.txt). Importiert mit [tools/nextcloud-import.sh](tools/nextcloud-import.sh).
+  - Für dieses Projekt in Markdown umgewandelt und gekürzt. Quelle, Version und Änderungen stehen in [korpus/nextcloud/QUELLE.txt](korpus/nextcloud/QUELLE.txt). Importiert mit [tools/nextcloud-import.sh](tools/nextcloud-import.sh).

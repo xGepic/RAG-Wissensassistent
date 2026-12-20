@@ -1,6 +1,12 @@
 # Spec: Wissensassistent auf internen Daten, mit Evaluation
 
-Status: ready-for-agent
+Status: umgesetzt (Dezember 2026). Die Spec ist der ursprüngliche Plan. Abweichungen bei der Umsetzung:
+
+- Das Testset hat 138 statt ~120 Testfälle (37 Dev, 101 Test), davon 20 vom Autor handgeschrieben.
+- Das Nextcloud-Handbuch wurde nicht per pandoc umgewandelt, sondern mit Sphinx im Docker-Container ([tools/nextcloud-import.sh](../tools/nextcloud-import.sh)).
+- Der Modus „BM25“ rankt mit Postgres `ts_rank_cd`, nicht mit echtem BM25.
+- Der Rechtetest nutzt ein Fake-LLM mit einfachen Wort-Embeddings statt vorab berechneter Embeddings und prüft so alle drei Suchmodi ohne GPU.
+- Gewählt wurde die Vektorsuche, nicht die hybride Suche. Modelle, Messwerte und Begründung stehen in [tickets.md](tickets.md) (Ticket 13).
 
 ## Problem Statement
 
@@ -162,7 +168,6 @@ Das eigentliche Produkt ist die **Evaluation**: ein **Testset** mit ~120 **Testf
   - Eine gültige Antwort enthält genau die zitierten Quellenangaben.
 - **Leck-Normalisierung** wird mit einem kleinen Satz Beispielen geprüft (Zahlenformate, Tausendertrenner, Leerraum).
 - **Die Eval selbst** ist keine Testsuite. Sie ist ein Messinstrument über Seam 2 mit echtem Modell und läuft lokal auf der GPU, nicht in `dotnet test`.
-- **Prior Art**: Das Repo enthält noch keinen Code, also gibt es auch keine bestehenden Tests als Vorbild.
 
 ## Out of Scope
 
@@ -186,6 +191,5 @@ Das eigentliche Produkt ist die **Evaluation**: ein **Testset** mit ~120 **Testf
   6. Experimente, danach den Test-Split laufen lassen
   7. Report + README
   8. Mini-UI
-- **Lizenz**: Die Nextcloud-Doku steht laut Forum und Forks unter CC BY 3.0. Vor dem Einchecken muss die Datei `COPYING` im Original-Repo geprüft und der Quellenhinweis ins README aufgenommen werden.
-- **Offene Fakten** für den Umsetzungsbeginn: aktuelle Ollama-Tags der Chat-Kandidaten, ob Chat- und Embedding-Modell gleichzeitig in 24 GB passen, und ob Testcontainers mit Docker Desktop unter Windows läuft.
+- **Lizenz**: Die Nextcloud-Doku steht unter CC BY 3.0 (geprüft an der Datei `COPYING` im Original-Repo); der Quellenhinweis steht im README.
 - Vokabular nach [GLOSSARY.md](../GLOSSARY.md), Entscheidungen nach [ADR 0001](adr/0001-rechte-vor-retrieval-und-ununterscheidbare-enthaltung.md) und [ADR 0002](adr/0002-csharp-gegen-ollama-ohne-python.md).
