@@ -9,5 +9,19 @@ services:
       - "${WISSEN_PG_PORT:-5432}:5432"  # anderer Port, falls lokal schon ein Postgres auf 5432 läuft
     volumes:
       - pgdata:/var/lib/postgresql/data
+  api:
+    build:
+      context: .
+      dockerfile: src/Wissensassistent.Api/Dockerfile
+    ports:
+      - "5147:8080"
+    environment:
+      ConnectionStrings__Wissen: "Host=postgres;Port=5432;Username=wissen;Password=wissen;Database=wissen"
+      Ollama__Url: "http://host.docker.internal:11434/"  # Ollama läuft auf dem Rechner, nicht im Container
+      Ollama__Chat: "qwen3.6:27b"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - postgres
 volumes:
   pgdata:

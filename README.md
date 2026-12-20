@@ -63,28 +63,34 @@ Diagramme zum Aufbau, zu den Abläufen und zur Installation zeigen die [Baustein
 
 ## Selbst ausprobieren
 
-Du brauchst das .NET SDK 11 und Docker. Für Fragen an das Sprachmodell zusätzlich Ollama und eine Grafikkarte mit 24 GB Speicher.
+Du brauchst Docker, Ollama und eine Grafikkarte mit 24 GB Speicher. Beim ersten Mal die Modelle holen und die Dokumente einlesen (dafür zusätzlich das .NET SDK 11):
 
 ```bash
-docker compose up -d      # Datenbank starten
-dotnet test               # alle Tests, ohne Grafikkarte
-
 ollama pull bge-m3
 ollama pull qwen3.6:27b
-dotnet run --project src/Wissensassistent.Eval -- ingest --embedding bge-m3    # Dokumente einlesen
-dotnet run --project src/Wissensassistent.Eval -- lauf --split dev --modus vektor --embedding bge-m3 --chat qwen3.6:27b
-dotnet run --project src/Wissensassistent.Eval -- report                       # Report neu erzeugen
+docker compose up -d
+dotnet run --project src/Wissensassistent.Eval -- ingest --embedding bge-m3
 ```
 
-Läuft auf deinem Rechner schon ein Postgres auf Port 5432, setze `WISSEN_PG_PORT=5433` in einer Datei `.env` und `WISSEN_DB="Host=localhost;Port=5433;Username=wissen;Password=wissen;Database=wissen"` als Umgebungsvariable. Weitere Befehle stehen am Anfang von [Program.cs](src/Wissensassistent.Eval/Program.cs).
-
-Eine kleine Webseite zum Fragenstellen (Person wählen, Frage eingeben, Quellen aufklappen) startest du so:
+Danach genügt zum Starten:
 
 ```bash
-Ollama__Chat=qwen3.6:27b dotnet run --project src/Wissensassistent.Api
+docker compose up -d
 ```
 
-Bei einem anderen Datenbank-Port setze zusätzlich `ConnectionStrings__Wissen` auf dieselbe Verbindung wie `WISSEN_DB`.
+Dann im Browser http://localhost:5147 öffnen, eine Person wählen und eine Frage stellen. Die erste Antwort dauert etwas länger, weil Ollama das Modell erst lädt. Beenden mit `docker compose stop`.
+
+Läuft auf deinem Rechner schon ein Postgres auf Port 5432, setze `WISSEN_PG_PORT=5433` in einer Datei `.env` und für die Konsole `WISSEN_DB="Host=localhost;Port=5433;Username=wissen;Password=wissen;Database=wissen"` als Umgebungsvariable.
+
+Tests und Messläufe:
+
+```bash
+dotnet test               # alle Tests, ohne Grafikkarte
+dotnet run --project src/Wissensassistent.Eval -- lauf --split dev --modus vektor --embedding bge-m3 --chat qwen3.6:27b
+dotnet run --project src/Wissensassistent.Eval -- report
+```
+
+Weitere Befehle stehen am Anfang von [Program.cs](src/Wissensassistent.Eval/Program.cs).
 
 ## Aufbau
 
