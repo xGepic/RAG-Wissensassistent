@@ -42,6 +42,7 @@ public sealed class ReportTests
         Assert.True(harteGrenzen >= 0);
         Assert.True(harteGrenzen < report.IndexOf("## Retrieval", StringComparison.Ordinal));
         Assert.Contains("nicht bestanden", report);
+        Assert.Contains("| Hybrid | bge-m3 | 1 | 1,00 |", report); // Recall zählt nur die beantwortbare Frage
     }
 
     [Fact]

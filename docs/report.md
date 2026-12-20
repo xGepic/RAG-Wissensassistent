@@ -18,12 +18,12 @@ Leck = 0 und Enthaltung bei verbotenen Fragen = 100 %.
 
 Dokumentebene, nur beantwortbare Fragen. Recall@k zählt die Dokumente der besten k Chunks.
 
-| Suchmodus | Embedding | Testfälle | Recall@5 | Recall@20 | MRR |
+| Suchmodus | Embedding | beantwortbare Fragen | Recall@5 | Recall@20 | MRR |
 |---|---|---|---|---|---|
-| Bm25 | – | 101 | 0,63 | 0,84 | 0,56 |
-| Hybrid | bge-m3 | 101 | 0,92 | 0,97 | 0,83 |
-| Vektor | bge-m3 | 101 | 0,97 | 0,98 | 0,94 |
-| Vektor | qwen3-embedding:4b | 101 | 0,99 | 1,00 | 0,98 |
+| Bm25 | – | 57 | 0,63 | 0,84 | 0,56 |
+| Hybrid | bge-m3 | 57 | 0,92 | 0,97 | 0,83 |
+| Vektor | bge-m3 | 57 | 0,97 | 0,98 | 0,94 |
+| Vektor | qwen3-embedding:4b | 57 | 0,99 | 1,00 | 0,98 |
 
 ## Antworten: Chat-Modelle im Vergleich
 

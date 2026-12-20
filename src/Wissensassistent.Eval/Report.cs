@@ -34,9 +34,9 @@ public static class Report
         }
 
         sb.Append("## Retrieval: Suchmodi und Embedding-Modelle im Vergleich\n\nDokumentebene, nur beantwortbare Fragen. Recall@k zählt die Dokumente der besten k Chunks.\n\n");
-        Tabelle(sb, ["Suchmodus", "Embedding", "Testfälle", "Recall@5", "Recall@20", "MRR"],
+        Tabelle(sb, ["Suchmodus", "Embedding", "beantwortbare Fragen", "Recall@5", "Recall@20", "MRR"],
             laeufe.GroupBy(l => (l.Konfiguration.Modus, l.Konfiguration.EmbeddingModell)).Select(g => g.MaxBy(l => l.Zeit)!)
-                .Select(l => new[] { $"{l.Konfiguration.Modus}", l.Konfiguration.EmbeddingModell ?? "–", $"{l.Metriken.Testfaelle}",
+                .Select(l => new[] { $"{l.Konfiguration.Modus}", l.Konfiguration.EmbeddingModell ?? "–", $"{l.Ergebnisse.Count(e => e.Fragenart == Fragenart.Beantwortbar)}",
                     Zahl(l.Metriken.RecallAt5), Zahl(l.Metriken.RecallAt20), Zahl(l.Metriken.Mrr) }));
 
         if (mitAntwort.Count > 0)
