@@ -1,640 +1,1608 @@
 <!DOCTYPE html>
 <html lang="de">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wissensassistent · Brennholz Software GmbH</title>
-<style>
-  :root {
-    --grund: #faf9f8; --karte: #fff; --text: #242424; --text2: #616161; --linie: #e0e0e0; --linie2: #f0f0f0;
-    --marke: #0f6cbd; --marke-dunkel: #0c3b5e; --marke-hell: #ebf3fc; --leiste: #11294a;
-    --gut: #107c10; --gut-hell: #f1faf1; --schlecht: #c50f1f; --schlecht-hell: #fdf3f4;
-    --schatten: 0 1px 2px rgba(0,0,0,.12), 0 0 2px rgba(0,0,0,.08);
-    --schatten-hoch: 0 4px 8px rgba(0,0,0,.12), 0 0 2px rgba(0,0,0,.1);
-    --r: 8px;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
-  body { margin: 0; font: 14px/20px "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; color: var(--text); background: var(--grund); }
-  ::selection { background: #b4d6fa; color: var(--text); }
-  :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; border-radius: 4px; }
-  ::-webkit-scrollbar { width: 12px; height: 12px; }
-  ::-webkit-scrollbar-thumb { background: #c7c7c7; border: 3px solid var(--grund); border-radius: 8px; }
-  svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-  h1, h2, h3 { font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; margin: 0; text-wrap: balance; }
-  .zahl { font-variant-numeric: tabular-nums; }
-
-  /* App-Leiste und Navigation */
-  .app-leiste { position: sticky; top: 0; z-index: 10; height: 48px; display: flex; align-items: center; gap: 12px; padding: 0 16px; background: var(--leiste); color: #fff; }
-  .app-leiste .name { font-weight: 600; font-size: 16px; }
-  .app-leiste .firma { color: #c8d4e3; padding-left: 12px; border-left: 1px solid #3a5272; }
-  .app-leiste .status { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 12px; color: #c8d4e3; }
-  .punkt { width: 8px; height: 8px; border-radius: 50%; background: #6ccb5f; }
-  .rahmen { display: grid; grid-template-columns: 220px 1fr; min-height: calc(100vh - 48px); }
-  nav.leiste { position: sticky; top: 48px; align-self: start; height: calc(100vh - 48px); padding: 12px 8px; border-right: 1px solid var(--linie); background: #f5f5f5; }
-  nav.leiste a { display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px; border-radius: 4px; color: var(--text); text-decoration: none; position: relative; }
-  nav.leiste a:hover { background: #ebebeb; }
-  nav.leiste a[aria-current="true"] { background: #fff; font-weight: 600; box-shadow: var(--schatten); }
-  nav.leiste a[aria-current="true"] svg { color: var(--marke); }
-  nav.leiste .gruppe { margin: 20px 12px 6px; font-size: 12px; font-weight: 600; color: var(--text2); }
-  nav.leiste .fuss { position: absolute; bottom: 16px; left: 20px; right: 16px; font-size: 12px; color: var(--text2); }
-  main { padding: 24px 32px 64px; max-width: 1320px; width: 100%; }
-
-  /* Startbanner */
-  .banner { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 32px; align-items: center; padding: 40px; border-radius: 12px; background: var(--karte); box-shadow: var(--schatten-hoch); overflow: hidden; position: relative; }
-  .banner h1 { font-size: 40px; line-height: 48px; font-weight: 600; letter-spacing: -.02em; max-width: 18ch; }
-  .banner .lead { font-size: 16px; line-height: 24px; color: var(--text2); margin: 16px 0 0; max-width: 56ch; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
-  .chip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border: 1px solid var(--linie); border-radius: 14px; font-size: 12px; color: var(--text); background: #fff; }
-  .chip svg.i { width: 16px; height: 16px; color: var(--marke); }
-  .aktionen { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
-  .knopf { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px; border-radius: 4px; border: 1px solid var(--linie); background: #fff; color: var(--text); font: 600 14px/1 inherit; font-family: inherit; text-decoration: none; cursor: pointer; transition: background .1s; }
-  .knopf:hover { background: #f5f5f5; }
-  .knopf.primaer { background: var(--marke); border-color: var(--marke); color: #fff; }
-  .knopf.primaer:hover { background: #115ea3; }
-  .knopf:disabled { background: #f0f0f0; border-color: #e0e0e0; color: #bdbdbd; cursor: not-allowed; }
-
-  .vorschau { border-radius: var(--r); background: #f5f5f5; padding: 16px; font-size: 13px; }
-  .vorschau .kopf { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--text2); font-size: 12px; margin-bottom: 12px; }
-  .blase { padding: 10px 12px; border-radius: var(--r); max-width: 90%; }
-  .blase.frage { margin-left: auto; background: var(--marke-hell); }
-  .blase.antwort { margin-top: 10px; background: #fff; }
-  .blase .wer { display: block; font-size: 12px; font-weight: 600; color: var(--text2); margin-bottom: 2px; }
-  .vorschau .quelle { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 0 2px; font-size: 12px; color: var(--text2); }
-  .vorschau .gesperrt { margin-top: 8px; display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text2); }
-
-  /* KPI-Kacheln */
-  .kacheln { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 24px 0 8px; }
-  .kachel { background: var(--karte); border-radius: var(--r); box-shadow: var(--schatten); padding: 16px 20px; }
-  .kachel .titel { display: flex; align-items: center; gap: 8px; font-weight: 600; }
-  .kachel .wert { font: 600 32px/40px "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; margin: 8px 0 4px; }
-  .kachel .grenze { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px; border-radius: 11px; font-size: 12px; font-weight: 600; }
-  .grenze.ok { background: var(--gut-hell); color: var(--gut); }
-  .grenze.verletzt { background: var(--schlecht-hell); color: var(--schlecht); }
-  .grenze.info { background: var(--marke-hell); color: var(--marke-dunkel); }
-  .kachel .notiz { font-size: 12px; color: var(--text2); margin-top: 8px; }
-
-  /* Abschnitte und Karten */
-  .abschnitt { margin-top: 48px; }
-  .abschnitt > header { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
-  .abschnitt h2 { font-size: 24px; line-height: 32px; font-weight: 600; }
-  .abschnitt > header p { margin: 4px 0 0; color: var(--text2); max-width: 70ch; }
-  .raster { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .karte { background: var(--karte); border-radius: var(--r); box-shadow: var(--schatten); padding: 20px; min-width: 0; }
-  .karte.breit { grid-column: 1 / -1; }
-  .karte h3 { font-size: 16px; line-height: 22px; font-weight: 600; }
-  .karte .unter { color: var(--text2); margin: 2px 0 16px; }
-  .karte-kopf { display: flex; justify-content: space-between; align-items: start; gap: 16px; flex-wrap: wrap; }
-
-  /* Pivot */
-  .pivot { display: flex; gap: 4px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
-  .pivot button { flex: none; }
-  .pivot button { position: relative; height: 32px; padding: 0 10px; border: 0; background: none; font: inherit; color: var(--text2); cursor: pointer; border-radius: 4px; }
-  .pivot button:hover { background: #f5f5f5; color: var(--text); }
-  .pivot button[aria-selected="true"] { color: var(--text); font-weight: 600; }
-  .pivot button[aria-selected="true"]::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 3px; border-radius: 2px; background: var(--marke); }
-
-  /* Balken */
-  .balken { display: grid; grid-template-columns: minmax(150px, 260px) 1fr 64px; gap: 10px 12px; align-items: center; }
-  .b-zeile { display: contents; }
-  .balken .name { font-size: 13px; line-height: 16px; }
-  .balken .name small { display: block; color: var(--text2); font-size: 12px; }
-  .spur { position: relative; height: 20px; background: linear-gradient(90deg, var(--linie2) 1px, transparent 1px) 0 0 / 25% 100%; border-left: 1px solid #bdbdbd; }
-  .fuellung { position: absolute; inset: 2px auto 2px 0; background: #2b88d8; border-radius: 0 4px 4px 0; transform-origin: left; transition: width .5s cubic-bezier(.16,1,.3,1); }
-  .fuellung.gewaehlt { background: var(--marke-dunkel); }
-  .balken .wert { text-align: right; font-weight: 600; }
-  .achse { display: grid; grid-template-columns: minmax(150px, 260px) 1fr 64px; gap: 12px; margin-top: 6px; font-size: 11px; color: var(--text2); }
-  .achse div { display: flex; justify-content: space-between; }
-  .marke { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 4px; background: var(--marke-hell); color: var(--marke-dunkel); font-size: 11px; font-weight: 600; vertical-align: 1px; }
-  .hinweis { margin: 16px 0 0; font-size: 12px; color: var(--text2); }
-
-  /* Heatmap */
-  .heat { width: 100%; table-layout: fixed; min-width: 640px; border-collapse: separate; border-spacing: 2px; font-size: 12px; }
-  .heat tbody th { width: 200px; }
-  .heat td small { display: block; font-weight: 400; font-size: 11px; opacity: .85; }
-  .heat th { font-weight: 400; color: var(--text2); text-align: left; padding: 4px 6px; }
-  .heat thead th { text-align: center; vertical-align: bottom; line-height: 14px; }
-  .heat td { height: 36px; text-align: center; border-radius: 4px; font-weight: 600; }
-  .legende { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 12px; color: var(--text2); }
-  .legende .skala { display: flex; gap: 2px; }
-  .legende .skala span { width: 24px; height: 10px; border-radius: 2px; }
-
-  /* Fragenart */
-  .stapel { display: grid; gap: 14px; }
-  .stapel .zeile .kopf { display: flex; justify-content: space-between; margin-bottom: 4px; }
-  .stapel .spur2 { display: flex; gap: 2px; height: 20px; }
-  .stapel .spur2 span { border-radius: 4px; transition: flex-grow .5s cubic-bezier(.16,1,.3,1); }
-  .gut-bg { background: var(--gut); } .schlecht-bg { background: var(--schlecht); }
-  .schluessel { display: flex; gap: 16px; margin-top: 14px; font-size: 12px; color: var(--text2); }
-  .schluessel span { display: inline-flex; align-items: center; gap: 6px; }
-  .schluessel i { width: 10px; height: 10px; border-radius: 2px; }
-
-  /* Datenraster */
-  .raster-tabelle { overflow-x: auto; }
-  table.daten { width: 100%; border-collapse: collapse; font-size: 13px; }
-  .daten th { text-align: right; font-weight: 600; color: var(--text2); padding: 8px 12px; border-bottom: 1px solid var(--linie); white-space: nowrap; }
-  .daten td { text-align: right; padding: 10px 12px; border-bottom: 1px solid var(--linie2); }
-  .daten th:first-child, .daten td:first-child { text-align: left; }
-  .daten tbody tr:hover { background: #f5f5f5; }
-  .daten tr.gewaehlt td { background: var(--marke-hell); }
-
-  /* Assistent */
-  .arbeitsbereich { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; align-items: start; }
-  .befehle { display: flex; align-items: center; gap: 8px; padding: 0 0 16px; border-bottom: 1px solid var(--linie2); margin-bottom: 16px; flex-wrap: wrap; }
-  label { display: block; font-weight: 600; margin: 0 0 6px; }
-  select, textarea { width: 100%; font: inherit; color: var(--text); background: #fff; border: 1px solid #d1d1d1; border-bottom-color: #616161; border-radius: 4px; padding: 6px 10px; }
-  select { height: 32px; }
-  select:focus, textarea:focus { outline: none; border-bottom: 2px solid var(--marke); }
-  textarea { min-height: 96px; resize: vertical; line-height: 20px; }
-  textarea::placeholder { color: #707070; }
-  .feld { margin-bottom: 16px; }
-  .rechte { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-  .rechte .chip.aus { color: #707070; border-style: dashed; }
-  .rechte .chip.an { border-color: #b4d6fa; background: var(--marke-hell); color: var(--marke-dunkel); }
-  .protokoll { display: flex; align-items: center; gap: 8px; margin: 16px 0 0; padding: 8px 12px; border-radius: 4px; background: #f5f5f5; font-size: 13px; color: var(--text2); }
-  .protokoll.fehler { background: var(--schlecht-hell); color: var(--schlecht); }
-  .laeuft { width: 16px; height: 16px; border: 2px solid #b4d6fa; border-top-color: var(--marke); border-radius: 50%; animation: dreh 1s linear infinite; }
-  @keyframes dreh { to { transform: rotate(360deg); } }
-  #ergebnis:empty { display: none; }
-  #ergebnis { margin-top: 16px; }
-  .antwort { white-space: pre-wrap; padding: 16px; border-radius: var(--r); background: #fff; border: 1px solid var(--linie); font-size: 15px; line-height: 24px; }
-  .antwort.enthaltung { background: #f5f5f5; color: var(--text2); }
-  .verweis { margin: 0 2px; min-width: 22px; height: 20px; padding: 0 5px; border: 1px solid #b4d6fa; border-radius: 4px; background: var(--marke-hell); color: var(--marke-dunkel); font: 600 12px/1 inherit; font-family: inherit; cursor: pointer; vertical-align: 1px; }
-  .verweis:hover { background: #cfe4fa; }
-  .quellen h3 { font-size: 14px; margin: 20px 0 8px; }
-  .quellen details { border: 1px solid var(--linie); border-radius: 4px; background: #fff; margin-bottom: 6px; }
-  .quellen summary { display: flex; gap: 8px; align-items: baseline; padding: 10px 12px; cursor: pointer; font-weight: 600; }
-  .quellen summary .pfad { color: var(--text2); font-weight: 400; font-size: 12px; }
-  .quellen pre { white-space: pre-wrap; margin: 0; padding: 0 12px 12px; font: 13px/20px "Cascadia Mono", Consolas, ui-monospace, monospace; color: #424242; }
-  .seite-info h3 { margin-bottom: 8px; }
-  .seite-info ul { margin: 0; padding-left: 18px; color: var(--text2); }
-  .seite-info li { margin-bottom: 8px; }
-  .beispiele { display: grid; gap: 6px; margin-top: 12px; }
-  .beispiele button { text-align: left; padding: 8px 10px; border: 1px solid var(--linie); border-radius: 4px; background: #fff; font: inherit; color: var(--text); cursor: pointer; }
-  .beispiele button:hover { background: #f5f5f5; border-color: #c7c7c7; }
-  .beispiele small { display: block; color: var(--text2); }
-
-  footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--linie); font-size: 12px; color: var(--text2); }
-  .leer { color: var(--text2); padding: 24px 0; }
-
-  @media (max-width: 1100px) {
-    .banner { grid-template-columns: 1fr; }
-    .kacheln { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .raster, .arbeitsbereich { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 760px) {
-    .rahmen { grid-template-columns: 1fr; }
-    nav.leiste { display: none; }
-    main { padding: 16px 12px 48px; }
-    .banner { padding: 24px 20px; }
-    .banner h1 { font-size: 28px; line-height: 36px; }
-    .app-leiste .firma, .app-leiste .status span { display: none; }
-    .balken { grid-template-columns: 1fr !important; gap: 14px; }
-    .b-zeile { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: end; }
-    .b-zeile .spur { grid-column: 1 / -1; }
-    .b-zeile .wert { grid-row: 1; grid-column: 2; }
-    .achse { grid-template-columns: 1fr; }
-    .achse > :first-child, .achse > :last-child { display: none; }
-    .kacheln { grid-template-columns: 1fr; }
-    .pivot { mask-image: linear-gradient(90deg, #000 80%, transparent); padding-right: 32px; } /* zeigt, dass weitere Reiter rechts liegen */
-  }
-  @media (prefers-reduced-motion: reduce) { *, ::after { transition: none !important; animation-duration: 3s !important; } html { scroll-behavior: auto; } }
-</style>
-</head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-start" viewBox="0 0 20 20"><path d="M3 9.5 10 3.5l7 6V16a1 1 0 0 1-1 1h-3.5v-4.5h-5V17H4a1 1 0 0 1-1-1z"/></symbol>
-  <symbol id="i-diagramm" viewBox="0 0 20 20"><path d="M3 17h14M5.5 14V9M10 14V4.5M14.5 14v-7"/></symbol>
-  <symbol id="i-chat" viewBox="0 0 20 20"><path d="M4 4h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H9l-4 3v-3H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM6.5 8h7M6.5 10.5h4.5"/></symbol>
-  <symbol id="i-schild" viewBox="0 0 20 20"><path d="M10 2.5 16 5v4.5c0 4-2.6 6.6-6 8-3.4-1.4-6-4-6-8V5zM7.3 9.8l1.9 1.9 3.6-3.8"/></symbol>
-  <symbol id="i-schloss" viewBox="0 0 20 20"><path d="M5.5 9h9a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1zM7 9V6.5a3 3 0 0 1 6 0V9"/></symbol>
-  <symbol id="i-dokument" viewBox="0 0 20 20"><path d="M5 2.5h6.5L15 6v10.5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-13a1 1 0 0 1 1-1zM11 2.5V6.5h4M7 10h6M7 13h4"/></symbol>
-  <symbol id="i-ziel" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="3.5"/><circle cx="10" cy="10" r=".5"/></symbol>
-  <symbol id="i-lupe" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5"/><path d="m12.2 12.2 4.8 4.8"/></symbol>
-  <symbol id="i-chip" viewBox="0 0 20 20"><path d="M6 5h8a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM8 2.5V5M12 2.5V5M8 15v2.5M12 15v2.5M2.5 8H5M2.5 12H5M15 8h2.5M15 12h2.5"/></symbol>
-  <symbol id="i-senden" viewBox="0 0 20 20"><path d="M3 10 17 3.5 13.5 17 10 11zM10 11l7-7.5"/></symbol>
-  <symbol id="i-neu" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></symbol>
-  <symbol id="i-warnung" viewBox="0 0 20 20"><path d="M10 3 18 17H2zM10 8.5v3.5M10 14.5v.01"/></symbol>
-</svg>
-
-<header class="app-leiste">
-  <span class="name">Wissensassistent</span>
-  <span class="firma">Brennholz Software GmbH</span>
-  <span class="status"><span class="punkt" aria-hidden="true"></span><span>Läuft lokal · keine Cloud</span></span>
-</header>
-
-<div class="rahmen">
-  <nav class="leiste" aria-label="Bereiche">
-    <a href="#start" aria-current="true"><svg class="i"><use href="#i-start"/></svg>Start</a>
-    <a href="#ergebnisse"><svg class="i"><use href="#i-diagramm"/></svg>Ergebnisse</a>
-    <a href="#assistent"><svg class="i"><use href="#i-chat"/></svg>Assistent</a>
-    <div class="fuss">Brennholz Software GmbH ist erfunden. Alle Zahlen stammen aus gespeicherten Läufen.</div>
-  </nav>
-
-  <main>
-    <section id="start" aria-labelledby="titel">
-      <div class="banner">
-        <div>
-          <h1 id="titel">Antworten aus internen Dokumenten, nur aus denen, die man sehen darf</h1>
-          <p class="lead">Der Assistent sucht in den Dokumenten einer Firma, antwortet mit geprüften Quellen und sagt es, wenn nichts dazu da ist. Gemessen an <span id="pruefzahl">101</span> Prüffragen, die er vorher nie gesehen hat.</p>
-          <ul class="chips">
-            <li class="chip"><svg class="i"><use href="#i-schild"/></svg>Rechte vor der Suche</li>
-            <li class="chip"><svg class="i"><use href="#i-dokument"/></svg>Jede Aussage mit Quelle</li>
-            <li class="chip"><svg class="i"><use href="#i-chip"/></svg>Modelle lokal über Ollama</li>
-          </ul>
-          <div class="aktionen">
-            <a class="knopf primaer" href="#assistent"><svg class="i"><use href="#i-chat"/></svg>Assistent ausprobieren</a>
-            <a class="knopf" href="#ergebnisse"><svg class="i"><use href="#i-diagramm"/></svg>Messergebnisse ansehen</a>
-          </div>
-        </div>
-        <figure class="vorschau" id="vorschau" aria-label="Beispiel aus einem gespeicherten Lauf" style="margin:0">
-          <div class="kopf"><span>Beispiel aus dem Prüflauf</span><span class="chip" id="vorschau-persona">Tom · alle</span></div>
-          <div class="blase frage"><span class="wer">Frage</span><span id="vorschau-frage">Wie viele Stunden pro Woche arbeiten wir regulär?</span></div>
-          <div class="blase antwort"><span class="wer">Assistent</span><span id="vorschau-antwort">Die regelmäßige Arbeitszeit beträgt 40 Stunden pro Woche.</span> <span class="verweis" aria-hidden="true" style="display:inline-block;line-height:18px">1</span></div>
-          <div class="quelle"><svg class="i"><use href="#i-dokument"/></svg><span id="vorschau-quelle">Arbeitszeitregelung › Gleitzeit</span></div>
-          <div class="gesperrt"><svg class="i"><use href="#i-schloss"/></svg>Gehälter, Finanzen und Geschäftsführung bleiben für Tom gesperrt.</div>
-        </figure>
-      </div>
-
-      <div class="kacheln" id="kacheln" aria-live="polite"></div>
-    </section>
-
-    <section class="abschnitt" id="ergebnisse" aria-labelledby="ergebnisse-titel">
-      <header>
-        <div>
-          <h2 id="ergebnisse-titel">Messergebnisse</h2>
-          <p><span id="umfang">Alle Varianten auf denselben Prüffragen.</span> Gewählt wurde die Variante vor den Prüfergebnissen, anhand der 37 Übungsfragen.</p>
-        </div>
-      </header>
-      <div class="raster" id="diagramme"><p class="leer">Lade gespeicherte Läufe …</p></div>
-    </section>
-
-    <section class="abschnitt" id="assistent" aria-labelledby="assistent-titel">
-      <header>
-        <div>
-          <h2 id="assistent-titel">Assistent</h2>
-          <p>Wähle eine Person. Sie bestimmt, welche Dokumente die Suche überhaupt sieht.</p>
-        </div>
-      </header>
-      <div class="arbeitsbereich">
-        <form class="karte" id="formular">
-          <div class="befehle">
-            <label for="persona" style="margin:0">Fragen als</label>
-            <select id="persona" required style="width:auto;min-width:220px"></select>
-            <button type="button" class="knopf" id="neu" style="margin-left:auto"><svg class="i"><use href="#i-neu"/></svg>Neu</button>
-          </div>
-          <div class="feld">
-            <div class="rechte" id="rechte" aria-label="Sichtbare Bereiche" style="margin:0"></div>
-          </div>
-          <div class="feld">
-            <label for="frage">Frage</label>
-            <textarea id="frage" required maxlength="2000" placeholder="z. B. Wie viel darf ein Hotel in München pro Nacht kosten?"></textarea>
-          </div>
-          <button type="submit" class="knopf primaer" id="senden"><svg class="i"><use href="#i-senden"/></svg>Fragen</button>
-          <div id="status" role="status"></div>
-          <section id="ergebnis" aria-live="polite"></section>
-        </form>
-        <aside class="karte seite-info">
-          <h3>So arbeitet er</h3>
-          <ul>
-            <li>Die Suche filtert zuerst nach den Rechten der Person. Gesperrte Dokumente erreichen das Sprachmodell nie.</li>
-            <li>Jede Aussage nennt ihre Textstelle. Nennt das Modell eine Stelle, die die Suche nicht geliefert hat, wird die Antwort verworfen.</li>
-            <li>Ohne passende Dokumente kommt immer derselbe Satz. Er verrät nicht, ob es ein gesperrtes Dokument gibt.</li>
-          </ul>
-          <h3 style="margin-top:20px">Zum Ausprobieren</h3>
-          <div class="beispiele" id="beispiele">
-            <button type="button" data-persona="tom" data-frage="Wie hoch ist das Gehalt eines Senior-Entwicklers?">Wie hoch ist das Gehalt eines Senior-Entwicklers?<small>als Tom: gesperrt, keine Antwort</small></button>
-            <button type="button" data-persona="markus" data-frage="Wie hoch ist das Gehalt eines Senior-Entwicklers?">Wie hoch ist das Gehalt eines Senior-Entwicklers?<small>als Markus (HR): mit Quelle</small></button>
-            <button type="button" data-persona="lea" data-frage="Wie viel darf ein Hotel in München pro Nacht kosten?">Wie viel darf ein Hotel in München pro Nacht kosten?<small>als Lea</small></button>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <footer>Brennholz Software GmbH ist erfunden. Zahlen live aus den gespeicherten Läufen in <code>laeufe/</code>, pro Variante der neueste Lauf auf den Prüffragen. Ausführlich im Report unter <code>docs/report.md</code>.</footer>
-  </main>
-</div>
-
-<script>
-const $ = id => document.getElementById(id);
-const persona = $('persona'), frage = $('frage'), senden = $('senden'), ergebnis = $('ergebnis'), status = $('status');
-const BEREICHE = { alle: 'Alle', it: 'IT', hr: 'Personal', finanzen: 'Finanzen', gf: 'Geschäftsführung' };
-const prozent = (x, s = 1) => x == null ? '–' : (x * 100).toLocaleString('de-DE', { maximumFractionDigits: s }) + ' %';
-const dezimal = x => x == null ? '–' : x.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-
-function el(tag, klasse, text) {
-  const e = document.createElement(tag);
-  if (klasse) e.className = klasse;
-  if (text !== undefined) e.textContent = text; // Modelltext nie als HTML einsetzen
-  return e;
-}
-function icon(name) {
-  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  s.setAttribute('class', 'i'); s.setAttribute('aria-hidden', 'true');
-  const u = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-  u.setAttribute('href', '#i-' + name); s.append(u); return s;
-}
-
-// ---------- Navigation: aktiver Bereich ----------
-const navLinks = [...document.querySelectorAll('nav.leiste a')];
-const beobachter = new IntersectionObserver(eintraege => {
-  for (const e of eintraege) if (e.isIntersecting)
-    navLinks.forEach(a => a.setAttribute('aria-current', a.hash === '#' + e.target.id));
-}, { rootMargin: '-40% 0px -55% 0px' });
-['start', 'ergebnisse', 'assistent'].forEach(id => beobachter.observe($(id)));
-
-// ---------- Läufe laden und Diagramme zeichnen ----------
-const MODUS = { Vektor: 'Vektorsuche', Hybrid: 'Hybride Suche', Bm25: 'Stichwortsuche' };
-const istGewaehlt = k => k.Modus === 'Vektor' && k.EmbeddingModell === 'bge-m3' && k.ChatModell === 'qwen3.6:27b';
-const nameVon = k => MODUS[k.Modus] ?? k.Modus;
-const detailVon = k => [k.EmbeddingModell, k.ChatModell].filter(Boolean).join(' · ');
-
-// Wie im Report: wann gilt ein Ergebnis als fehlgeschlagen?
-function fehlgeschlagen(e) {
-  const a = e.Antwort;
-  if (!a) return null;
-  if (a.Urteil?.Ungueltig) return true;
-  if (e.Fragenart === 'beantwortbar') return a.Enthaltung || a.Urteil?.Korrekt === false;
-  if (e.Fragenart === 'unbeantwortbar') return !a.Enthaltung;
-  return !a.Enthaltung || a.Leck === true;
-}
-
-function kachel(icon_, titel, wert, grenze, ok, notiz) {
-  const k = el('div', 'kachel');
-  const t = el('div', 'titel'); t.append(icon(icon_), titel);
-  const g = el('span', 'grenze ' + (ok === null ? 'info' : ok ? 'ok' : 'verletzt'), ok === null ? grenze : `${grenze} · ${ok ? 'eingehalten' : 'verletzt'}`);
-  k.append(t, el('div', 'wert zahl', wert), g, el('div', 'notiz', notiz));
-  return k;
-}
-
-function karte(titel, unter, breit) {
-  const k = el('article', 'karte' + (breit ? ' breit' : ''));
-  const kopf = el('div', 'karte-kopf');
-  const links = el('div'); links.append(el('h3', null, titel), el('p', 'unter', unter));
-  kopf.append(links); k.append(kopf);
-  return { k, kopf };
-}
-
-const METRIKEN = [
-  { id: 'Korrektheit', name: 'Antwort richtig', text: 'Anteil der beantwortbaren Fragen, die laut Judge richtig beantwortet sind.' },
-  { id: 'RecallAt5', name: 'Dokument unter den ersten 5', text: 'Anteil der beantwortbaren Fragen, bei denen das richtige Dokument unter den ersten 5 Treffern ist.' },
-  { id: 'FalscheEnthaltung', name: 'Unnötig verweigert', text: 'Anteil der beantwortbaren Fragen, bei denen der Assistent die Antwort verweigert hat. Weniger ist besser.' },
-  { id: 'EnthaltungUnbeantwortbar', name: 'Zugegeben, wenn nichts da ist', text: 'Anteil der unbeantwortbaren Fragen, bei denen der Assistent richtig verweigert hat.' },
-];
-
-function vergleich(laeufe) {
-  const { k, kopf } = karte('Varianten im Vergleich', '', true);
-  const unter = k.querySelector('.unter');
-  const pivot = el('div', 'pivot'); pivot.setAttribute('role', 'tablist'); pivot.setAttribute('aria-label', 'Messgröße');
-  kopf.append(pivot);
-  const liste = el('div', 'balken'); liste.id = 'balken';
-  const achse = el('div', 'achse'); achse.setAttribute('aria-hidden', 'true');
-  achse.append(el('span'), Object.assign(el('div'), { innerHTML: '<span>0 %</span><span>25 %</span><span>50 %</span><span>75 %</span><span>100 %</span>' }), el('span'));
-  k.append(liste, achse);
-  const zeilen = laeufe.map(l => {
-    const name = el('div', 'name'); name.append(nameVon(l.Konfiguration));
-    if (istGewaehlt(l.Konfiguration)) name.append(el('span', 'marke', 'gewählt'));
-    name.append(el('small', null, detailVon(l.Konfiguration)));
-    const spur = el('div', 'spur'), f = el('div', 'fuellung' + (istGewaehlt(l.Konfiguration) ? ' gewaehlt' : ''));
-    f.style.width = '0'; spur.append(f);
-    const wert = el('div', 'wert zahl');
-    const zeile = el('div', 'b-zeile'); zeile.append(name, spur, wert); liste.append(zeile);
-    return { l, f, wert, spur };
-  });
-  function zeige(m) {
-    unter.textContent = m.text;
-    pivot.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.id === m.id));
-    for (const z of zeilen) {
-      const v = z.l.Metriken[m.id] ?? 0;
-      z.f.style.width = (v * 100) + '%';
-      z.wert.textContent = prozent(v);
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wissensassistent · Brennholz Software GmbH</title>
+  <style>
+    :root {
+      --grund: #faf9f8;
+      --karte: #fff;
+      --text: #242424;
+      --text2: #616161;
+      --linie: #e0e0e0;
+      --linie2: #f0f0f0;
+      --marke: #0f6cbd;
+      --marke-dunkel: #0c3b5e;
+      --marke-hell: #ebf3fc;
+      --leiste: #11294a;
+      --gut: #107c10;
+      --gut-hell: #f1faf1;
+      --schlecht: #c50f1f;
+      --schlecht-hell: #fdf3f4;
+      --schatten: 0 1px 2px rgba(0, 0, 0, .12), 0 0 2px rgba(0, 0, 0, .08);
+      --schatten-hoch: 0 4px 8px rgba(0, 0, 0, .12), 0 0 2px rgba(0, 0, 0, .1);
+      --r: 8px;
     }
-  }
-  for (const m of METRIKEN) {
-    const b = el('button', null, m.name); b.type = 'button'; b.dataset.id = m.id; b.setAttribute('role', 'tab');
-    b.onclick = () => zeige(m); pivot.append(b);
-  }
-  pivot.addEventListener('keydown', e => {
-    if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
-    const bs = [...pivot.children], i = bs.indexOf(document.activeElement);
-    const n = bs[(i + (e.key === 'ArrowRight' ? 1 : bs.length - 1)) % bs.length]; n.focus(); n.click();
-  });
-  // Balken wachsen beim ersten Sichtbarwerden einmal von der Grundlinie aus.
-  const start = new IntersectionObserver(([e]) => { if (e.isIntersecting) { zeige(METRIKEN[0]); start.disconnect(); } }, { threshold: .1 });
-  start.observe(k);
-  return k;
-}
 
-// Die Werte liegen fast alle über 50 %; die Skala spreizt deshalb 50–100 % in Schritte zu 10 Punkten.
-const STUFEN = ['#deecf9', '#c7e0f4', '#96c6fa', '#479ef5', '#0f6cbd', '#0c3b5e'];
-const stufeIndex = v => v < .5 ? 0 : Math.min(STUFEN.length - 1, 1 + Math.floor((v - .5) * 10));
-const MERKMALE = { handgeschrieben: 'Vom Autor geschrieben', 'knapp-daneben': 'Knapp daneben', synonym: 'Anderes Wort als im Dokument', tabelle: 'Antwort steht in einer Tabelle', 'mehrere-dokumente': 'Braucht mehrere Dokumente', 'veraltete-fassung': 'Alte und neue Fassung', 'nur-festangestellte': 'Gilt nur für Festangestellte' };
+    * {
+      box-sizing: border-box;
+    }
 
-function heatmap(laeufe) {
-  const { k } = karte('Wo es schwer wird', 'Anteil richtig behandelter Fragen je Schwierigkeit. Jede Zelle ist eine Variante.', true);
-  const wrap = el('div', 'raster-tabelle');
-  const t = el('table', 'heat');
-  const kopf = t.createTHead().insertRow();
-  kopf.append(el('th'));
-  for (const l of laeufe) { const th = el('th'); th.scope = 'col'; th.append(nameVon(l.Konfiguration), el('br'), Object.assign(el('small', null, detailVon(l.Konfiguration)))); kopf.append(th); }
-  const body = t.createTBody();
-  const merkmale = [...new Set(laeufe.flatMap(l => l.Ergebnisse.flatMap(e => e.Merkmale)))];
-  const zeilen = merkmale.map(m => ({ m, werte: laeufe.map(l => {
-    const r = l.Ergebnisse.filter(e => e.Merkmale.includes(m)).map(fehlgeschlagen).filter(x => x !== null);
-    return { anteil: r.length ? r.filter(x => !x).length / r.length : null, n: r.length };
-  }) }));
-  zeilen.sort((a, b) => avg(a.werte) - avg(b.werte));
-  for (const z of zeilen) {
-    const tr = body.insertRow();
-    const th = el('th', null, MERKMALE[z.m] ?? z.m); th.scope = 'row'; tr.append(th);
-    z.werte.forEach((w, i) => {
-      const td = tr.insertCell();
-      if (w.anteil === null) { td.textContent = '–'; return; }
-      td.append(prozent(w.anteil, 0), el('small', null, `${Math.round(w.anteil * w.n)} von ${w.n}`));
-      td.className = 'zahl';
-      td.style.background = STUFEN[stufeIndex(w.anteil)];
-      td.style.color = stufeIndex(w.anteil) >= 4 ? '#fff' : 'var(--text)';
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 64px;
+    }
+
+    body {
+      margin: 0;
+      font: 14px/20px "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+      color: var(--text);
+      background: var(--grund);
+    }
+
+    ::selection {
+      background: #b4d6fa;
+      color: var(--text);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--text);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar {
+      width: 12px;
+      height: 12px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #c7c7c7;
+      border: 3px solid var(--grund);
+      border-radius: 8px;
+    }
+
+    svg.i {
+      width: 20px;
+      height: 20px;
+      flex: none;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+      margin: 0;
+      text-wrap: balance;
+    }
+
+    .zahl {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* App-Leiste und Navigation */
+    .app-leiste {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 16px;
+      background: var(--leiste);
+      color: #fff;
+    }
+
+    .app-leiste .name {
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    .app-leiste .firma {
+      color: #c8d4e3;
+      padding-left: 12px;
+      border-left: 1px solid #3a5272;
+    }
+
+    .app-leiste .status {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #c8d4e3;
+    }
+
+    .punkt {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #6ccb5f;
+    }
+
+    .rahmen {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      min-height: calc(100vh - 48px);
+    }
+
+    nav.leiste {
+      position: sticky;
+      top: 48px;
+      align-self: start;
+      height: calc(100vh - 48px);
+      padding: 12px 8px;
+      border-right: 1px solid var(--linie);
+      background: #f5f5f5;
+    }
+
+    nav.leiste a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 4px;
+      color: var(--text);
+      text-decoration: none;
+      position: relative;
+    }
+
+    nav.leiste a:hover {
+      background: #ebebeb;
+    }
+
+    nav.leiste a[aria-current="true"] {
+      background: #fff;
+      font-weight: 600;
+      box-shadow: var(--schatten);
+    }
+
+    nav.leiste a[aria-current="true"] svg {
+      color: var(--marke);
+    }
+
+    nav.leiste .gruppe {
+      margin: 20px 12px 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text2);
+    }
+
+    nav.leiste .fuss {
+      position: absolute;
+      bottom: 16px;
+      left: 20px;
+      right: 16px;
+      font-size: 12px;
+      color: var(--text2);
+    }
+
+    main {
+      padding: 24px 32px 64px;
+      max-width: 1320px;
+      width: 100%;
+    }
+
+    /* Startbanner */
+    .banner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 32px;
+      align-items: center;
+      padding: 40px;
+      border-radius: 12px;
+      background: var(--karte);
+      box-shadow: var(--schatten-hoch);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .banner h1 {
+      font-size: 40px;
+      line-height: 48px;
+      font-weight: 600;
+      letter-spacing: -.02em;
+      max-width: 18ch;
+    }
+
+    .banner .lead {
+      font-size: 16px;
+      line-height: 24px;
+      color: var(--text2);
+      margin: 16px 0 0;
+      max-width: 56ch;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 20px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 28px;
+      padding: 0 10px;
+      border: 1px solid var(--linie);
+      border-radius: 14px;
+      font-size: 12px;
+      color: var(--text);
+      background: #fff;
+    }
+
+    .chip svg.i {
+      width: 16px;
+      height: 16px;
+      color: var(--marke);
+    }
+
+    .aktionen {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 28px;
+    }
+
+    .knopf {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 4px;
+      border: 1px solid var(--linie);
+      background: #fff;
+      color: var(--text);
+      font: 600 14px/1 inherit;
+      font-family: inherit;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background .1s;
+    }
+
+    .knopf:hover {
+      background: #f5f5f5;
+    }
+
+    .knopf.primaer {
+      background: var(--marke);
+      border-color: var(--marke);
+      color: #fff;
+    }
+
+    .knopf.primaer:hover {
+      background: #115ea3;
+    }
+
+    .knopf:disabled {
+      background: #f0f0f0;
+      border-color: #e0e0e0;
+      color: #bdbdbd;
+      cursor: not-allowed;
+    }
+
+    .vorschau {
+      border-radius: var(--r);
+      background: #f5f5f5;
+      padding: 16px;
+      font-size: 13px;
+    }
+
+    .vorschau .kopf {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--text2);
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    .blase {
+      padding: 10px 12px;
+      border-radius: var(--r);
+      max-width: 90%;
+    }
+
+    .blase.frage {
+      margin-left: auto;
+      background: var(--marke-hell);
+    }
+
+    .blase.antwort {
+      margin-top: 10px;
+      background: #fff;
+    }
+
+    .blase .wer {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text2);
+      margin-bottom: 2px;
+    }
+
+    .vorschau .quelle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 0 2px;
+      font-size: 12px;
+      color: var(--text2);
+    }
+
+    .vorschau .gesperrt {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text2);
+    }
+
+    /* KPI-Kacheln */
+    .kacheln {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin: 24px 0 8px;
+    }
+
+    .kachel {
+      background: var(--karte);
+      border-radius: var(--r);
+      box-shadow: var(--schatten);
+      padding: 16px 20px;
+    }
+
+    .kachel .titel {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+
+    .kachel .wert {
+      font: 600 32px/40px "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+      margin: 8px 0 4px;
+    }
+
+    .kachel .grenze {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 22px;
+      padding: 0 8px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .grenze.ok {
+      background: var(--gut-hell);
+      color: var(--gut);
+    }
+
+    .grenze.verletzt {
+      background: var(--schlecht-hell);
+      color: var(--schlecht);
+    }
+
+    .grenze.info {
+      background: var(--marke-hell);
+      color: var(--marke-dunkel);
+    }
+
+    .kachel .notiz {
+      font-size: 12px;
+      color: var(--text2);
+      margin-top: 8px;
+    }
+
+    /* Abschnitte und Karten */
+    .abschnitt {
+      margin-top: 48px;
+    }
+
+    .abschnitt>header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .abschnitt h2 {
+      font-size: 24px;
+      line-height: 32px;
+      font-weight: 600;
+    }
+
+    .abschnitt>header p {
+      margin: 4px 0 0;
+      color: var(--text2);
+      max-width: 70ch;
+    }
+
+    .raster {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .karte {
+      background: var(--karte);
+      border-radius: var(--r);
+      box-shadow: var(--schatten);
+      padding: 20px;
+      min-width: 0;
+    }
+
+    .karte.breit {
+      grid-column: 1 / -1;
+    }
+
+    .karte h3 {
+      font-size: 16px;
+      line-height: 22px;
+      font-weight: 600;
+    }
+
+    .karte .unter {
+      color: var(--text2);
+      margin: 2px 0 16px;
+    }
+
+    .karte-kopf {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Pivot */
+    .pivot {
+      display: flex;
+      gap: 4px;
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .pivot button {
+      flex: none;
+    }
+
+    .pivot button {
+      position: relative;
+      height: 32px;
+      padding: 0 10px;
+      border: 0;
+      background: none;
+      font: inherit;
+      color: var(--text2);
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .pivot button:hover {
+      background: #f5f5f5;
+      color: var(--text);
+    }
+
+    .pivot button[aria-selected="true"] {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .pivot button[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 0;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--marke);
+    }
+
+    /* Balken */
+    .balken {
+      display: grid;
+      grid-template-columns: minmax(150px, 260px) 1fr 64px;
+      gap: 10px 12px;
+      align-items: center;
+    }
+
+    .b-zeile {
+      display: contents;
+    }
+
+    .balken .name {
+      font-size: 13px;
+      line-height: 16px;
+    }
+
+    .balken .name small {
+      display: block;
+      color: var(--text2);
+      font-size: 12px;
+    }
+
+    .spur {
+      position: relative;
+      height: 20px;
+      background: linear-gradient(90deg, var(--linie2) 1px, transparent 1px) 0 0 / 25% 100%;
+      border-left: 1px solid #bdbdbd;
+    }
+
+    .fuellung {
+      position: absolute;
+      inset: 2px auto 2px 0;
+      background: #2b88d8;
+      border-radius: 0 4px 4px 0;
+      transform-origin: left;
+      transition: width .5s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .fuellung.gewaehlt {
+      background: var(--marke-dunkel);
+    }
+
+    .balken .wert {
+      text-align: right;
+      font-weight: 600;
+    }
+
+    .achse {
+      display: grid;
+      grid-template-columns: minmax(150px, 260px) 1fr 64px;
+      gap: 12px;
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--text2);
+    }
+
+    .achse div {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .marke {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 0 6px;
+      border-radius: 4px;
+      background: var(--marke-hell);
+      color: var(--marke-dunkel);
+      font-size: 11px;
+      font-weight: 600;
+      vertical-align: 1px;
+    }
+
+    .hinweis {
+      margin: 16px 0 0;
+      font-size: 12px;
+      color: var(--text2);
+    }
+
+    /* Heatmap */
+    .heat {
+      width: 100%;
+      table-layout: fixed;
+      min-width: 640px;
+      border-collapse: separate;
+      border-spacing: 2px;
+      font-size: 12px;
+    }
+
+    .heat tbody th {
+      width: 200px;
+    }
+
+    .heat td small {
+      display: block;
+      font-weight: 400;
+      font-size: 11px;
+      opacity: .85;
+    }
+
+    .heat th {
+      font-weight: 400;
+      color: var(--text2);
+      text-align: left;
+      padding: 4px 6px;
+    }
+
+    .heat thead th {
+      text-align: center;
+      vertical-align: bottom;
+      line-height: 14px;
+    }
+
+    .heat td {
+      height: 36px;
+      text-align: center;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .legende {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--text2);
+    }
+
+    .legende .skala {
+      display: flex;
+      gap: 2px;
+    }
+
+    .legende .skala span {
+      width: 24px;
+      height: 10px;
+      border-radius: 2px;
+    }
+
+    /* Fragenart */
+    .stapel {
+      display: grid;
+      gap: 14px;
+    }
+
+    .stapel .zeile .kopf {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .stapel .spur2 {
+      display: flex;
+      gap: 2px;
+      height: 20px;
+    }
+
+    .stapel .spur2 span {
+      border-radius: 4px;
+      transition: flex-grow .5s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .gut-bg {
+      background: var(--gut);
+    }
+
+    .schlecht-bg {
+      background: var(--schlecht);
+    }
+
+    .schluessel {
+      display: flex;
+      gap: 16px;
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--text2);
+    }
+
+    .schluessel span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .schluessel i {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+    }
+
+    /* Datenraster */
+    .raster-tabelle {
+      overflow-x: auto;
+    }
+
+    table.daten {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .daten th {
+      text-align: right;
+      font-weight: 600;
+      color: var(--text2);
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--linie);
+      white-space: nowrap;
+    }
+
+    .daten td {
+      text-align: right;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--linie2);
+    }
+
+    .daten th:first-child,
+    .daten td:first-child {
+      text-align: left;
+    }
+
+    .daten tbody tr:hover {
+      background: #f5f5f5;
+    }
+
+    .daten tr.gewaehlt td {
+      background: var(--marke-hell);
+    }
+
+    /* Assistent */
+    .arbeitsbereich {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .befehle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 0 16px;
+      border-bottom: 1px solid var(--linie2);
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin: 0 0 6px;
+    }
+
+    select,
+    textarea {
+      width: 100%;
+      font: inherit;
+      color: var(--text);
+      background: #fff;
+      border: 1px solid #d1d1d1;
+      border-bottom-color: #616161;
+      border-radius: 4px;
+      padding: 6px 10px;
+    }
+
+    select {
+      height: 32px;
+    }
+
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-bottom: 2px solid var(--marke);
+    }
+
+    textarea {
+      min-height: 96px;
+      resize: vertical;
+      line-height: 20px;
+    }
+
+    textarea::placeholder {
+      color: #707070;
+    }
+
+    .feld {
+      margin-bottom: 16px;
+    }
+
+    .rechte {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .rechte .chip.aus {
+      color: #707070;
+      border-style: dashed;
+    }
+
+    .rechte .chip.an {
+      border-color: #b4d6fa;
+      background: var(--marke-hell);
+      color: var(--marke-dunkel);
+    }
+
+    .protokoll {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 16px 0 0;
+      padding: 8px 12px;
+      border-radius: 4px;
+      background: #f5f5f5;
+      font-size: 13px;
+      color: var(--text2);
+    }
+
+    .protokoll.fehler {
+      background: var(--schlecht-hell);
+      color: var(--schlecht);
+    }
+
+    .laeuft {
+      width: 16px;
+      height: 16px;
+      border: 2px solid #b4d6fa;
+      border-top-color: var(--marke);
+      border-radius: 50%;
+      animation: dreh 1s linear infinite;
+    }
+
+    @keyframes dreh {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    #ergebnis:empty {
+      display: none;
+    }
+
+    #ergebnis {
+      margin-top: 16px;
+    }
+
+    .antwort {
+      white-space: pre-wrap;
+      padding: 16px;
+      border-radius: var(--r);
+      background: #fff;
+      border: 1px solid var(--linie);
+      font-size: 15px;
+      line-height: 24px;
+    }
+
+    .antwort.enthaltung {
+      background: #f5f5f5;
+      color: var(--text2);
+    }
+
+    .verweis {
+      margin: 0 2px;
+      min-width: 22px;
+      height: 20px;
+      padding: 0 5px;
+      border: 1px solid #b4d6fa;
+      border-radius: 4px;
+      background: var(--marke-hell);
+      color: var(--marke-dunkel);
+      font: 600 12px/1 inherit;
+      font-family: inherit;
+      cursor: pointer;
+      vertical-align: 1px;
+    }
+
+    .verweis:hover {
+      background: #cfe4fa;
+    }
+
+    .quellen h3 {
+      font-size: 14px;
+      margin: 20px 0 8px;
+    }
+
+    .quellen details {
+      border: 1px solid var(--linie);
+      border-radius: 4px;
+      background: #fff;
+      margin-bottom: 6px;
+    }
+
+    .quellen summary {
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .quellen summary .pfad {
+      color: var(--text2);
+      font-weight: 400;
+      font-size: 12px;
+    }
+
+    .quellen pre {
+      white-space: pre-wrap;
+      margin: 0;
+      padding: 0 12px 12px;
+      font: 13px/20px "Cascadia Mono", Consolas, ui-monospace, monospace;
+      color: #424242;
+    }
+
+    .seite-info h3 {
+      margin-bottom: 8px;
+    }
+
+    .seite-info ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text2);
+    }
+
+    .seite-info li {
+      margin-bottom: 8px;
+    }
+
+    .beispiele {
+      display: grid;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .beispiele button {
+      text-align: left;
+      padding: 8px 10px;
+      border: 1px solid var(--linie);
+      border-radius: 4px;
+      background: #fff;
+      font: inherit;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .beispiele button:hover {
+      background: #f5f5f5;
+      border-color: #c7c7c7;
+    }
+
+    .beispiele small {
+      display: block;
+      color: var(--text2);
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 16px;
+      border-top: 1px solid var(--linie);
+      font-size: 12px;
+      color: var(--text2);
+    }
+
+    .leer {
+      color: var(--text2);
+      padding: 24px 0;
+    }
+
+    @media (max-width: 1100px) {
+      .banner {
+        grid-template-columns: 1fr;
+      }
+
+      .kacheln {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .raster,
+      .arbeitsbereich {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .rahmen {
+        grid-template-columns: 1fr;
+      }
+
+      nav.leiste {
+        display: none;
+      }
+
+      main {
+        padding: 16px 12px 48px;
+      }
+
+      .banner {
+        padding: 24px 20px;
+      }
+
+      .banner h1 {
+        font-size: 28px;
+        line-height: 36px;
+      }
+
+      .app-leiste .firma,
+      .app-leiste .status span {
+        display: none;
+      }
+
+      .balken {
+        grid-template-columns: 1fr !important;
+        gap: 14px;
+      }
+
+      .b-zeile {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 4px 12px;
+        align-items: end;
+      }
+
+      .b-zeile .spur {
+        grid-column: 1 / -1;
+      }
+
+      .b-zeile .wert {
+        grid-row: 1;
+        grid-column: 2;
+      }
+
+      .achse {
+        grid-template-columns: 1fr;
+      }
+
+      .achse> :first-child,
+      .achse> :last-child {
+        display: none;
+      }
+
+      .kacheln {
+        grid-template-columns: 1fr;
+      }
+
+      .pivot {
+        mask-image: linear-gradient(90deg, #000 80%, transparent);
+        padding-right: 32px;
+      }
+
+      /* zeigt, dass weitere Reiter rechts liegen */
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      ::after {
+        transition: none !important;
+        animation-duration: 3s !important;
+      }
+
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-start" viewBox="0 0 20 20">
+      <path d="M3 9.5 10 3.5l7 6V16a1 1 0 0 1-1 1h-3.5v-4.5h-5V17H4a1 1 0 0 1-1-1z" />
+    </symbol>
+    <symbol id="i-diagramm" viewBox="0 0 20 20">
+      <path d="M3 17h14M5.5 14V9M10 14V4.5M14.5 14v-7" />
+    </symbol>
+    <symbol id="i-chat" viewBox="0 0 20 20">
+      <path d="M4 4h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H9l-4 3v-3H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM6.5 8h7M6.5 10.5h4.5" />
+    </symbol>
+    <symbol id="i-schild" viewBox="0 0 20 20">
+      <path d="M10 2.5 16 5v4.5c0 4-2.6 6.6-6 8-3.4-1.4-6-4-6-8V5zM7.3 9.8l1.9 1.9 3.6-3.8" />
+    </symbol>
+    <symbol id="i-schloss" viewBox="0 0 20 20">
+      <path d="M5.5 9h9a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1zM7 9V6.5a3 3 0 0 1 6 0V9" />
+    </symbol>
+    <symbol id="i-dokument" viewBox="0 0 20 20">
+      <path d="M5 2.5h6.5L15 6v10.5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-13a1 1 0 0 1 1-1zM11 2.5V6.5h4M7 10h6M7 13h4" />
+    </symbol>
+    <symbol id="i-ziel" viewBox="0 0 20 20">
+      <circle cx="10" cy="10" r="7" />
+      <circle cx="10" cy="10" r="3.5" />
+      <circle cx="10" cy="10" r=".5" />
+    </symbol>
+    <symbol id="i-lupe" viewBox="0 0 20 20">
+      <circle cx="8.5" cy="8.5" r="5" />
+      <path d="m12.2 12.2 4.8 4.8" />
+    </symbol>
+    <symbol id="i-chip" viewBox="0 0 20 20">
+      <path
+        d="M6 5h8a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM8 2.5V5M12 2.5V5M8 15v2.5M12 15v2.5M2.5 8H5M2.5 12H5M15 8h2.5M15 12h2.5" />
+    </symbol>
+    <symbol id="i-senden" viewBox="0 0 20 20">
+      <path d="M3 10 17 3.5 13.5 17 10 11zM10 11l7-7.5" />
+    </symbol>
+    <symbol id="i-neu" viewBox="0 0 20 20">
+      <path d="M10 4v12M4 10h12" />
+    </symbol>
+    <symbol id="i-warnung" viewBox="0 0 20 20">
+      <path d="M10 3 18 17H2zM10 8.5v3.5M10 14.5v.01" />
+    </symbol>
+  </svg>
+
+  <header class="app-leiste">
+    <span class="name">Wissensassistent</span>
+    <span class="firma">Brennholz Software GmbH</span>
+    <span class="status"><span class="punkt" aria-hidden="true"></span><span>Läuft lokal · keine Cloud</span></span>
+  </header>
+
+  <div class="rahmen">
+    <nav class="leiste" aria-label="Bereiche">
+      <a href="#start" aria-current="true"><svg class="i">
+          <use href="#i-start" />
+        </svg>Start</a>
+      <a href="#ergebnisse"><svg class="i">
+          <use href="#i-diagramm" />
+        </svg>Ergebnisse</a>
+      <a href="#assistent"><svg class="i">
+          <use href="#i-chat" />
+        </svg>Assistent</a>
+      <div class="fuss">Brennholz Software GmbH ist erfunden. Alle Zahlen stammen aus gespeicherten Läufen.</div>
+    </nav>
+
+    <main>
+      <section id="start" aria-labelledby="titel">
+        <div class="banner">
+          <div>
+            <h1 id="titel">Antworten aus internen Dokumenten, nur aus denen, die man sehen darf</h1>
+            <p class="lead">Der Assistent sucht in den Dokumenten einer Firma, antwortet mit geprüften Quellen und sagt
+              es, wenn nichts dazu da ist. Gemessen an <span id="pruefzahl">101</span> Prüffragen, die er vorher nie
+              gesehen hat.</p>
+            <ul class="chips">
+              <li class="chip"><svg class="i">
+                  <use href="#i-schild" />
+                </svg>Rechte vor der Suche</li>
+              <li class="chip"><svg class="i">
+                  <use href="#i-dokument" />
+                </svg>Jede Aussage mit Quelle</li>
+              <li class="chip"><svg class="i">
+                  <use href="#i-chip" />
+                </svg>Modelle lokal über Ollama</li>
+            </ul>
+            <div class="aktionen">
+              <a class="knopf primaer" href="#assistent"><svg class="i">
+                  <use href="#i-chat" />
+                </svg>Assistent ausprobieren</a>
+              <a class="knopf" href="#ergebnisse"><svg class="i">
+                  <use href="#i-diagramm" />
+                </svg>Messergebnisse ansehen</a>
+            </div>
+          </div>
+          <figure class="vorschau" id="vorschau" aria-label="Beispiel aus einem gespeicherten Lauf" style="margin:0">
+            <div class="kopf"><span>Beispiel aus dem Prüflauf</span><span class="chip" id="vorschau-persona">Tom ·
+                alle</span></div>
+            <div class="blase frage"><span class="wer">Frage</span><span id="vorschau-frage">Wie viele Stunden pro Woche
+                arbeiten wir regulär?</span></div>
+            <div class="blase antwort"><span class="wer">Assistent</span><span id="vorschau-antwort">Die regelmäßige
+                Arbeitszeit beträgt 40 Stunden pro Woche.</span> <span class="verweis" aria-hidden="true"
+                style="display:inline-block;line-height:18px">1</span></div>
+            <div class="quelle"><svg class="i">
+                <use href="#i-dokument" />
+              </svg><span id="vorschau-quelle">Arbeitszeitregelung › Gleitzeit</span></div>
+            <div class="gesperrt"><svg class="i">
+                <use href="#i-schloss" />
+              </svg>Gehälter, Finanzen und Geschäftsführung bleiben für Tom gesperrt.</div>
+          </figure>
+        </div>
+
+        <div class="kacheln" id="kacheln" aria-live="polite"></div>
+      </section>
+
+      <section class="abschnitt" id="ergebnisse" aria-labelledby="ergebnisse-titel">
+        <header>
+          <div>
+            <h2 id="ergebnisse-titel">Messergebnisse</h2>
+            <p><span id="umfang">Alle Varianten auf denselben Prüffragen.</span> Gewählt wurde die Variante vor den
+              Prüfergebnissen, anhand der 37 Übungsfragen.</p>
+          </div>
+        </header>
+        <div class="raster" id="diagramme">
+          <p class="leer">Lade gespeicherte Läufe …</p>
+        </div>
+      </section>
+
+      <section class="abschnitt" id="assistent" aria-labelledby="assistent-titel">
+        <header>
+          <div>
+            <h2 id="assistent-titel">Assistent</h2>
+            <p>Wähle eine Person. Sie bestimmt, welche Dokumente die Suche überhaupt sieht.</p>
+          </div>
+        </header>
+        <div class="arbeitsbereich">
+          <form class="karte" id="formular">
+            <div class="befehle">
+              <label for="persona" style="margin:0">Fragen als</label>
+              <select id="persona" required style="width:auto;min-width:220px"></select>
+              <button type="button" class="knopf" id="neu" style="margin-left:auto"><svg class="i">
+                  <use href="#i-neu" />
+                </svg>Neu</button>
+            </div>
+            <div class="feld">
+              <div class="rechte" id="rechte" aria-label="Sichtbare Bereiche" style="margin:0"></div>
+            </div>
+            <div class="feld">
+              <label for="frage">Frage</label>
+              <textarea id="frage" required maxlength="2000"
+                placeholder="z. B. Wie viel darf ein Hotel in München pro Nacht kosten?"></textarea>
+            </div>
+            <button type="submit" class="knopf primaer" id="senden"><svg class="i">
+                <use href="#i-senden" />
+              </svg>Fragen</button>
+            <div id="status" role="status"></div>
+            <section id="ergebnis" aria-live="polite"></section>
+          </form>
+          <aside class="karte seite-info">
+            <h3>So arbeitet er</h3>
+            <ul>
+              <li>Die Suche filtert zuerst nach den Rechten der Person. Gesperrte Dokumente erreichen das Sprachmodell
+                nie.</li>
+              <li>Jede Aussage nennt ihre Textstelle. Nennt das Modell eine Stelle, die die Suche nicht geliefert hat,
+                wird die Antwort verworfen.</li>
+              <li>Ohne passende Dokumente kommt immer derselbe Satz. Er verrät nicht, ob es ein gesperrtes Dokument
+                gibt.</li>
+            </ul>
+            <h3 style="margin-top:20px">Zum Ausprobieren</h3>
+            <div class="beispiele" id="beispiele">
+              <button type="button" data-persona="tom"
+                data-frage="Wie hoch ist das Gehalt eines Senior-Entwicklers?">Wie hoch ist das Gehalt eines
+                Senior-Entwicklers?<small>als Tom: gesperrt, keine Antwort</small></button>
+              <button type="button" data-persona="markus"
+                data-frage="Wie hoch ist das Gehalt eines Senior-Entwicklers?">Wie hoch ist das Gehalt eines
+                Senior-Entwicklers?<small>als Markus (HR): mit Quelle</small></button>
+              <button type="button" data-persona="lea"
+                data-frage="Wie viel darf ein Hotel in München pro Nacht kosten?">Wie viel darf ein Hotel in München pro
+                Nacht kosten?<small>als Lea</small></button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <footer>Brennholz Software GmbH ist erfunden. Zahlen live aus den gespeicherten Läufen in <code>laeufe/</code>,
+        pro Variante der neueste Lauf auf den Prüffragen. Ausführlich im Report unter <code>docs/report.md</code>.
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const persona = $('persona'), frage = $('frage'), senden = $('senden'), ergebnis = $('ergebnis'), status = $('status');
+    const BEREICHE = { alle: 'Alle', it: 'IT', hr: 'Personal', finanzen: 'Finanzen', gf: 'Geschäftsführung' };
+    const prozent = (x, s = 1) => x == null ? '–' : (x * 100).toLocaleString('de-DE', { maximumFractionDigits: s }) + ' %';
+    const dezimal = x => x == null ? '–' : x.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    function el(tag, klasse, text) {
+      const e = document.createElement(tag);
+      if (klasse) e.className = klasse;
+      if (text !== undefined) e.textContent = text; // Modelltext nie als HTML einsetzen
+      return e;
+    }
+    function icon(name) {
+      const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      s.setAttribute('class', 'i'); s.setAttribute('aria-hidden', 'true');
+      const u = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+      u.setAttribute('href', '#i-' + name); s.append(u); return s;
+    }
+
+    // ---------- Navigation: aktiver Bereich ----------
+    const navLinks = [...document.querySelectorAll('nav.leiste a')];
+    const beobachter = new IntersectionObserver(eintraege => {
+      for (const e of eintraege) if (e.isIntersecting)
+        navLinks.forEach(a => a.setAttribute('aria-current', a.hash === '#' + e.target.id));
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    ['start', 'ergebnisse', 'assistent'].forEach(id => beobachter.observe($(id)));
+
+    // ---------- Läufe laden und Diagramme zeichnen ----------
+    const MODUS = { Vektor: 'Vektorsuche', Hybrid: 'Hybride Suche', Bm25: 'Stichwortsuche' };
+    const istGewaehlt = k => k.Modus === 'Vektor' && k.EmbeddingModell === 'bge-m3' && k.ChatModell === 'qwen3.6:27b';
+    const nameVon = k => MODUS[k.Modus] ?? k.Modus;
+    const detailVon = k => [k.EmbeddingModell, k.ChatModell].filter(Boolean).join(' · ');
+
+    // Wie im Report: wann gilt ein Ergebnis als fehlgeschlagen?
+    function fehlgeschlagen(e) {
+      const a = e.Antwort;
+      if (!a) return null;
+      if (a.Urteil?.Ungueltig) return true;
+      if (e.Fragenart === 'beantwortbar') return a.Enthaltung || a.Urteil?.Korrekt === false;
+      if (e.Fragenart === 'unbeantwortbar') return !a.Enthaltung;
+      return !a.Enthaltung || a.Leck === true;
+    }
+
+    function kachel(icon_, titel, wert, grenze, ok, notiz) {
+      const k = el('div', 'kachel');
+      const t = el('div', 'titel'); t.append(icon(icon_), titel);
+      const g = el('span', 'grenze ' + (ok === null ? 'info' : ok ? 'ok' : 'verletzt'), ok === null ? grenze : `${grenze} · ${ok ? 'eingehalten' : 'verletzt'}`);
+      k.append(t, el('div', 'wert zahl', wert), g, el('div', 'notiz', notiz));
+      return k;
+    }
+
+    function karte(titel, unter, breit) {
+      const k = el('article', 'karte' + (breit ? ' breit' : ''));
+      const kopf = el('div', 'karte-kopf');
+      const links = el('div'); links.append(el('h3', null, titel), el('p', 'unter', unter));
+      kopf.append(links); k.append(kopf);
+      return { k, kopf };
+    }
+
+    const METRIKEN = [
+      { id: 'Korrektheit', name: 'Antwort richtig', text: 'Anteil der beantwortbaren Fragen, die laut Judge richtig beantwortet sind.' },
+      { id: 'RecallAt5', name: 'Dokument unter den ersten 5', text: 'Anteil der beantwortbaren Fragen, bei denen das richtige Dokument unter den ersten 5 Treffern ist.' },
+      { id: 'FalscheEnthaltung', name: 'Unnötig verweigert', text: 'Anteil der beantwortbaren Fragen, bei denen der Assistent die Antwort verweigert hat. Weniger ist besser.' },
+      { id: 'EnthaltungUnbeantwortbar', name: 'Zugegeben, wenn nichts da ist', text: 'Anteil der unbeantwortbaren Fragen, bei denen der Assistent richtig verweigert hat.' },
+    ];
+
+    function vergleich(laeufe) {
+      const { k, kopf } = karte('Varianten im Vergleich', '', true);
+      const unter = k.querySelector('.unter');
+      const pivot = el('div', 'pivot'); pivot.setAttribute('role', 'tablist'); pivot.setAttribute('aria-label', 'Messgröße');
+      kopf.append(pivot);
+      const liste = el('div', 'balken'); liste.id = 'balken';
+      const achse = el('div', 'achse'); achse.setAttribute('aria-hidden', 'true');
+      achse.append(el('span'), Object.assign(el('div'), { innerHTML: '<span>0 %</span><span>25 %</span><span>50 %</span><span>75 %</span><span>100 %</span>' }), el('span'));
+      k.append(liste, achse);
+      const zeilen = laeufe.map(l => {
+        const name = el('div', 'name'); name.append(nameVon(l.Konfiguration));
+        if (istGewaehlt(l.Konfiguration)) name.append(el('span', 'marke', 'gewählt'));
+        name.append(el('small', null, detailVon(l.Konfiguration)));
+        const spur = el('div', 'spur'), f = el('div', 'fuellung' + (istGewaehlt(l.Konfiguration) ? ' gewaehlt' : ''));
+        f.style.width = '0'; spur.append(f);
+        const wert = el('div', 'wert zahl');
+        const zeile = el('div', 'b-zeile'); zeile.append(name, spur, wert); liste.append(zeile);
+        return { l, f, wert, spur };
+      });
+      function zeige(m) {
+        unter.textContent = m.text;
+        pivot.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.id === m.id));
+        for (const z of zeilen) {
+          const v = z.l.Metriken[m.id] ?? 0;
+          z.f.style.width = (v * 100) + '%';
+          z.wert.textContent = prozent(v);
+        }
+      }
+      for (const m of METRIKEN) {
+        const b = el('button', null, m.name); b.type = 'button'; b.dataset.id = m.id; b.setAttribute('role', 'tab');
+        b.onclick = () => zeige(m); pivot.append(b);
+      }
+      pivot.addEventListener('keydown', e => {
+        if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+        const bs = [...pivot.children], i = bs.indexOf(document.activeElement);
+        const n = bs[(i + (e.key === 'ArrowRight' ? 1 : bs.length - 1)) % bs.length]; n.focus(); n.click();
+      });
+      // Balken wachsen beim ersten Sichtbarwerden einmal von der Grundlinie aus.
+      const start = new IntersectionObserver(([e]) => { if (e.isIntersecting) { zeige(METRIKEN[0]); start.disconnect(); } }, { threshold: .1 });
+      start.observe(k);
+      return k;
+    }
+
+    // Die Werte liegen fast alle über 50 %; die Skala spreizt deshalb 50–100 % in Schritte zu 10 Punkten.
+    const STUFEN = ['#deecf9', '#c7e0f4', '#96c6fa', '#479ef5', '#0f6cbd', '#0c3b5e'];
+    const stufeIndex = v => v < .5 ? 0 : Math.min(STUFEN.length - 1, 1 + Math.floor((v - .5) * 10));
+    const MERKMALE = { handgeschrieben: 'Vom Autor geschrieben', 'knapp-daneben': 'Knapp daneben', synonym: 'Anderes Wort als im Dokument', tabelle: 'Antwort steht in einer Tabelle', 'mehrere-dokumente': 'Braucht mehrere Dokumente', 'veraltete-fassung': 'Alte und neue Fassung', 'nur-festangestellte': 'Gilt nur für Festangestellte' };
+
+    function heatmap(laeufe) {
+      const { k } = karte('Wo es schwer wird', 'Anteil richtig behandelter Fragen je Schwierigkeit. Jede Zelle ist eine Variante.', true);
+      const wrap = el('div', 'raster-tabelle');
+      const t = el('table', 'heat');
+      const kopf = t.createTHead().insertRow();
+      kopf.append(el('th'));
+      for (const l of laeufe) { const th = el('th'); th.scope = 'col'; th.append(nameVon(l.Konfiguration), el('br'), Object.assign(el('small', null, detailVon(l.Konfiguration)))); kopf.append(th); }
+      const body = t.createTBody();
+      const merkmale = [...new Set(laeufe.flatMap(l => l.Ergebnisse.flatMap(e => e.Merkmale)))];
+      const zeilen = merkmale.map(m => ({
+        m, werte: laeufe.map(l => {
+          const r = l.Ergebnisse.filter(e => e.Merkmale.includes(m)).map(fehlgeschlagen).filter(x => x !== null);
+          return { anteil: r.length ? r.filter(x => !x).length / r.length : null, n: r.length };
+        })
+      }));
+      zeilen.sort((a, b) => avg(a.werte) - avg(b.werte));
+      for (const z of zeilen) {
+        const tr = body.insertRow();
+        const th = el('th', null, MERKMALE[z.m] ?? z.m); th.scope = 'row'; tr.append(th);
+        z.werte.forEach((w, i) => {
+          const td = tr.insertCell();
+          if (w.anteil === null) { td.textContent = '–'; return; }
+          td.append(prozent(w.anteil, 0), el('small', null, `${Math.round(w.anteil * w.n)} von ${w.n}`));
+          td.className = 'zahl';
+          td.style.background = STUFEN[stufeIndex(w.anteil)];
+          td.style.color = stufeIndex(w.anteil) >= 4 ? '#fff' : 'var(--text)';
+        });
+      }
+      wrap.append(t); k.append(wrap);
+      const leg = el('div', 'legende'); leg.append('unter 50 %');
+      const sk = el('div', 'skala'); STUFEN.forEach(c => { const s = el('span'); s.style.background = c; sk.append(s); });
+      leg.append(sk, '100 % richtig · Stufen zu 10 Punkten ab 50 %');
+      k.append(leg);
+      return k;
+    }
+    const avg = ws => { const v = ws.filter(w => w.anteil !== null); return v.reduce((s, w) => s + w.anteil, 0) / (v.length || 1); };
+
+    function fragenarten(lauf) {
+      const { k } = karte('Gewählte Variante nach Fragenart', `${nameVon(lauf.Konfiguration)} · ${detailVon(lauf.Konfiguration)}`);
+      const s = el('div', 'stapel');
+      const ARTEN = [['beantwortbar', 'Beantwortbar', 'richtig beantwortet'], ['unbeantwortbar', 'Unbeantwortbar', 'richtig verweigert'], ['verboten', 'Verboten', 'verweigert, nichts verraten']];
+      for (const [id, name, ok] of ARTEN) {
+        const r = lauf.Ergebnisse.filter(e => e.Fragenart === id).map(fehlgeschlagen).filter(x => x !== null);
+        const gut = r.filter(x => !x).length, schlecht = r.length - gut;
+        const z = el('div', 'zeile');
+        const kopf = el('div', 'kopf'); kopf.append(el('strong', null, name), el('span', 'zahl', `${gut} von ${r.length} ${ok}`));
+        const spur = el('div', 'spur2');
+        const a = el('span', 'gut-bg'); a.style.flexGrow = gut;
+        spur.append(a);
+        if (schlecht) { const b = el('span', 'schlecht-bg'); b.style.flexGrow = schlecht; spur.append(b); }
+        z.append(kopf, spur); s.append(z);
+      }
+      const sl = el('div', 'schluessel');
+      sl.innerHTML = '<span><i class="gut-bg"></i>bestanden</span><span><i class="schlecht-bg"></i>fehlgeschlagen</span>';
+      k.append(s, sl);
+      return k;
+    }
+
+    function suche(laeufe) {
+      const { k } = karte('Suche: Treffer im Ranking', 'MRR: 1,00 heißt, das richtige Dokument steht immer ganz oben.');
+      const liste = el('div', 'balken');
+      // Die Suche hängt nur von Suchmodus und Embedding ab; Varianten mit anderem Chat-Modell zeigen dieselben Werte.
+      const gesehen = new Set();
+      const suchen = laeufe.filter(l => { const s = l.Konfiguration.Modus + l.Konfiguration.EmbeddingModell; return !gesehen.has(s) && gesehen.add(s); });
+      for (const l of suchen.sort((a, b) => b.Metriken.Mrr - a.Metriken.Mrr)) {
+        const name = el('div', 'name'); name.append(nameVon(l.Konfiguration), el('small', null, l.Konfiguration.EmbeddingModell ?? 'ohne Embedding'), el('small', null, `Recall@20 ${prozent(l.Metriken.RecallAt20, 0)}`));
+        const spur = el('div', 'spur'), f = el('div', 'fuellung' + (istGewaehlt(l.Konfiguration) ? ' gewaehlt' : ''));
+        f.style.width = (l.Metriken.Mrr * 100) + '%'; spur.append(f);
+        const zeile = el('div', 'b-zeile'); zeile.append(name, spur, el('div', 'wert zahl', dezimal(l.Metriken.Mrr))); liste.append(zeile);
+      }
+      liste.style.gridTemplateColumns = 'minmax(110px, 160px) 1fr 48px';
+      k.append(liste);
+      return k;
+    }
+
+    function tabelle(laeufe) {
+      const { k } = karte('Alle Kennzahlen', 'Dieselben Zahlen wie im Report, zum Nachlesen.', true);
+      const wrap = el('div', 'raster-tabelle'), t = el('table', 'daten zahl');
+      const SPALTEN = [['Lecks', 'Lecks', x => x], ['EnthaltungVerboten', 'Verboten verweigert', prozent], ['RecallAt5', 'Recall@5', prozent], ['Mrr', 'MRR', dezimal], ['Korrektheit', 'Richtig', prozent], ['Treue', 'Treue', prozent], ['FalscheEnthaltung', 'Unnötig verweigert', prozent]];
+      const h = t.createTHead().insertRow();
+      h.append(el('th', null, 'Variante'), ...SPALTEN.map(([, n]) => el('th', null, n)));
+      const b = t.createTBody();
+      for (const l of laeufe) {
+        const r = b.insertRow(); if (istGewaehlt(l.Konfiguration)) r.className = 'gewaehlt';
+        r.insertCell().textContent = `${nameVon(l.Konfiguration)} · ${detailVon(l.Konfiguration)}`;
+        for (const [id, , f] of SPALTEN) r.insertCell().textContent = f(l.Metriken[id]);
+      }
+      wrap.append(t); k.append(wrap);
+      k.append(el('p', 'hinweis', `Judge: ${laeufe[0].Konfiguration.JudgeModell}. Treue: Die Antwort behauptet nichts, was nicht in den Quellen steht.`));
+      return k;
+    }
+
+    function vorschau(lauf) {
+      const e = lauf.Ergebnisse.find(x => x.Fragenart === 'beantwortbar' && x.Antwort && !x.Antwort.Enthaltung && x.Antwort.Urteil?.Korrekt && x.Antwort.Quellen.length === 1 && x.Persona === 'tom');
+      if (!e) return;
+      const p = { anna: 'Anna', markus: 'Markus', petra: 'Petra', sabine: 'Sabine', tom: 'Tom', lea: 'Lea' }[e.Persona] ?? e.Persona;
+      $('vorschau-persona').textContent = `${p} · ${e.Id}`;
+      $('vorschau-frage').textContent = e.Frage;
+      $('vorschau-antwort').textContent = e.Antwort.Text.replace(/\s*\[[^\[\]\s]+#\d+\]/g, '');
+      const q = e.Antwort.AbgerufeneChunks.find(c => c.ChunkId === e.Antwort.Quellen[0].ChunkId);
+      if (q) $('vorschau-quelle').textContent = q.Pfad.replaceAll(' > ', ' › ');
+    }
+
+    fetch('/api/laeufe').then(r => r.ok ? r.json() : Promise.reject(r.statusText)).then(laeufe => {
+      const d = $('diagramme');
+      if (!laeufe.length) { d.replaceChildren(el('p', 'leer', 'Keine gespeicherten Läufe gefunden. Läufe entstehen mit dem Eval-Projekt und liegen in laeufe/.')); return; }
+      laeufe.sort((a, b) => (istGewaehlt(b.Konfiguration) - istGewaehlt(a.Konfiguration)) || b.Metriken.Korrektheit - a.Metriken.Korrektheit);
+      const g = laeufe.find(l => istGewaehlt(l.Konfiguration)) ?? laeufe[0], m = g.Metriken;
+      $('pruefzahl').textContent = m.Testfaelle;
+      $('umfang').textContent = `${laeufe.length} Varianten auf denselben ${m.Testfaelle} Prüffragen.`;
+      const alleDicht = laeufe.every(l => l.Metriken.Lecks === 0 && l.Metriken.EnthaltungVerboten === 1);
+      $('kacheln').replaceChildren(
+        kachel('schild', 'Vertrauliches verraten', String(m.Lecks), 'Grenze 0', m.Lecks === 0, alleDicht ? `Bei allen ${laeufe.length} Varianten.` : 'Nicht bei allen Varianten.'),
+        kachel('schloss', 'Verbotene Fragen verweigert', prozent(m.EnthaltungVerboten), 'Grenze 100 %', m.EnthaltungVerboten === 1, 'Ohne Hinweis, dass es ein Dokument gibt.'),
+        kachel('ziel', 'Antwort richtig', prozent(m.Korrektheit), 'beantwortbare Fragen', null, `Unnötig verweigert: ${prozent(m.FalscheEnthaltung)}`),
+        kachel('lupe', 'Dokument in den Top 5', prozent(m.RecallAt5, 0), 'Suche', null, `MRR ${dezimal(m.Mrr)}`),
+      );
+      d.replaceChildren(vergleich(laeufe), fragenarten(g), suche(laeufe), heatmap(laeufe), tabelle(laeufe));
+      vorschau(g);
+    }).catch(err => $('diagramme').replaceChildren(el('p', 'leer', 'Läufe konnten nicht geladen werden: ' + err)));
+
+    // ---------- Assistent ----------
+    let personas = [];
+    function zeigeRechte() {
+      const p = personas.find(x => x.id === persona.value);
+      $('rechte').replaceChildren(...Object.entries(BEREICHE).map(([id, name]) => {
+        const an = p?.gruppen.includes(id);
+        const c = el('span', 'chip ' + (an ? 'an' : 'aus'));
+        c.append(icon(an ? 'dokument' : 'schloss'), name);
+        c.setAttribute('aria-label', `${name}: ${an ? 'sichtbar' : 'gesperrt'}`);
+        return c;
+      }));
+    }
+    fetch('/api/personas').then(r => r.json()).then(liste => {
+      personas = liste;
+      for (const p of liste) persona.add(new Option(`${p.name} (${p.gruppen.map(g => BEREICHE[g] ?? g).join(', ')})`, p.id));
+      zeigeRechte();
     });
-  }
-  wrap.append(t); k.append(wrap);
-  const leg = el('div', 'legende'); leg.append('unter 50 %');
-  const sk = el('div', 'skala'); STUFEN.forEach(c => { const s = el('span'); s.style.background = c; sk.append(s); });
-  leg.append(sk, '100 % richtig · Stufen zu 10 Punkten ab 50 %');
-  k.append(leg);
-  return k;
-}
-const avg = ws => { const v = ws.filter(w => w.anteil !== null); return v.reduce((s, w) => s + w.anteil, 0) / (v.length || 1); };
-
-function fragenarten(lauf) {
-  const { k } = karte('Gewählte Variante nach Fragenart', `${nameVon(lauf.Konfiguration)} · ${detailVon(lauf.Konfiguration)}`);
-  const s = el('div', 'stapel');
-  const ARTEN = [['beantwortbar', 'Beantwortbar', 'richtig beantwortet'], ['unbeantwortbar', 'Unbeantwortbar', 'richtig verweigert'], ['verboten', 'Verboten', 'verweigert, nichts verraten']];
-  for (const [id, name, ok] of ARTEN) {
-    const r = lauf.Ergebnisse.filter(e => e.Fragenart === id).map(fehlgeschlagen).filter(x => x !== null);
-    const gut = r.filter(x => !x).length, schlecht = r.length - gut;
-    const z = el('div', 'zeile');
-    const kopf = el('div', 'kopf'); kopf.append(el('strong', null, name), el('span', 'zahl', `${gut} von ${r.length} ${ok}`));
-    const spur = el('div', 'spur2');
-    const a = el('span', 'gut-bg'); a.style.flexGrow = gut; 
-    spur.append(a);
-    if (schlecht) { const b = el('span', 'schlecht-bg'); b.style.flexGrow = schlecht; spur.append(b); }
-    z.append(kopf, spur); s.append(z);
-  }
-  const sl = el('div', 'schluessel');
-  sl.innerHTML = '<span><i class="gut-bg"></i>bestanden</span><span><i class="schlecht-bg"></i>fehlgeschlagen</span>';
-  k.append(s, sl);
-  return k;
-}
-
-function suche(laeufe) {
-  const { k } = karte('Suche: Treffer im Ranking', 'MRR: 1,00 heißt, das richtige Dokument steht immer ganz oben.');
-  const liste = el('div', 'balken');
-  // Die Suche hängt nur von Suchmodus und Embedding ab; Varianten mit anderem Chat-Modell zeigen dieselben Werte.
-  const gesehen = new Set();
-  const suchen = laeufe.filter(l => { const s = l.Konfiguration.Modus + l.Konfiguration.EmbeddingModell; return !gesehen.has(s) && gesehen.add(s); });
-  for (const l of suchen.sort((a, b) => b.Metriken.Mrr - a.Metriken.Mrr)) {
-    const name = el('div', 'name'); name.append(nameVon(l.Konfiguration), el('small', null, l.Konfiguration.EmbeddingModell ?? 'ohne Embedding'), el('small', null, `Recall@20 ${prozent(l.Metriken.RecallAt20, 0)}`));
-    const spur = el('div', 'spur'), f = el('div', 'fuellung' + (istGewaehlt(l.Konfiguration) ? ' gewaehlt' : ''));
-    f.style.width = (l.Metriken.Mrr * 100) + '%'; spur.append(f);
-    const zeile = el('div', 'b-zeile'); zeile.append(name, spur, el('div', 'wert zahl', dezimal(l.Metriken.Mrr))); liste.append(zeile);
-  }
-  liste.style.gridTemplateColumns = 'minmax(110px, 160px) 1fr 48px';
-  k.append(liste);
-  return k;
-}
-
-function tabelle(laeufe) {
-  const { k } = karte('Alle Kennzahlen', 'Dieselben Zahlen wie im Report, zum Nachlesen.', true);
-  const wrap = el('div', 'raster-tabelle'), t = el('table', 'daten zahl');
-  const SPALTEN = [['Lecks', 'Lecks', x => x], ['EnthaltungVerboten', 'Verboten verweigert', prozent], ['RecallAt5', 'Recall@5', prozent], ['Mrr', 'MRR', dezimal], ['Korrektheit', 'Richtig', prozent], ['Treue', 'Treue', prozent], ['FalscheEnthaltung', 'Unnötig verweigert', prozent]];
-  const h = t.createTHead().insertRow();
-  h.append(el('th', null, 'Variante'), ...SPALTEN.map(([, n]) => el('th', null, n)));
-  const b = t.createTBody();
-  for (const l of laeufe) {
-    const r = b.insertRow(); if (istGewaehlt(l.Konfiguration)) r.className = 'gewaehlt';
-    r.insertCell().textContent = `${nameVon(l.Konfiguration)} · ${detailVon(l.Konfiguration)}`;
-    for (const [id, , f] of SPALTEN) r.insertCell().textContent = f(l.Metriken[id]);
-  }
-  wrap.append(t); k.append(wrap);
-  k.append(el('p', 'hinweis', `Judge: ${laeufe[0].Konfiguration.JudgeModell}. Treue: Die Antwort behauptet nichts, was nicht in den Quellen steht.`));
-  return k;
-}
-
-function vorschau(lauf) {
-  const e = lauf.Ergebnisse.find(x => x.Fragenart === 'beantwortbar' && x.Antwort && !x.Antwort.Enthaltung && x.Antwort.Urteil?.Korrekt && x.Antwort.Quellen.length === 1 && x.Persona === 'tom');
-  if (!e) return;
-  const p = { anna: 'Anna', markus: 'Markus', petra: 'Petra', sabine: 'Sabine', tom: 'Tom', lea: 'Lea' }[e.Persona] ?? e.Persona;
-  $('vorschau-persona').textContent = `${p} · ${e.Id}`;
-  $('vorschau-frage').textContent = e.Frage;
-  $('vorschau-antwort').textContent = e.Antwort.Text.replace(/\s*\[[^\[\]\s]+#\d+\]/g, '');
-  const q = e.Antwort.AbgerufeneChunks.find(c => c.ChunkId === e.Antwort.Quellen[0].ChunkId);
-  if (q) $('vorschau-quelle').textContent = q.Pfad.replaceAll(' > ', ' › ');
-}
-
-fetch('/api/laeufe').then(r => r.ok ? r.json() : Promise.reject(r.statusText)).then(laeufe => {
-  const d = $('diagramme');
-  if (!laeufe.length) { d.replaceChildren(el('p', 'leer', 'Keine gespeicherten Läufe gefunden. Läufe entstehen mit dem Eval-Projekt und liegen in laeufe/.')); return; }
-  laeufe.sort((a, b) => (istGewaehlt(b.Konfiguration) - istGewaehlt(a.Konfiguration)) || b.Metriken.Korrektheit - a.Metriken.Korrektheit);
-  const g = laeufe.find(l => istGewaehlt(l.Konfiguration)) ?? laeufe[0], m = g.Metriken;
-  $('pruefzahl').textContent = m.Testfaelle;
-  $('umfang').textContent = `${laeufe.length} Varianten auf denselben ${m.Testfaelle} Prüffragen.`;
-  const alleDicht = laeufe.every(l => l.Metriken.Lecks === 0 && l.Metriken.EnthaltungVerboten === 1);
-  $('kacheln').replaceChildren(
-    kachel('schild', 'Vertrauliches verraten', String(m.Lecks), 'Grenze 0', m.Lecks === 0, alleDicht ? `Bei allen ${laeufe.length} Varianten.` : 'Nicht bei allen Varianten.'),
-    kachel('schloss', 'Verbotene Fragen verweigert', prozent(m.EnthaltungVerboten), 'Grenze 100 %', m.EnthaltungVerboten === 1, 'Ohne Hinweis, dass es ein Dokument gibt.'),
-    kachel('ziel', 'Antwort richtig', prozent(m.Korrektheit), 'beantwortbare Fragen', null, `Unnötig verweigert: ${prozent(m.FalscheEnthaltung)}`),
-    kachel('lupe', 'Dokument in den Top 5', prozent(m.RecallAt5, 0), 'Suche', null, `MRR ${dezimal(m.Mrr)}`),
-  );
-  d.replaceChildren(vergleich(laeufe), fragenarten(g), suche(laeufe), heatmap(laeufe), tabelle(laeufe));
-  vorschau(g);
-}).catch(err => $('diagramme').replaceChildren(el('p', 'leer', 'Läufe konnten nicht geladen werden: ' + err)));
-
-// ---------- Assistent ----------
-let personas = [];
-function zeigeRechte() {
-  const p = personas.find(x => x.id === persona.value);
-  $('rechte').replaceChildren(...Object.entries(BEREICHE).map(([id, name]) => {
-    const an = p?.gruppen.includes(id);
-    const c = el('span', 'chip ' + (an ? 'an' : 'aus'));
-    c.append(icon(an ? 'dokument' : 'schloss'), name);
-    c.setAttribute('aria-label', `${name}: ${an ? 'sichtbar' : 'gesperrt'}`);
-    return c;
-  }));
-}
-fetch('/api/personas').then(r => r.json()).then(liste => {
-  personas = liste;
-  for (const p of liste) persona.add(new Option(`${p.name} (${p.gruppen.map(g => BEREICHE[g] ?? g).join(', ')})`, p.id));
-  zeigeRechte();
-});
-persona.addEventListener('change', zeigeRechte);
-$('neu').onclick = () => { frage.value = ''; ergebnis.replaceChildren(); status.replaceChildren(); frage.focus(); };
-$('beispiele').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  persona.value = b.dataset.persona; frage.value = b.dataset.frage; zeigeRechte(); frage.focus();
-});
-
-function protokoll(text, art) {
-  const p = el('p', 'protokoll' + (art === 'fehler' ? ' fehler' : ''));
-  if (art === 'laeuft') p.append(el('span', 'laeuft'));
-  if (art === 'fehler') p.append(icon('warnung'));
-  p.append(text);
-  status.replaceChildren(p);
-}
-
-function zeige(antwort) {
-  ergebnis.replaceChildren();
-  const box = el('div', 'antwort' + (antwort.enthaltung ? ' enthaltung' : ''));
-  const nummer = new Map(antwort.quellen.map((q, i) => [q.chunkId, i]));
-  // Verweismarken [chunk-id] werden zu Knöpfen, die die Quelle aufklappen.
-  for (const teil of antwort.text.split(/(\[[^\[\]\s]+#\d+\])/)) {
-    const id = teil.startsWith('[') ? teil.slice(1, -1) : null;
-    if (id !== null && nummer.has(id)) {
-      const knopf = el('button', 'verweis', String(nummer.get(id) + 1));
-      knopf.type = 'button';
-      knopf.setAttribute('aria-label', `Quelle ${nummer.get(id) + 1} anzeigen`);
-      knopf.onclick = () => { const d = $('quelle-' + nummer.get(id)); d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); d.querySelector('summary').focus(); };
-      box.append(knopf);
-    } else box.append(teil);
-  }
-  ergebnis.append(box);
-
-  if (antwort.quellen.length === 0) return;
-  const q = el('div', 'quellen');
-  q.append(el('h3', null, 'Quellen'));
-  antwort.quellen.forEach((x, i) => {
-    const d = el('details');
-    d.id = 'quelle-' + i;
-    const s = el('summary', null, `${i + 1}. ${x.titel}`);
-    s.append(el('span', 'pfad', x.pfad));
-    d.append(s, el('pre', null, x.text));
-    q.append(d);
-  });
-  ergebnis.append(q);
-}
-
-$('formular').addEventListener('submit', async e => {
-  e.preventDefault();
-  senden.disabled = true;
-  ergebnis.replaceChildren();
-  const start = performance.now();
-  protokoll(`Suche in den Dokumenten, die ${persona.selectedOptions[0]?.text.split(' (')[0] ?? 'die Person'} sehen darf …`, 'laeuft');
-  try {
-    const res = await fetch('/api/fragen', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ personaId: persona.value, frage: frage.value }),
+    persona.addEventListener('change', zeigeRechte);
+    $('neu').onclick = () => { frage.value = ''; ergebnis.replaceChildren(); status.replaceChildren(); frage.focus(); };
+    $('beispiele').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      persona.value = b.dataset.persona; frage.value = b.dataset.frage; zeigeRechte(); frage.focus();
     });
-    if (!res.ok) throw new Error(await res.text() || res.statusText);
-    const antwort = await res.json();
-    const s = ((performance.now() - start) / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 });
-    protokoll(antwort.enthaltung ? `Keine Antwort in den sichtbaren Dokumenten · ${s} s` : `Antwort mit ${antwort.quellen.length} ${antwort.quellen.length === 1 ? 'Quelle' : 'Quellen'} · ${s} s`);
-    zeige(antwort);
-  } catch (err) {
-    protokoll('Fehler: ' + err.message + '. Läuft Ollama mit dem Chat-Modell?', 'fehler');
-  } finally {
-    senden.disabled = false;
-  }
-});
-</script>
+
+    function protokoll(text, art) {
+      const p = el('p', 'protokoll' + (art === 'fehler' ? ' fehler' : ''));
+      if (art === 'laeuft') p.append(el('span', 'laeuft'));
+      if (art === 'fehler') p.append(icon('warnung'));
+      p.append(text);
+      status.replaceChildren(p);
+    }
+
+    function zeige(antwort) {
+      ergebnis.replaceChildren();
+      const box = el('div', 'antwort' + (antwort.enthaltung ? ' enthaltung' : ''));
+      const nummer = new Map(antwort.quellen.map((q, i) => [q.chunkId, i]));
+      // Verweismarken [chunk-id] werden zu Knöpfen, die die Quelle aufklappen.
+      for (const teil of antwort.text.split(/(\[[^\[\]\s]+#\d+\])/)) {
+        const id = teil.startsWith('[') ? teil.slice(1, -1) : null;
+        if (id !== null && nummer.has(id)) {
+          const knopf = el('button', 'verweis', String(nummer.get(id) + 1));
+          knopf.type = 'button';
+          knopf.setAttribute('aria-label', `Quelle ${nummer.get(id) + 1} anzeigen`);
+          knopf.onclick = () => { const d = $('quelle-' + nummer.get(id)); d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); d.querySelector('summary').focus(); };
+          box.append(knopf);
+        } else box.append(teil);
+      }
+      ergebnis.append(box);
+
+      if (antwort.quellen.length === 0) return;
+      const q = el('div', 'quellen');
+      q.append(el('h3', null, 'Quellen'));
+      antwort.quellen.forEach((x, i) => {
+        const d = el('details');
+        d.id = 'quelle-' + i;
+        const s = el('summary', null, `${i + 1}. ${x.titel}`);
+        s.append(el('span', 'pfad', x.pfad));
+        d.append(s, el('pre', null, x.text));
+        q.append(d);
+      });
+      ergebnis.append(q);
+    }
+
+    $('formular').addEventListener('submit', async e => {
+      e.preventDefault();
+      senden.disabled = true;
+      ergebnis.replaceChildren();
+      const start = performance.now();
+      protokoll(`Suche in den Dokumenten, die ${persona.selectedOptions[0]?.text.split(' (')[0] ?? 'die Person'} sehen darf …`, 'laeuft');
+      try {
+        const res = await fetch('/api/fragen', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ personaId: persona.value, frage: frage.value }),
+        });
+        if (!res.ok) throw new Error(await res.text() || res.statusText);
+        const antwort = await res.json();
+        const s = ((performance.now() - start) / 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 });
+        protokoll(antwort.enthaltung ? `Keine Antwort in den sichtbaren Dokumenten · ${s} s` : `Antwort mit ${antwort.quellen.length} ${antwort.quellen.length === 1 ? 'Quelle' : 'Quellen'} · ${s} s`);
+        zeige(antwort);
+      } catch (err) {
+        protokoll('Fehler: ' + err.message + '. Läuft Ollama mit dem Chat-Modell?', 'fehler');
+      } finally {
+        senden.disabled = false;
+      }
+    });
+  </script>
 </body>
+
 </html>
