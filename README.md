@@ -18,6 +18,8 @@ Auf dem Test-Split (101 Testfälle):
 | hybrid · bge-m3 · qwen3.6:27b | 0,92 | 0,83 | 80,7 % | 17,5 % | 85,2 % |
 | bm25 · qwen3.6:27b | 0,63 | 0,56 | 59,6 % | 38,6 % | 81,5 % |
 
+Der Judge stimmt bei 32 von Hand bewerteten Dev-Antworten in Korrektheit und Treue vollständig mit dem Autor überein. Die Stichprobe enthält aber nur eine falsche und keine untreue Antwort, siehe [Ticket 12](docs/tickets/12-judge-validierung.md).
+
 Die Vektorsuche schlägt BM25 und hybrid deutlich. Zwischen den Vektor-Varianten liegen auf Test nur ein bis zwei Fälle. Die größte Schwäche zeigen die handgeschriebenen Fragen: Die richtigen Dokumente sind immer in den Top 5, trotzdem beantwortet die gewählte Konfiguration nur 2 von 6 beantwortbaren richtig. Bei drei davon enthält sie sich, darunter die einfache Frage nach den Urlaubstagen (test-006).
 
 Der vollständige Report liegt in [docs/report.md](docs/report.md). Er wird aus den gespeicherten Läufen in [laeufe/](laeufe/) erzeugt. Alle Zahlen und jede einzelne Antwort lassen sich ohne GPU nachlesen.

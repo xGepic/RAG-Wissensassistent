@@ -81,5 +81,7 @@ public sealed class JudgevalidierungTests
 
         Assert.Contains("## Judge-Übereinstimmung", report);
         Assert.Contains("| Korrektheit | 4 | 75 % | 0,50 |", report);
+        Assert.Contains("| Treue | 4 | 100 % | – |", report); // beide immer treu
+        Assert.Contains("κ „–“: Mensch und Judge", report);
     }
 }

@@ -4,7 +4,7 @@
 
 **Blocked by:** 03 (Vektor- und Hybridsuche), 09 (Testset Test-Split), 12 (Judge-Validierung)
 
-**Status:** fertig bis auf die Judge-Übereinstimmung im Report, die nach der Handbewertung (Ticket 12) neu erzeugt wird
+**Status:** done
 
 - [x] Chat-Modell-Tags und Judge-Modell festgelegt und im Repo dokumentiert
 - [x] Speicherbedarf (Chat + Embedding gleichzeitig) geprüft und notiert

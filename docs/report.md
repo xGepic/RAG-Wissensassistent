@@ -43,8 +43,10 @@ Von Hand bewertete Antworten aus Dev-Läufen gegen das Urteil des Judge. Die Val
 
 | Kriterium | bewertet | Übereinstimmung | Cohens κ |
 |---|---|---|---|
-| Korrektheit | 0 | – | – |
-| Treue | 0 | – | – |
+| Korrektheit | 32 | 100 % | 1,00 |
+| Treue | 32 | 100 % | – |
+
+κ „–“: Mensch und Judge vergeben bei diesem Kriterium durchgehend dasselbe Urteil. Dann ist κ nicht definiert; die Übereinstimmung ist die aussagekräftige Zahl.
 
 ## Aufschlüsselung nach Fragenart und Merkmal
 

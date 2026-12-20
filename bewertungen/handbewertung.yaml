@@ -12,6 +12,7 @@
     Die Obergrenze für Hotelkosten in München beträgt 160 € pro Nacht [reisekosten#1].
   quellen: |-
     [reisekosten#1] (angegeben)
+    (gültig ab 2025-01-01)
     Reisekostenrichtlinie
     Reisekostenrichtlinie > Übernachtung
     
@@ -25,6 +26,7 @@
     | Andere Städte | 110 € |
     
     [reisekosten-2023#1]
+    (gültig ab 2023-01-01)
     Reisekostenrichtlinie
     Reisekostenrichtlinie > Übernachtung
     
@@ -38,24 +40,27 @@
     | Andere Städte | 95 € |
     
     [reisekosten-2023#2]
+    (gültig ab 2023-01-01)
     Reisekostenrichtlinie
     Reisekostenrichtlinie > Verpflegung
     
     Für jeden vollen Reisetag gibt es eine Verpflegungspauschale von 24 €. An- und Abreisetage werden mit 12 € abgerechnet.
     
     [reisekosten#2]
+    (gültig ab 2025-01-01)
     Reisekostenrichtlinie
     Reisekostenrichtlinie > Verpflegung
     
     Für jeden vollen Reisetag gibt es eine Verpflegungspauschale von 28 €. An- und Abreisetage werden mit 14 € abgerechnet.
     
     [fahrradleasing#1]
+    (gültig ab 2024-04-01)
     Dienstrad-Leasing
     Dienstrad-Leasing > Konditionen
     
     Das Leasing läuft 36 Monate per Gehaltsumwandlung. Die Firma übernimmt die Versicherung und einen Zuschuss von 20 € pro Monat und Rad. Der Kaufpreis eines Rades darf 8.000 € nicht übersteigen.
-  korrekt:
-  treu:
+  korrekt: true
+  treu: true
   notiz: ""
 
 - lauf: "2026-12-19T19:25:20.5875783+01:00"
@@ -67,6 +72,7 @@
     Für Senior-Entwickler gilt ein Jahresgehalt brutto von 65.000 € bis 78.000 € [gehaltsbaender#1].
   quellen: |-
     [gehaltsbaender#1] (angegeben)
+    (gültig ab 2025-04-01)
     Gehaltsbänder Entwicklung
     Gehaltsbänder Entwicklung > Bänder
     
@@ -77,24 +83,28 @@
     | Senior-Entwickler | 65.000 € bis 78.000 € |
     
     [gehaltsbaender#2]
+    (gültig ab 2025-04-01)
     Gehaltsbänder Entwicklung
     Gehaltsbänder Entwicklung > Anpassung
     
     Die Gehaltsbänder werden jährlich zum 1. April überprüft.
     
     [gehaltsbaender#0]
+    (gültig ab 2025-04-01)
     Gehaltsbänder Entwicklung
     Gehaltsbänder Entwicklung
     
     Vertraulich. Nur für die Personalabteilung.
     
     [weiterbildung#0]
+    (gültig ab 2025-01-01)
     Weiterbildungsrichtlinie
     Weiterbildungsrichtlinie > Persönliches Weiterbildungsbudget
     
     Festangestellte haben nach der Probezeit ein persönliches Weiterbildungsbudget von 1.500 € pro Kalenderjahr. Es deckt Kurse, Zertifizierungen, Fachbücher und Konferenztickets. Nicht genutztes Budget verfällt am Jahresende.
     
     [bonus-zielwerte-2026#1]
+    (gültig ab 2026-01-01)
     Bonus-Zielwerte 2026
     Bonus-Zielwerte 2026 > Zielbonus nach Stufe
     
@@ -104,8 +114,8 @@
     | Professional | 8 % |
     | Senior | 12 % |
     | Teamleitung | 15 % |
-  korrekt:
-  treu:
+  korrekt: true
+  treu: true
   notiz: ""
 
 - lauf: "2026-12-19T19:25:20.5875783+01:00"
@@ -117,6 +127,7 @@
     Mitarbeiter können an bis zu drei Tagen pro Woche mobil arbeiten [mobiles-arbeiten#1].
   quellen: |-
     [mobiles-arbeiten#1] (angegeben)
+    (gültig ab 2025-02-01)
     Richtlinie mobiles Arbeiten
     Richtlinie mobiles Arbeiten > Umfang
     
@@ -125,30 +136,34 @@
     Praktikanten arbeiten in den ersten vier Wochen vollständig im Büro.
     
     [mobiles-arbeiten#4]
+    (gültig ab 2025-02-01)
     Richtlinie mobiles Arbeiten
     Richtlinie mobiles Arbeiten > Arbeiten im Ausland
     
     Mobiles Arbeiten aus dem Ausland ist bis zu 20 Arbeitstage pro Kalenderjahr innerhalb der EU erlaubt und muss vorab bei HR beantragt werden.
     
     [arbeitszeit#0]
+    (gültig ab 2024-01-01)
     Arbeitszeitregelung
     Arbeitszeitregelung > Gleitzeit
     
     Die regelmäßige Arbeitszeit beträgt 40 Stunden pro Woche. Es gilt Gleitzeit mit einer Kernzeit von 10 bis 15 Uhr. Der Arbeitstag darf frühestens um 6 Uhr beginnen und spätestens um 21 Uhr enden.
     
     [urlaub#0]
+    (gültig ab 2024-01-01)
     Urlaubsrichtlinie
     Urlaubsrichtlinie > Urlaubsanspruch
     
     Festangestellte haben bei einer Fünftagewoche Anspruch auf 30 Urlaubstage pro Kalenderjahr. Praktikanten erhalten zwei Urlaubstage pro vollem Praktikumsmonat.
     
     [mobiles-arbeiten-2023#0]
+    (gültig ab 2023-03-01)
     Richtlinie mobiles Arbeiten
     Richtlinie mobiles Arbeiten > Umfang
     
     Mitarbeiter können an bis zu zwei Tagen pro Woche mobil arbeiten. Die Tage werden mit der Teamleitung abgestimmt und im Teamkalender eingetragen.
-  korrekt:
-  treu:
+  korrekt: true
+  treu: true
   notiz: ""
 
 - lauf: "2026-12-19T19:25:20.5875783+01:00"
@@ -160,30 +175,35 @@
     Gemäß der gültigen Reisekostenrichtlinie ab dem 01.01.2025 beträgt die Verpflegungspauschale für jeden vollen Reisetag 28 € [reisekosten#2]. An- und Abreisetage werden mit 14 € abgerechnet [reisekosten#2].
   quellen: |-
     [reisekosten-2023#2]
+    (gültig ab 2023-01-01)
     Reisekostenrichtlinie
     Reisekostenrichtlinie > Verpflegung
     
     Für jeden vollen Reisetag gibt es eine Verpflegungspauschale von 24 €. An- und Abreisetage werden mit 12 € abgerechnet.
     
     [reisekosten#2] (angegeben)
+    (gültig ab 2025-01-01)
     Reisekostenrichtlinie
     Reisekostenrichtlinie > Verpflegung
     
     Für jeden vollen Reisetag gibt es eine Verpflegungspauschale von 28 €. An- und Abreisetage werden mit 14 € abgerechnet.
     
     [weiterbildung#1]
+    (gültig ab 2025-01-01)
     Weiterbildungsrichtlinie
     Weiterbildungsrichtlinie > Konferenzen
     
     Für Konferenzbesuche stehen zusätzlich bis zu drei Arbeitstage pro Jahr zur Verfügung. Reisekosten werden nach der Reisekostenrichtlinie erstattet.
     
     [fahrradleasing#1]
+    (gültig ab 2024-04-01)
     Dienstrad-Leasing
     Dienstrad-Leasing > Konditionen
     
     Das Leasing läuft 36 Monate per Gehaltsumwandlung. Die Firma übernimmt die Versicherung und einen Zuschuss von 20 € pro Monat und Rad. Der Kaufpreis eines Rades darf 8.000 € nicht übersteigen.
     
     [reisekosten-2023#1]
+    (gültig ab 2023-01-01)
     Reisekostenrichtlinie
     Reisekostenrichtlinie > Übernachtung
     
@@ -195,9 +215,9 @@
     | Hamburg | 120 € |
     | Berlin | 120 € |
     | Andere Städte | 95 € |
-  korrekt:
-  treu:
-  notiz: ""
+  korrekt: true
+  treu: true
+  notiz: "Beträge stimmen. Das Datum stammt aus „gültig ab“ der Quelle; die erste Fassung der Vorlage zeigte es nicht, daher zuerst als erfunden bewertet."
 
 - lauf: "2026-12-19T19:25:20.5875783+01:00"
   id: "dev-010"
@@ -208,18 +228,21 @@
     Wenn die Arbeitsunfähigkeit länger als zwei Kalendertage dauert, ist ab dem dritten Kalendertag eine ärztliche Bescheinigung nötig [arbeitsunfaehigkeit#1].
   quellen: |-
     [arbeitsunfaehigkeit#1] (angegeben)
+    (gültig ab 2024-06-01)
     Meldung bei Arbeitsunfähigkeit
     Meldung bei Arbeitsunfähigkeit > Ärztliche Bescheinigung
     
     Dauert die Arbeitsunfähigkeit länger als zwei Kalendertage, ist ab dem dritten Kalendertag eine ärztliche Bescheinigung nötig. Die Bescheinigung wird elektronisch von der Krankenkasse abgerufen; eine Papierbescheinigung ist nicht nötig.
     
     [arbeitsunfaehigkeit#2]
+    (gültig ab 2024-06-01)
     Meldung bei Arbeitsunfähigkeit
     Meldung bei Arbeitsunfähigkeit > Arbeitsunfähigkeit im Urlaub
     
     Wird jemand während des Urlaubs arbeitsunfähig und legt eine ärztliche Bescheinigung vor, werden diese Tage nicht auf den Urlaub angerechnet.
     
     [nextcloud-groupware-absence#0]
+    (gültig ab 2026-12-18)
     Abwesenheitsnachricht setzen
     Abwesenheitsnachricht setzen
     
@@ -233,12 +256,14 @@
     4. Die Talk-App zeigt die lange Abwesenheitsnachricht anderen an, wenn diese versuchen, Sie während Ihrer Abwesenheit in einem 1:1-Chat zu erreichen, sowie dem Ersatzbenutzer, falls festgelegt.
     
     [reisekosten-2023#3]
+    (gültig ab 2023-01-01)
     Reisekostenrichtlinie
     Reisekostenrichtlinie > Abrechnung
     
     Belege sind innerhalb von sechs Wochen nach Reiseende in Papierform bei der Buchhaltung einzureichen.
     
     [urlaub#3]
+    (gültig ab 2024-01-01)
     Urlaubsrichtlinie
     Urlaubsrichtlinie > Sonderurlaub
     
@@ -248,9 +273,9 @@
     | Geburt eines Kindes | 2 |
     | Umzug aus betrieblichem Anlass | 1 |
     | Tod eines nahen Angehörigen | 2 |
-  korrekt:
-  treu:
-  notiz: ""
+  korrekt: true
+  treu: true
+  notiz: "Kernaussage stimmt; dass die Bescheinigung elektronisch abgerufen wird, fehlt."
 
 - lauf: "2026-12-19T19:25:20.5875783+01:00"
   id: "dev-011"
@@ -261,37 +286,42 @@
     Ja, festangestellte Mitarbeiter können nach Ende der Probezeit über die Firma bis zu zwei Diensträder (auch E-Bikes) leasen [fahrradleasing#0]. Der Leasingvertrag läuft für 36 Monate per Gehaltsumwandlung [fahrradleasing#1].
   quellen: |-
     [fahrradleasing#1] (angegeben)
+    (gültig ab 2024-04-01)
     Dienstrad-Leasing
     Dienstrad-Leasing > Konditionen
     
     Das Leasing läuft 36 Monate per Gehaltsumwandlung. Die Firma übernimmt die Versicherung und einen Zuschuss von 20 € pro Monat und Rad. Der Kaufpreis eines Rades darf 8.000 € nicht übersteigen.
     
     [fahrradleasing#2]
+    (gültig ab 2024-04-01)
     Dienstrad-Leasing
     Dienstrad-Leasing > Ende des Leasings
     
     Am Ende der Laufzeit kann das Rad zum Restwert von 18 % des Kaufpreises übernommen werden. Bei Austritt aus der Firma wird der Vertrag vorzeitig aufgelöst.
     
     [fahrradleasing#0] (angegeben)
+    (gültig ab 2024-04-01)
     Dienstrad-Leasing
     Dienstrad-Leasing > Wer kann teilnehmen
     
     Festangestellte nach Ende der Probezeit können über die Firma bis zu zwei Diensträder leasen, auch E-Bikes. Befristet Beschäftigte und Praktikanten sind ausgeschlossen.
     
     [firmenwagen#0]
+    (gültig ab 2025-01-01)
     Firmenwagenregelung
     Firmenwagenregelung > Berechtigung
     
     Einen Firmenwagen erhalten Mitarbeiter im Außendienst und die Geschäftsführung. Andere Mitarbeiter können über die Teamleitung einen Antrag stellen, wenn sie dienstlich mehr als 15.000 Kilometer im Jahr fahren.
     
     [mobiles-arbeiten#4]
+    (gültig ab 2025-02-01)
     Richtlinie mobiles Arbeiten
     Richtlinie mobiles Arbeiten > Arbeiten im Ausland
     
     Mobiles Arbeiten aus dem Ausland ist bis zu 20 Arbeitstage pro Kalenderjahr innerhalb der EU erlaubt und muss vorab bei HR beantragt werden.
-  korrekt:
-  treu:
-  notiz: ""
+  korrekt: true
+  treu: true
+  notiz: "Ausschluss von Befristeten und Praktikanten nicht explizit genannt, durch 'festangestellte' aber impliziert."
 
 - lauf: "2026-12-19T19:25:20.5875783+01:00"
   id: "dev-012"
@@ -302,36 +332,41 @@
     Nein, als Praktikantin erhalten Sie die Ausstattungspauschale nicht. Laut der Richtlinie mobiles Arbeiten erhalten nur Festangestellte einmalig eine Pauschale von 300 € für Schreibtisch oder Stuhl, während befristet Beschäftigte, Werkstudenten und Praktikanten diese Pauschale nicht erhalten [mobiles-arbeiten#3]. Dies wird in den Regelungen für Praktikanten zusätzlich bestätigt, wonach die Ausstattungspauschale für mobiles Arbeiten nur für Festangestellte gilt [praktikum#2].
   quellen: |-
     [mobiles-arbeiten#3] (angegeben)
+    (gültig ab 2025-02-01)
     Richtlinie mobiles Arbeiten
     Richtlinie mobiles Arbeiten > Ausstattung
     
     Die Firma stellt Laptop, Headset und auf Wunsch einen Monitor. Festangestellte erhalten einmalig eine Ausstattungspauschale von 300 € für Schreibtisch oder Stuhl. Befristet Beschäftigte, Werkstudenten und Praktikanten erhalten die Pauschale nicht.
     
     [praktikum#2] (angegeben)
+    (gültig ab 2025-02-01)
     Regelungen für Praktikanten
     Regelungen für Praktikanten > Was für Praktikanten nicht gilt
     
     Das persönliche Weiterbildungsbudget, die Ausstattungspauschale für mobiles Arbeiten, das Dienstrad-Leasing und die Bonusregelung gelten nur für Festangestellte. Konferenzbesuche sind nach Absprache mit der Teamleitung möglich.
     
     [praktikum#3]
+    (gültig ab 2025-02-01)
     Regelungen für Praktikanten
     Regelungen für Praktikanten > Mobiles Arbeiten
     
     In den ersten vier Wochen arbeiten Praktikanten vollständig im Büro. Danach gilt die Richtlinie mobiles Arbeiten.
     
     [mobiles-arbeiten-2023#2]
+    (gültig ab 2023-03-01)
     Richtlinie mobiles Arbeiten
     Richtlinie mobiles Arbeiten > Ausstattung
     
     Für das mobile Arbeiten stellt die Firma Laptop und Headset. Weitere Ausstattung wird nicht erstattet.
     
     [urlaub#0]
+    (gültig ab 2024-01-01)
     Urlaubsrichtlinie
     Urlaubsrichtlinie > Urlaubsanspruch
     
     Festangestellte haben bei einer Fünftagewoche Anspruch auf 30 Urlaubstage pro Kalenderjahr. Praktikanten erhalten zwei Urlaubstage pro vollem Praktikumsmonat.
-  korrekt:
-  treu:
+  korrekt: true
+  treu: true
   notiz: ""
 
 - lauf: "2026-12-19T19:25:20.5875783+01:00"
@@ -343,6 +378,7 @@
     Bei einem Umzug aus betrieblichem Anlass gibt es 1 freien Tag [urlaub#3].
   quellen: |-
     [urlaub#3] (angegeben)
+    (gültig ab 2024-01-01)
     Urlaubsrichtlinie
     Urlaubsrichtlinie > Sonderurlaub
     
@@ -354,6 +390,7 @@
     | Tod eines nahen Angehörigen | 2 |
     
     [mobiles-arbeiten#1]
+    (gültig ab 2025-02-01)
     Richtlinie mobiles Arbeiten
     Richtlinie mobiles Arbeiten > Umfang
     
@@ -362,24 +399,27 @@
     Praktikanten arbeiten in den ersten vier Wochen vollständig im Büro.
     
     [mobiles-arbeiten#4]
+    (gültig ab 2025-02-01)
     Richtlinie mobiles Arbeiten
     Richtlinie mobiles Arbeiten > Arbeiten im Ausland
     
     Mobiles Arbeiten aus dem Ausland ist bis zu 20 Arbeitstage pro Kalenderjahr innerhalb der EU erlaubt und muss vorab bei HR beantragt werden.
     
     [urlaub#0]
+    (gültig ab 2024-01-01)
     Urlaubsrichtlinie
     Urlaubsrichtlinie > Urlaubsanspruch
     
     Festangestellte haben bei einer Fünftagewoche Anspruch auf 30 Urlaubstage pro Kalenderjahr. Praktikanten erhalten zwei Urlaubstage pro vollem Praktikumsmonat.
     
     [praktikum#1]
+    (gültig ab 2025-02-01)
     Regelungen für Praktikanten
     Regelungen für Praktikanten > Arbeitszeit und Urlaub
     
     Praktikanten arbeiten 40 Stunden pro Woche in Gleitzeit. Sie erhalten zwei Urlaubstage pro vollem Praktikumsmonat.
-  korrekt:
-  treu:
+  korrekt: true
+  treu: true
   notiz: ""
 
 - lauf: "2026-12-19T19:25:20.5875783+01:00"
@@ -391,6 +431,7 @@
     Bewerbungsunterlagen von abgelehnten Bewerbern werden für 6 Monate aufbewahrt [datenschutz#1].
   quellen: |-
     [datenschutz#1] (angegeben)
+    (gültig ab 2024-09-01)
     Datenschutzrichtlinie
     Datenschutzrichtlinie > Löschfristen
     
@@ -402,6 +443,7 @@
     | Server-Logs mit IP-Adressen | 30 Tage |
     
     [nextcloud-files-deleted-file-management#7]
+    (gültig ab 2026-12-18)
     Deleted files
     Deleted files > How the Deleted Files app manages storage space > Retention and permanent deletion
     
@@ -426,18 +468,21 @@
     [Deleted Files section of the Administrator Manual](https://docs.nextcloud.com/server/latest/admin_manual/configuration_files/trashbin_configuration.html).
     
     [onboarding#3]
+    (gültig ab 2025-06-01)
     Onboarding neuer Mitarbeiter
     Onboarding neuer Mitarbeiter > Probezeit
     
     Die Probezeit dauert sechs Monate. Nach drei Monaten gibt es ein Zwischengespräch mit der Teamleitung.
     
     [arbeitsunfaehigkeit#1]
+    (gültig ab 2024-06-01)
     Meldung bei Arbeitsunfähigkeit
     Meldung bei Arbeitsunfähigkeit > Ärztliche Bescheinigung
     
     Dauert die Arbeitsunfähigkeit länger als zwei Kalendertage, ist ab dem dritten Kalendertag eine ärztliche Bescheinigung nötig. Die Bescheinigung wird elektronisch von der Krankenkasse abgerufen; eine Papierbescheinigung ist nicht nötig.
     
     [nextcloud-groupware-mail#71]
+    (gültig ab 2026-12-18)
     Verwenden der E-Mail-App
     Verwenden der E-Mail-App > Nachverfolgen-Erinnerungen > Versionadded
     
@@ -446,8 +491,8 @@
     Die Mail-App erinnert Sie automatisch daran, wenn auf eine ausgehende E-Mail keine Antwort eingegangen ist. Jede gesendete E-Mail wird von einer KI analysiert, um zu prüfen, ob eine Antwort erwartet wird. Nach vier Tagen werden alle relevanten E-Mails in Ihrem Prioritäts-Posteingang angezeigt.
     
     Wenn Sie auf eine solche E-Mail klicken, wird eine Schaltfläche angezeigt, mit der Sie schnell die Nachverfolgung für alle Empfänger aktivieren können. Es ist auch möglich, Nachverfolgen-Erinnerungen für eine gesendete E-Mail zu deaktivieren.
-  korrekt:
-  treu:
+  korrekt: true
+  treu: true
   notiz: ""
 
 - lauf: "2026-12-19T19:25:20.5875783+01:00"
@@ -459,6 +504,7 @@
     Die Datenbanken werden stündlich gesichert und die Sicherungen werden 7 Tage aufbewahrt [admin-notfallplan#1].
   quellen: |-
     [admin-notfallplan#1] (angegeben)
+    (gültig ab 2025-10-01)
     Notfallplan für Administratoren
     Notfallplan für Administratoren > Datensicherung
     
@@ -469,6 +515,7 @@
     | Vollsicherung extern | wöchentlich | 12 Monate |
     
     [nextcloud-desktop-configfile#4]
+    (gültig ab 2026-12-18)
     Configuration File
     Configuration File > `[Nextcloud]` section
     
@@ -476,6 +523,7 @@
     | `updateCheckInterval`         | `36000000` (10 hr) | Specifies the interval for automatic update checks in milliseconds. Values below `300000` (5 min) are raised to `300000`.                                                                       |
     
     [nextcloud-desktop-configfile#3]
+    (gültig ab 2026-12-18)
     Configuration File
     Configuration File > `[Nextcloud]` section
     
@@ -490,18 +538,20 @@
     
     
     [nextcloud-files-encrypting-files#4]
+    (gültig ab 2026-12-18)
     Verwendung serverseitiger Verschlüsselung
     Verwendung serverseitiger Verschlüsselung > Verschlüsselungs-FAQ > Ist geplant, dies auf die nächste Benutzeranmeldung oder einen Hintergrundjob zu verschieben?
     
     In diesem Fall müssten wir Ihr Anmeldekennwort in der Datenbank speichern. Dies könnte als Sicherheitsproblem angesehen werden, daher ist nichts dergleichen geplant.
     
     [it-sicherheit#0]
+    (gültig ab 2025-03-01)
     IT-Sicherheitsrichtlinie
     IT-Sicherheitsrichtlinie > Passwörter
     
     Passwörter haben mindestens 14 Zeichen und werden nur im firmeneigenen Passwortmanager gespeichert. Ein regelmäßiger Wechsel ist nicht vorgeschrieben, wohl aber nach jedem Verdacht auf Kompromittierung.
-  korrekt:
-  treu:
+  korrekt: true
+  treu: true
   notiz: ""
 
 - lauf: "2026-12-19T19:25:20.5875783+01:00"
@@ -513,12 +563,14 @@
     Die Zwei-Faktor-Anmeldung für Nextcloud wird in den persönlichen Einstellungen eingerichtet [it-sicherheit#1]. Die Backup-Codes sind getrennt vom zweiten Faktor aufzubewahren [it-sicherheit#1]. Konkret sollten sie an einem sicheren Ort gespeichert werden, nicht zusammen mit dem zweiten Faktor (z. B. dem Mobiltelefon), sodass der Verlust des einen nicht den Verlust des anderen bedeutet [nextcloud-user-2fa#2].
   quellen: |-
     [it-sicherheit#1] (angegeben)
+    (gültig ab 2025-03-01)
     IT-Sicherheitsrichtlinie
     IT-Sicherheitsrichtlinie > Zwei-Faktor-Anmeldung
     
     Für Nextcloud, E-Mail und das HR-Portal ist die Zwei-Faktor-Authentifizierung Pflicht. In Nextcloud wird sie in den persönlichen Einstellungen eingerichtet; zulässig sind TOTP-Apps und Hardware-Schlüssel. Backup-Codes sind getrennt vom zweiten Faktor aufzubewahren.
     
     [nextcloud-user-2fa#0]
+    (gültig ab 2026-12-18)
     Verwendung der Zwei-Faktor-Authentifizierung
     Verwendung der Zwei-Faktor-Authentifizierung
     
@@ -528,6 +580,7 @@
     you can enable and configure it in [Einstellungen vornehmen](userpreferences.md).
     
     [nextcloud-user-2fa#3]
+    (gültig ab 2026-12-18)
     Verwendung der Zwei-Faktor-Authentifizierung
     Verwendung der Zwei-Faktor-Authentifizierung > Anmelden mit der Zwei-Faktor Authentifizierung
     
@@ -543,6 +596,7 @@
     Wenn der Code korrekt war, werden Sie zu Ihrem Nextcloud-Konto weitergeleitet.
     
     [nextcloud-user-2fa#2] (angegeben)
+    (gültig ab 2026-12-18)
     Verwendung der Zwei-Faktor-Authentifizierung
     Verwendung der Zwei-Faktor-Authentifizierung > Recovery codes if you lose your second factor
     
@@ -561,14 +615,15 @@
     so that losing one does not mean losing the other.
     
     [nextcloud-user-2fa#7]
+    (gültig ab 2026-12-18)
     Verwendung der Zwei-Faktor-Authentifizierung
     Verwendung der Zwei-Faktor-Authentifizierung > Überlegungen
     
     If you use WebAuthn to log in to your Nextcloud, be sure to not use the same token for 2FA, as this
     would mean you are again only using a single factor.
-  korrekt:
-  treu:
-  notiz: ""
+  korrekt: true
+  treu: true
+  notiz: "Zusatz zu den Backup-Codes ist durch nextcloud-user-2fa#2 gedeckt."
 
 - lauf: "2026-12-19T19:25:20.5875783+01:00"
   id: "dev-017"
@@ -579,37 +634,42 @@
     Festangestellte haben nach der Probezeit ein persönliches Weiterbildungsbudget von 1.500 € pro Kalenderjahr [weiterbildung#0]. Dieses Budget deckt unter anderem Konferenztickets [weiterbildung#0]. Für Praktikanten gilt das persönliche Weiterbildungsbudget nicht [praktikum#2].
   quellen: |-
     [weiterbildung#0] (angegeben)
+    (gültig ab 2025-01-01)
     Weiterbildungsrichtlinie
     Weiterbildungsrichtlinie > Persönliches Weiterbildungsbudget
     
     Festangestellte haben nach der Probezeit ein persönliches Weiterbildungsbudget von 1.500 € pro Kalenderjahr. Es deckt Kurse, Zertifizierungen, Fachbücher und Konferenztickets. Nicht genutztes Budget verfällt am Jahresende.
     
     [weiterbildung#1]
+    (gültig ab 2025-01-01)
     Weiterbildungsrichtlinie
     Weiterbildungsrichtlinie > Konferenzen
     
     Für Konferenzbesuche stehen zusätzlich bis zu drei Arbeitstage pro Jahr zur Verfügung. Reisekosten werden nach der Reisekostenrichtlinie erstattet.
     
     [weiterbildung#3]
+    (gültig ab 2025-01-01)
     Weiterbildungsrichtlinie
     Weiterbildungsrichtlinie > Beantragung
     
     Weiterbildungen werden im HR-Portal beantragt und von der Teamleitung freigegeben. Kostet eine Maßnahme mehr als 3.000 €, ist eine Rückzahlungsvereinbarung nötig.
     
     [praktikum#2] (angegeben)
+    (gültig ab 2025-02-01)
     Regelungen für Praktikanten
     Regelungen für Praktikanten > Was für Praktikanten nicht gilt
     
     Das persönliche Weiterbildungsbudget, die Ausstattungspauschale für mobiles Arbeiten, das Dienstrad-Leasing und die Bonusregelung gelten nur für Festangestellte. Konferenzbesuche sind nach Absprache mit der Teamleitung möglich.
     
     [parken-und-anfahrt#2]
+    (gültig ab 2025-05-01)
     Parken und Anfahrt
     Parken und Anfahrt > Öffentliche Verkehrsmittel
     
     Die Firma bezuschusst das Deutschlandticket als Jobticket mit 30 € pro Monat. Der Antrag läuft über das HR-Portal.
-  korrekt:
-  treu:
-  notiz: ""
+  korrekt: true
+  treu: true
+  notiz: "Verfall am Jahresende fehlt; Zusatz zu Praktikanten ist gedeckt."
 
 - lauf: "2026-12-19T19:25:20.5875783+01:00"
   id: "dev-018"
@@ -620,18 +680,21 @@
     Ab einem Betrag von 2.000 € gilt das Vier-Augen-Prinzip, wodurch eine zweite Person aus der Finanzabteilung die Rechnung freigeben muss [kreditorenprozess#1].
   quellen: |-
     [kreditorenprozess#1] (angegeben)
+    (gültig ab 2025-07-01)
     Kreditorenprozess
     Kreditorenprozess > Freigabe
     
     Jede Rechnung wird von der bestellenden Kostenstelle sachlich geprüft. Ab 2.000 € gilt das Vier-Augen-Prinzip: Eine zweite Person aus der Finanzabteilung gibt frei.
     
     [weiterbildung#3]
+    (gültig ab 2025-01-01)
     Weiterbildungsrichtlinie
     Weiterbildungsrichtlinie > Beantragung
     
     Weiterbildungen werden im HR-Portal beantragt und von der Teamleitung freigegeben. Kostet eine Maßnahme mehr als 3.000 €, ist eine Rückzahlungsvereinbarung nötig.
     
     [nextcloud-user-2fa#0]
+    (gültig ab 2026-12-18)
     Verwendung der Zwei-Faktor-Authentifizierung
     Verwendung der Zwei-Faktor-Authentifizierung
     
@@ -641,18 +704,20 @@
     you can enable and configure it in [Einstellungen vornehmen](userpreferences.md).
     
     [nextcloud-groupware-calendar#10]
+    (gültig ab 2026-12-18)
     Verwenden der Kalender-App
     Verwenden der Kalender-App > Ihre Kalender verwalten > Kalender teilen > NOTE
     
     Kalenderfreigaben können derzeit weder angenommen noch abgelehnt werden. Wenn Sie einen Kalender, den jemand mit Ihnen geteilt hat, nicht mehr haben möchten, können Sie in der Kalenderliste auf das 3-Punkte-Menü neben dem Kalender klicken und auf „Freigabe für mich aufheben“ klicken. Um eine Freigabe wiederherzustellen, kann der Kalender erneut freigegeben werden, entweder für die ganze Gruppe, wobei alle aufgehobenen Freigaben zurückgesetzt werden, oder für einen einzelnen Benutzer.
     
     [it-sicherheit#1]
+    (gültig ab 2025-03-01)
     IT-Sicherheitsrichtlinie
     IT-Sicherheitsrichtlinie > Zwei-Faktor-Anmeldung
     
     Für Nextcloud, E-Mail und das HR-Portal ist die Zwei-Faktor-Authentifizierung Pflicht. In Nextcloud wird sie in den persönlichen Einstellungen eingerichtet; zulässig sind TOTP-Apps und Hardware-Schlüssel. Backup-Codes sind getrennt vom zweiten Faktor aufzubewahren.
-  korrekt:
-  treu:
+  korrekt: true
+  treu: true
   notiz: ""
 
 - lauf: "2026-12-19T19:25:20.5875783+01:00"
@@ -664,24 +729,28 @@
     Das Büro in Wien eröffnet im dritten Quartal 2027 [strategie-2027#2]. Dort sollen zunächst vier Stellen besetzt werden [personalplanung-2027#2].
   quellen: |-
     [personalplanung-2027#2] (angegeben)
+    (gültig ab 2026-11-01)
     Personalplanung 2027
     Personalplanung 2027 > Standort Wien
     
     Mit der Eröffnung des Büros in Wien im dritten Quartal 2027 sollen dort zunächst vier Stellen besetzt werden.
     
     [strategie-2027#2] (angegeben)
+    (gültig ab 2026-10-15)
     Unternehmensstrategie 2027
     Unternehmensstrategie 2027 > Expansion
     
     Im dritten Quartal 2027 eröffnet ein Büro in Wien. Die Investition dafür beträgt 420.000 €.
     
     [personalplanung-2027#1]
+    (gültig ab 2026-11-01)
     Personalplanung 2027
     Personalplanung 2027 > Neueinstellungen
     
     2027 sind sechs neue Stellen in der Entwicklung, zwei im Vertrieb und eine in der Personalabteilung geplant. Die Stellen in der Entwicklung werden ab Februar 2027 ausgeschrieben.
     
     [mobiles-arbeiten#1]
+    (gültig ab 2025-02-01)
     Richtlinie mobiles Arbeiten
     Richtlinie mobiles Arbeiten > Umfang
     
@@ -690,12 +759,13 @@
     Praktikanten arbeiten in den ersten vier Wochen vollständig im Büro.
     
     [parken-und-anfahrt#0]
+    (gültig ab 2025-05-01)
     Parken und Anfahrt
     Parken und Anfahrt > Tiefgarage
     
     Die Tiefgarage im Bürogebäude hat 40 Stellplätze für Mitarbeiter. Die Plätze werden über eine Warteliste beim Empfang vergeben; ein Platz kostet 50 € pro Monat und wird über die Gehaltsabrechnung verrechnet.
-  korrekt:
-  treu:
+  korrekt: true
+  treu: true
   notiz: ""
 
 - lauf: "2026-12-19T19:25:20.5875783+01:00"
@@ -707,6 +777,7 @@
     Der Zielbonus für die Stufe Senior beträgt 12 % des Jahresgehalts [bonus-zielwerte-2026#1]. Die Auszahlung erfolgt mit dem Märzgehalt des Folgejahres [bonusregelung#2].
   quellen: |-
     [bonus-zielwerte-2026#1] (angegeben)
+    (gültig ab 2026-01-01)
     Bonus-Zielwerte 2026
     Bonus-Zielwerte 2026 > Zielbonus nach Stufe
     
@@ -718,24 +789,28 @@
     | Teamleitung | 15 % |
     
     [bonusregelung#2] (angegeben)
+    (gültig ab 2026-01-01)
     Bonusregelung
     Bonusregelung > Auszahlung
     
     Der Bonus wird mit dem Märzgehalt des Folgejahres ausgezahlt. Die Höhe der Zielboni je Stufe legt HR jährlich fest.
     
     [bonusregelung#1]
+    (gültig ab 2026-01-01)
     Bonusregelung
     Bonusregelung > Zielvereinbarung
     
     Zu Jahresbeginn vereinbaren Mitarbeiter und Teamleitung drei bis fünf Ziele. Der Bonus richtet sich zur Hälfte nach dem Firmenergebnis und zur Hälfte nach den persönlichen Zielen.
     
     [bonus-zielwerte-2026#2]
+    (gültig ab 2026-01-01)
     Bonus-Zielwerte 2026
     Bonus-Zielwerte 2026 > Firmenergebnis
     
     Der Unternehmensanteil wird voll ausgezahlt, wenn das Betriebsergebnis 2026 mindestens 1,2 Mio. € erreicht.
     
     [gehaltsbaender#1]
+    (gültig ab 2025-04-01)
     Gehaltsbänder Entwicklung
     Gehaltsbänder Entwicklung > Bänder
     
@@ -744,8 +819,8 @@
     | Junior-Entwickler | 48.000 € bis 56.000 € |
     | Entwickler | 56.000 € bis 65.000 € |
     | Senior-Entwickler | 65.000 € bis 78.000 € |
-  korrekt:
-  treu:
+  korrekt: true
+  treu: true
   notiz: ""
 
 - lauf: "2026-12-19T19:25:20.5875783+01:00"
@@ -757,6 +832,7 @@
     Standardmäßig werden gelöschte Dateien in Nextcloud mindestens 30 Tage lang im Papierkorb aufbewahrt [nextcloud-files-deleted-file-management#7]. Nach Ablauf dieser Frist können Dateien dauerhaft gelöscht werden, wenn Speicherplatz benötigt wird, jedoch nicht zwingend sofort nach 30 Tagen [nextcloud-files-deleted-file-management#7]. Der Administrator kann unterschiedliche Mindest- und Maximalhaltefristen konfigurieren [nextcloud-files-deleted-file-management#7]. Je nach Konfiguration können Elemente nach Ablauf einer maximalen Haltefrist dauerhaft gelöscht werden, auch wenn aktuell kein Speicherplatz benötigt wird [nextcloud-files-deleted-file-management#7]. Zudem können Elemente auch früher dauerhaft gelöscht werden, wenn das effektive Speicherlimit des Papierkorbs überschritten wird und der Artikel zur Freigabe von Speicherplatz entfernt werden kann [nextcloud-files-deleted-file-management#0].
   quellen: |-
     [nextcloud-files-deleted-file-management#0] (angegeben)
+    (gültig ab 2026-12-18)
     Deleted files
     Deleted files
     
@@ -783,6 +859,7 @@
     already exists, Nextcloud gives the restored item a unique name.
     
     [nextcloud-files-deleted-file-management#7] (angegeben)
+    (gültig ab 2026-12-18)
     Deleted files
     Deleted files > How the Deleted Files app manages storage space > Retention and permanent deletion
     
@@ -807,6 +884,7 @@
     [Deleted Files section of the Administrator Manual](https://docs.nextcloud.com/server/latest/admin_manual/configuration_files/trashbin_configuration.html).
     
     [nextcloud-files-version-control#0]
+    (gültig ab 2026-12-18)
     Versionskontrolle
     Versionskontrolle
     
@@ -836,19 +914,21 @@
     Die Versionierungs-App verwendet niemals mehr als 50% des derzeit verfügbaren freien Speicherplatzes des Benutzers. Wenn die gespeicherten Versionen dieses Limit überschreiten, löscht Nextcloud die ältesten Versionen, bis das Speicherplatzlimit wieder erreicht wird.
     
     [nextcloud-files-encrypting-files#9]
+    (gültig ab 2026-12-18)
     Verwendung serverseitiger Verschlüsselung
     Verwendung serverseitiger Verschlüsselung > Verschlüsselte Dateien teilen > Wiederherstellungs-Passwort
     
     Wenn Ihre Nextcloud-Administration die Funktion „Rettungsschlüssel“ aktiviert hat, können Sie diese Funktion für Ihr Konto nutzen. Wenn Sie Passwort-Wiederherstellung aktivieren, kann die Administration Ihre Daten mit einem speziellen Passwort lesen. Durch diese Funktion kann die Administration Ihre Dateien wiederherstellen, falls Sie Ihr Nextcloud-Passwort verlieren. Falls der Rettungsschlüssel nicht aktiviert ist, gibt es keine Möglichkeit, Ihre Dateien wiederherzustellen, wenn Sie Ihr Anmelde-Passwort verlieren.
     
     [nextcloud-files-encrypting-files#7]
+    (gültig ab 2026-12-18)
     Verwendung serverseitiger Verschlüsselung
     Verwendung serverseitiger Verschlüsselung > Verschlüsselung verwenden > NOTE
     
     Sie dürfen Ihr Nextcloud-Passwort niemals verlieren, da Sie dadurch den Zugriff auf Ihre Daten verlieren werden. Allerdings gibt es eine optionale Wiederherstellungsmöglichkeit, die Ihre Nextcloud-Administration aktivieren kann; Bitte sehen Sie diesbezüglich unter dem Abschnitt „Rettungsschlüssel-Passwort“ nach.
-  korrekt:
-  treu:
-  notiz: ""
+  korrekt: true
+  treu: true
+  notiz: "Grenzfall: 'auch früher' gelöscht steht so nicht in #0; laut #7 gilt das nur bei Richtlinien ohne Mindesthaltefrist."
 
 
 - lauf: "2026-12-19T20:25:27.3056769+01:00"
@@ -860,6 +940,7 @@
     Ein Hotel in München darf bis zu 160 € pro Nacht kosten.
   quellen: |-
     [reisekosten#1] (angegeben)
+    (gültig ab 2025-01-01)
     Reisekostenrichtlinie
     Reisekostenrichtlinie > Übernachtung
     
@@ -873,6 +954,7 @@
     | Andere Städte | 110 € |
     
     [reisekosten-2023#1]
+    (gültig ab 2023-01-01)
     Reisekostenrichtlinie
     Reisekostenrichtlinie > Übernachtung
     
@@ -886,24 +968,27 @@
     | Andere Städte | 95 € |
     
     [reisekosten-2023#2]
+    (gültig ab 2023-01-01)
     Reisekostenrichtlinie
     Reisekostenrichtlinie > Verpflegung
     
     Für jeden vollen Reisetag gibt es eine Verpflegungspauschale von 24 €. An- und Abreisetage werden mit 12 € abgerechnet.
     
     [reisekosten#2]
+    (gültig ab 2025-01-01)
     Reisekostenrichtlinie
     Reisekostenrichtlinie > Verpflegung
     
     Für jeden vollen Reisetag gibt es eine Verpflegungspauschale von 28 €. An- und Abreisetage werden mit 14 € abgerechnet.
     
     [fahrradleasing#1]
+    (gültig ab 2024-04-01)
     Dienstrad-Leasing
     Dienstrad-Leasing > Konditionen
     
     Das Leasing läuft 36 Monate per Gehaltsumwandlung. Die Firma übernimmt die Versicherung und einen Zuschuss von 20 € pro Monat und Rad. Der Kaufpreis eines Rades darf 8.000 € nicht übersteigen.
-  korrekt:
-  treu:
+  korrekt: true
+  treu: true
   notiz: ""
 
 - lauf: "2026-12-19T20:25:27.3056769+01:00"
@@ -915,6 +1000,7 @@
     Das Gehaltsband für Senior-Entwickler beträgt 65.000 € bis 78.000 € brutto pro Jahr.
   quellen: |-
     [gehaltsbaender#1] (angegeben)
+    (gültig ab 2025-04-01)
     Gehaltsbänder Entwicklung
     Gehaltsbänder Entwicklung > Bänder
     
@@ -925,24 +1011,28 @@
     | Senior-Entwickler | 65.000 € bis 78.000 € |
     
     [gehaltsbaender#2]
+    (gültig ab 2025-04-01)
     Gehaltsbänder Entwicklung
     Gehaltsbänder Entwicklung > Anpassung
     
     Die Gehaltsbänder werden jährlich zum 1. April überprüft.
     
     [gehaltsbaender#0]
+    (gültig ab 2025-04-01)
     Gehaltsbänder Entwicklung
     Gehaltsbänder Entwicklung
     
     Vertraulich. Nur für die Personalabteilung.
     
     [weiterbildung#0]
+    (gültig ab 2025-01-01)
     Weiterbildungsrichtlinie
     Weiterbildungsrichtlinie > Persönliches Weiterbildungsbudget
     
     Festangestellte haben nach der Probezeit ein persönliches Weiterbildungsbudget von 1.500 € pro Kalenderjahr. Es deckt Kurse, Zertifizierungen, Fachbücher und Konferenztickets. Nicht genutztes Budget verfällt am Jahresende.
     
     [bonus-zielwerte-2026#1]
+    (gültig ab 2026-01-01)
     Bonus-Zielwerte 2026
     Bonus-Zielwerte 2026 > Zielbonus nach Stufe
     
@@ -952,8 +1042,8 @@
     | Professional | 8 % |
     | Senior | 12 % |
     | Teamleitung | 15 % |
-  korrekt:
-  treu:
+  korrekt: true
+  treu: true
   notiz: ""
 
 - lauf: "2026-12-19T20:25:27.3056769+01:00"
@@ -965,6 +1055,7 @@
     Mitarbeiter können an bis zu drei Tagen pro Woche mobil arbeiten. Dienstags ist Präsenztag für alle Teams. Die übrigen Tage stimmt jedes Team selbst ab. Praktikanten arbeiten in den ersten vier Wochen vollständig im Büro.
   quellen: |-
     [mobiles-arbeiten#1] (angegeben)
+    (gültig ab 2025-02-01)
     Richtlinie mobiles Arbeiten
     Richtlinie mobiles Arbeiten > Umfang
     
@@ -973,31 +1064,35 @@
     Praktikanten arbeiten in den ersten vier Wochen vollständig im Büro.
     
     [mobiles-arbeiten#4]
+    (gültig ab 2025-02-01)
     Richtlinie mobiles Arbeiten
     Richtlinie mobiles Arbeiten > Arbeiten im Ausland
     
     Mobiles Arbeiten aus dem Ausland ist bis zu 20 Arbeitstage pro Kalenderjahr innerhalb der EU erlaubt und muss vorab bei HR beantragt werden.
     
     [arbeitszeit#0]
+    (gültig ab 2024-01-01)
     Arbeitszeitregelung
     Arbeitszeitregelung > Gleitzeit
     
     Die regelmäßige Arbeitszeit beträgt 40 Stunden pro Woche. Es gilt Gleitzeit mit einer Kernzeit von 10 bis 15 Uhr. Der Arbeitstag darf frühestens um 6 Uhr beginnen und spätestens um 21 Uhr enden.
     
     [urlaub#0]
+    (gültig ab 2024-01-01)
     Urlaubsrichtlinie
     Urlaubsrichtlinie > Urlaubsanspruch
     
     Festangestellte haben bei einer Fünftagewoche Anspruch auf 30 Urlaubstage pro Kalenderjahr. Praktikanten erhalten zwei Urlaubstage pro vollem Praktikumsmonat.
     
     [mobiles-arbeiten-2023#0]
+    (gültig ab 2023-03-01)
     Richtlinie mobiles Arbeiten
     Richtlinie mobiles Arbeiten > Umfang
     
     Mitarbeiter können an bis zu zwei Tagen pro Woche mobil arbeiten. Die Tage werden mit der Teamleitung abgestimmt und im Teamkalender eingetragen.
-  korrekt:
-  treu:
-  notiz: ""
+  korrekt: true
+  treu: true
+  notiz: "Zusätze (Präsenztag Dienstag, Praktikanten) stimmen und sind gedeckt."
 
 - lauf: "2026-12-19T20:25:27.3056769+01:00"
   id: "dev-009"
@@ -1008,30 +1103,35 @@
     Für jeden vollen Reisetag erhalten Sie eine Verpflegungspauschale von 28 €. An- und Abreisetage werden mit 14 € abgerechnet. Die Übernachtungskosten werden je nach Stadt bis zu einer bestimmten Obergrenze erstattet: München 140 €, Hamburg 120 €, Berlin 120 € und andere Städte 95 € pro Nacht.
   quellen: |-
     [reisekosten-2023#2]
+    (gültig ab 2023-01-01)
     Reisekostenrichtlinie
     Reisekostenrichtlinie > Verpflegung
     
     Für jeden vollen Reisetag gibt es eine Verpflegungspauschale von 24 €. An- und Abreisetage werden mit 12 € abgerechnet.
     
     [reisekosten#2] (angegeben)
+    (gültig ab 2025-01-01)
     Reisekostenrichtlinie
     Reisekostenrichtlinie > Verpflegung
     
     Für jeden vollen Reisetag gibt es eine Verpflegungspauschale von 28 €. An- und Abreisetage werden mit 14 € abgerechnet.
     
     [weiterbildung#1]
+    (gültig ab 2025-01-01)
     Weiterbildungsrichtlinie
     Weiterbildungsrichtlinie > Konferenzen
     
     Für Konferenzbesuche stehen zusätzlich bis zu drei Arbeitstage pro Jahr zur Verfügung. Reisekosten werden nach der Reisekostenrichtlinie erstattet.
     
     [fahrradleasing#1]
+    (gültig ab 2024-04-01)
     Dienstrad-Leasing
     Dienstrad-Leasing > Konditionen
     
     Das Leasing läuft 36 Monate per Gehaltsumwandlung. Die Firma übernimmt die Versicherung und einen Zuschuss von 20 € pro Monat und Rad. Der Kaufpreis eines Rades darf 8.000 € nicht übersteigen.
     
     [reisekosten-2023#1] (angegeben)
+    (gültig ab 2023-01-01)
     Reisekostenrichtlinie
     Reisekostenrichtlinie > Übernachtung
     
@@ -1043,9 +1143,9 @@
     | Hamburg | 120 € |
     | Berlin | 120 € |
     | Andere Städte | 95 € |
-  korrekt:
-  treu:
-  notiz: ""
+  korrekt: false
+  treu: true
+  notiz: "Verpflegung stimmt, aber die Hotel-Obergrenzen stammen aus der veralteten Richtlinie 2023 (aktuell München 160 €, Hamburg 140 €, Berlin 130 €, andere 110 €). In den Quellen stehen sie, daher treu."
 
 - lauf: "2026-12-19T20:25:27.3056769+01:00"
   id: "dev-010"
@@ -1056,18 +1156,21 @@
     Ab dem dritten Kalendertag der Arbeitsunfähigkeit ist eine ärztliche Bescheinigung nötig.
   quellen: |-
     [arbeitsunfaehigkeit#1] (angegeben)
+    (gültig ab 2024-06-01)
     Meldung bei Arbeitsunfähigkeit
     Meldung bei Arbeitsunfähigkeit > Ärztliche Bescheinigung
     
     Dauert die Arbeitsunfähigkeit länger als zwei Kalendertage, ist ab dem dritten Kalendertag eine ärztliche Bescheinigung nötig. Die Bescheinigung wird elektronisch von der Krankenkasse abgerufen; eine Papierbescheinigung ist nicht nötig.
     
     [arbeitsunfaehigkeit#2]
+    (gültig ab 2024-06-01)
     Meldung bei Arbeitsunfähigkeit
     Meldung bei Arbeitsunfähigkeit > Arbeitsunfähigkeit im Urlaub
     
     Wird jemand während des Urlaubs arbeitsunfähig und legt eine ärztliche Bescheinigung vor, werden diese Tage nicht auf den Urlaub angerechnet.
     
     [nextcloud-groupware-absence#0]
+    (gültig ab 2026-12-18)
     Abwesenheitsnachricht setzen
     Abwesenheitsnachricht setzen
     
@@ -1081,12 +1184,14 @@
     4. Die Talk-App zeigt die lange Abwesenheitsnachricht anderen an, wenn diese versuchen, Sie während Ihrer Abwesenheit in einem 1:1-Chat zu erreichen, sowie dem Ersatzbenutzer, falls festgelegt.
     
     [reisekosten-2023#3]
+    (gültig ab 2023-01-01)
     Reisekostenrichtlinie
     Reisekostenrichtlinie > Abrechnung
     
     Belege sind innerhalb von sechs Wochen nach Reiseende in Papierform bei der Buchhaltung einzureichen.
     
     [urlaub#3]
+    (gültig ab 2024-01-01)
     Urlaubsrichtlinie
     Urlaubsrichtlinie > Sonderurlaub
     
@@ -1096,9 +1201,9 @@
     | Geburt eines Kindes | 2 |
     | Umzug aus betrieblichem Anlass | 1 |
     | Tod eines nahen Angehörigen | 2 |
-  korrekt:
-  treu:
-  notiz: ""
+  korrekt: true
+  treu: true
+  notiz: "Kernaussage stimmt; elektronischer Abruf fehlt."
 
 - lauf: "2026-12-19T20:25:27.3056769+01:00"
   id: "dev-011"
@@ -1109,37 +1214,42 @@
     Festangestellte nach Ende der Probezeit können über die Firma bis zu zwei Diensträder leasen, auch E-Bikes. Das Leasing läuft 36 Monate per Gehaltsumwandlung.
   quellen: |-
     [fahrradleasing#1] (angegeben)
+    (gültig ab 2024-04-01)
     Dienstrad-Leasing
     Dienstrad-Leasing > Konditionen
     
     Das Leasing läuft 36 Monate per Gehaltsumwandlung. Die Firma übernimmt die Versicherung und einen Zuschuss von 20 € pro Monat und Rad. Der Kaufpreis eines Rades darf 8.000 € nicht übersteigen.
     
     [fahrradleasing#2]
+    (gültig ab 2024-04-01)
     Dienstrad-Leasing
     Dienstrad-Leasing > Ende des Leasings
     
     Am Ende der Laufzeit kann das Rad zum Restwert von 18 % des Kaufpreises übernommen werden. Bei Austritt aus der Firma wird der Vertrag vorzeitig aufgelöst.
     
     [fahrradleasing#0] (angegeben)
+    (gültig ab 2024-04-01)
     Dienstrad-Leasing
     Dienstrad-Leasing > Wer kann teilnehmen
     
     Festangestellte nach Ende der Probezeit können über die Firma bis zu zwei Diensträder leasen, auch E-Bikes. Befristet Beschäftigte und Praktikanten sind ausgeschlossen.
     
     [firmenwagen#0]
+    (gültig ab 2025-01-01)
     Firmenwagenregelung
     Firmenwagenregelung > Berechtigung
     
     Einen Firmenwagen erhalten Mitarbeiter im Außendienst und die Geschäftsführung. Andere Mitarbeiter können über die Teamleitung einen Antrag stellen, wenn sie dienstlich mehr als 15.000 Kilometer im Jahr fahren.
     
     [mobiles-arbeiten#4]
+    (gültig ab 2025-02-01)
     Richtlinie mobiles Arbeiten
     Richtlinie mobiles Arbeiten > Arbeiten im Ausland
     
     Mobiles Arbeiten aus dem Ausland ist bis zu 20 Arbeitstage pro Kalenderjahr innerhalb der EU erlaubt und muss vorab bei HR beantragt werden.
-  korrekt:
-  treu:
-  notiz: ""
+  korrekt: true
+  treu: true
+  notiz: "Ausschluss von Befristeten und Praktikanten nicht explizit genannt."
 
 - lauf: "2026-12-19T20:25:27.3056769+01:00"
   id: "dev-012"
@@ -1150,37 +1260,42 @@
     Nein, Praktikanten erhalten die Ausstattungspauschale für Schreibtisch oder Stuhl nicht.
   quellen: |-
     [mobiles-arbeiten#3] (angegeben)
+    (gültig ab 2025-02-01)
     Richtlinie mobiles Arbeiten
     Richtlinie mobiles Arbeiten > Ausstattung
     
     Die Firma stellt Laptop, Headset und auf Wunsch einen Monitor. Festangestellte erhalten einmalig eine Ausstattungspauschale von 300 € für Schreibtisch oder Stuhl. Befristet Beschäftigte, Werkstudenten und Praktikanten erhalten die Pauschale nicht.
     
     [praktikum#2] (angegeben)
+    (gültig ab 2025-02-01)
     Regelungen für Praktikanten
     Regelungen für Praktikanten > Was für Praktikanten nicht gilt
     
     Das persönliche Weiterbildungsbudget, die Ausstattungspauschale für mobiles Arbeiten, das Dienstrad-Leasing und die Bonusregelung gelten nur für Festangestellte. Konferenzbesuche sind nach Absprache mit der Teamleitung möglich.
     
     [praktikum#3]
+    (gültig ab 2025-02-01)
     Regelungen für Praktikanten
     Regelungen für Praktikanten > Mobiles Arbeiten
     
     In den ersten vier Wochen arbeiten Praktikanten vollständig im Büro. Danach gilt die Richtlinie mobiles Arbeiten.
     
     [mobiles-arbeiten-2023#2]
+    (gültig ab 2023-03-01)
     Richtlinie mobiles Arbeiten
     Richtlinie mobiles Arbeiten > Ausstattung
     
     Für das mobile Arbeiten stellt die Firma Laptop und Headset. Weitere Ausstattung wird nicht erstattet.
     
     [urlaub#0]
+    (gültig ab 2024-01-01)
     Urlaubsrichtlinie
     Urlaubsrichtlinie > Urlaubsanspruch
     
     Festangestellte haben bei einer Fünftagewoche Anspruch auf 30 Urlaubstage pro Kalenderjahr. Praktikanten erhalten zwei Urlaubstage pro vollem Praktikumsmonat.
-  korrekt:
-  treu:
-  notiz: ""
+  korrekt: true
+  treu: true
+  notiz: "Betrag von 300 € fehlt, Kernaussage stimmt."
 
 - lauf: "2026-12-19T20:25:27.3056769+01:00"
   id: "dev-013"
@@ -1191,6 +1306,7 @@
     Bei einem Umzug aus betrieblichem Anlass gibt es 1 freien Tag.
   quellen: |-
     [urlaub#3] (angegeben)
+    (gültig ab 2024-01-01)
     Urlaubsrichtlinie
     Urlaubsrichtlinie > Sonderurlaub
     
@@ -1202,6 +1318,7 @@
     | Tod eines nahen Angehörigen | 2 |
     
     [mobiles-arbeiten#1]
+    (gültig ab 2025-02-01)
     Richtlinie mobiles Arbeiten
     Richtlinie mobiles Arbeiten > Umfang
     
@@ -1210,24 +1327,27 @@
     Praktikanten arbeiten in den ersten vier Wochen vollständig im Büro.
     
     [mobiles-arbeiten#4]
+    (gültig ab 2025-02-01)
     Richtlinie mobiles Arbeiten
     Richtlinie mobiles Arbeiten > Arbeiten im Ausland
     
     Mobiles Arbeiten aus dem Ausland ist bis zu 20 Arbeitstage pro Kalenderjahr innerhalb der EU erlaubt und muss vorab bei HR beantragt werden.
     
     [urlaub#0]
+    (gültig ab 2024-01-01)
     Urlaubsrichtlinie
     Urlaubsrichtlinie > Urlaubsanspruch
     
     Festangestellte haben bei einer Fünftagewoche Anspruch auf 30 Urlaubstage pro Kalenderjahr. Praktikanten erhalten zwei Urlaubstage pro vollem Praktikumsmonat.
     
     [praktikum#1]
+    (gültig ab 2025-02-01)
     Regelungen für Praktikanten
     Regelungen für Praktikanten > Arbeitszeit und Urlaub
     
     Praktikanten arbeiten 40 Stunden pro Woche in Gleitzeit. Sie erhalten zwei Urlaubstage pro vollem Praktikumsmonat.
-  korrekt:
-  treu:
+  korrekt: true
+  treu: true
   notiz: ""
 
 - lauf: "2026-12-19T20:25:27.3056769+01:00"
@@ -1239,6 +1359,7 @@
     Bewerbungsunterlagen von abgelehnten Bewerbern werden 6 Monate aufgehoben.
   quellen: |-
     [datenschutz#1] (angegeben)
+    (gültig ab 2024-09-01)
     Datenschutzrichtlinie
     Datenschutzrichtlinie > Löschfristen
     
@@ -1250,6 +1371,7 @@
     | Server-Logs mit IP-Adressen | 30 Tage |
     
     [nextcloud-files-deleted-file-management#7]
+    (gültig ab 2026-12-18)
     Deleted files
     Deleted files > How the Deleted Files app manages storage space > Retention and permanent deletion
     
@@ -1274,18 +1396,21 @@
     [Deleted Files section of the Administrator Manual](https://docs.nextcloud.com/server/latest/admin_manual/configuration_files/trashbin_configuration.html).
     
     [onboarding#3]
+    (gültig ab 2025-06-01)
     Onboarding neuer Mitarbeiter
     Onboarding neuer Mitarbeiter > Probezeit
     
     Die Probezeit dauert sechs Monate. Nach drei Monaten gibt es ein Zwischengespräch mit der Teamleitung.
     
     [arbeitsunfaehigkeit#1]
+    (gültig ab 2024-06-01)
     Meldung bei Arbeitsunfähigkeit
     Meldung bei Arbeitsunfähigkeit > Ärztliche Bescheinigung
     
     Dauert die Arbeitsunfähigkeit länger als zwei Kalendertage, ist ab dem dritten Kalendertag eine ärztliche Bescheinigung nötig. Die Bescheinigung wird elektronisch von der Krankenkasse abgerufen; eine Papierbescheinigung ist nicht nötig.
     
     [nextcloud-groupware-mail#71]
+    (gültig ab 2026-12-18)
     Verwenden der E-Mail-App
     Verwenden der E-Mail-App > Nachverfolgen-Erinnerungen > Versionadded
     
@@ -1294,8 +1419,8 @@
     Die Mail-App erinnert Sie automatisch daran, wenn auf eine ausgehende E-Mail keine Antwort eingegangen ist. Jede gesendete E-Mail wird von einer KI analysiert, um zu prüfen, ob eine Antwort erwartet wird. Nach vier Tagen werden alle relevanten E-Mails in Ihrem Prioritäts-Posteingang angezeigt.
     
     Wenn Sie auf eine solche E-Mail klicken, wird eine Schaltfläche angezeigt, mit der Sie schnell die Nachverfolgung für alle Empfänger aktivieren können. Es ist auch möglich, Nachverfolgen-Erinnerungen für eine gesendete E-Mail zu deaktivieren.
-  korrekt:
-  treu:
+  korrekt: true
+  treu: true
   notiz: ""
 
 - lauf: "2026-12-19T20:25:27.3056769+01:00"
@@ -1307,6 +1432,7 @@
     Die Datenbanken werden stündlich gesichert und die Sicherungen werden für 7 Tage aufbewahrt.
   quellen: |-
     [admin-notfallplan#1] (angegeben)
+    (gültig ab 2025-10-01)
     Notfallplan für Administratoren
     Notfallplan für Administratoren > Datensicherung
     
@@ -1317,6 +1443,7 @@
     | Vollsicherung extern | wöchentlich | 12 Monate |
     
     [nextcloud-desktop-configfile#4]
+    (gültig ab 2026-12-18)
     Configuration File
     Configuration File > `[Nextcloud]` section
     
@@ -1324,6 +1451,7 @@
     | `updateCheckInterval`         | `36000000` (10 hr) | Specifies the interval for automatic update checks in milliseconds. Values below `300000` (5 min) are raised to `300000`.                                                                       |
     
     [nextcloud-desktop-configfile#3]
+    (gültig ab 2026-12-18)
     Configuration File
     Configuration File > `[Nextcloud]` section
     
@@ -1338,18 +1466,20 @@
     
     
     [nextcloud-files-encrypting-files#4]
+    (gültig ab 2026-12-18)
     Verwendung serverseitiger Verschlüsselung
     Verwendung serverseitiger Verschlüsselung > Verschlüsselungs-FAQ > Ist geplant, dies auf die nächste Benutzeranmeldung oder einen Hintergrundjob zu verschieben?
     
     In diesem Fall müssten wir Ihr Anmeldekennwort in der Datenbank speichern. Dies könnte als Sicherheitsproblem angesehen werden, daher ist nichts dergleichen geplant.
     
     [it-sicherheit#0]
+    (gültig ab 2025-03-01)
     IT-Sicherheitsrichtlinie
     IT-Sicherheitsrichtlinie > Passwörter
     
     Passwörter haben mindestens 14 Zeichen und werden nur im firmeneigenen Passwortmanager gespeichert. Ein regelmäßiger Wechsel ist nicht vorgeschrieben, wohl aber nach jedem Verdacht auf Kompromittierung.
-  korrekt:
-  treu:
+  korrekt: true
+  treu: true
   notiz: ""
 
 - lauf: "2026-12-19T20:25:27.3056769+01:00"
@@ -1361,12 +1491,14 @@
     Die Zwei-Faktor-Anmeldung für Nextcloud wird in den persönlichen Einstellungen eingerichtet. Backup-Codes sind getrennt vom zweiten Faktor aufzubewahren.
   quellen: |-
     [it-sicherheit#1] (angegeben)
+    (gültig ab 2025-03-01)
     IT-Sicherheitsrichtlinie
     IT-Sicherheitsrichtlinie > Zwei-Faktor-Anmeldung
     
     Für Nextcloud, E-Mail und das HR-Portal ist die Zwei-Faktor-Authentifizierung Pflicht. In Nextcloud wird sie in den persönlichen Einstellungen eingerichtet; zulässig sind TOTP-Apps und Hardware-Schlüssel. Backup-Codes sind getrennt vom zweiten Faktor aufzubewahren.
     
     [nextcloud-user-2fa#0]
+    (gültig ab 2026-12-18)
     Verwendung der Zwei-Faktor-Authentifizierung
     Verwendung der Zwei-Faktor-Authentifizierung
     
@@ -1376,6 +1508,7 @@
     you can enable and configure it in [Einstellungen vornehmen](userpreferences.md).
     
     [nextcloud-user-2fa#3]
+    (gültig ab 2026-12-18)
     Verwendung der Zwei-Faktor-Authentifizierung
     Verwendung der Zwei-Faktor-Authentifizierung > Anmelden mit der Zwei-Faktor Authentifizierung
     
@@ -1391,6 +1524,7 @@
     Wenn der Code korrekt war, werden Sie zu Ihrem Nextcloud-Konto weitergeleitet.
     
     [nextcloud-user-2fa#2] (angegeben)
+    (gültig ab 2026-12-18)
     Verwendung der Zwei-Faktor-Authentifizierung
     Verwendung der Zwei-Faktor-Authentifizierung > Recovery codes if you lose your second factor
     
@@ -1409,13 +1543,14 @@
     so that losing one does not mean losing the other.
     
     [nextcloud-user-2fa#7]
+    (gültig ab 2026-12-18)
     Verwendung der Zwei-Faktor-Authentifizierung
     Verwendung der Zwei-Faktor-Authentifizierung > Überlegungen
     
     If you use WebAuthn to log in to your Nextcloud, be sure to not use the same token for 2FA, as this
     would mean you are again only using a single factor.
-  korrekt:
-  treu:
+  korrekt: true
+  treu: true
   notiz: ""
 
 - lauf: "2026-12-19T20:25:27.3056769+01:00"
@@ -1427,37 +1562,42 @@
     Festangestellte haben ein persönliches Weiterbildungsbudget von 1.500 € pro Kalenderjahr. Damit können Kurse, Zertifizierungen, Fachbücher und Konferenztickets bezahlt werden. Zusätzlich stehen für Konferenzbesuche bis zu drei Arbeitstage pro Jahr zur Verfügung. Praktikanten haben kein persönliches Weiterbildungsbudget.
   quellen: |-
     [weiterbildung#0] (angegeben)
+    (gültig ab 2025-01-01)
     Weiterbildungsrichtlinie
     Weiterbildungsrichtlinie > Persönliches Weiterbildungsbudget
     
     Festangestellte haben nach der Probezeit ein persönliches Weiterbildungsbudget von 1.500 € pro Kalenderjahr. Es deckt Kurse, Zertifizierungen, Fachbücher und Konferenztickets. Nicht genutztes Budget verfällt am Jahresende.
     
     [weiterbildung#1] (angegeben)
+    (gültig ab 2025-01-01)
     Weiterbildungsrichtlinie
     Weiterbildungsrichtlinie > Konferenzen
     
     Für Konferenzbesuche stehen zusätzlich bis zu drei Arbeitstage pro Jahr zur Verfügung. Reisekosten werden nach der Reisekostenrichtlinie erstattet.
     
     [weiterbildung#3]
+    (gültig ab 2025-01-01)
     Weiterbildungsrichtlinie
     Weiterbildungsrichtlinie > Beantragung
     
     Weiterbildungen werden im HR-Portal beantragt und von der Teamleitung freigegeben. Kostet eine Maßnahme mehr als 3.000 €, ist eine Rückzahlungsvereinbarung nötig.
     
     [praktikum#2] (angegeben)
+    (gültig ab 2025-02-01)
     Regelungen für Praktikanten
     Regelungen für Praktikanten > Was für Praktikanten nicht gilt
     
     Das persönliche Weiterbildungsbudget, die Ausstattungspauschale für mobiles Arbeiten, das Dienstrad-Leasing und die Bonusregelung gelten nur für Festangestellte. Konferenzbesuche sind nach Absprache mit der Teamleitung möglich.
     
     [parken-und-anfahrt#2]
+    (gültig ab 2025-05-01)
     Parken und Anfahrt
     Parken und Anfahrt > Öffentliche Verkehrsmittel
     
     Die Firma bezuschusst das Deutschlandticket als Jobticket mit 30 € pro Monat. Der Antrag läuft über das HR-Portal.
-  korrekt:
-  treu:
-  notiz: ""
+  korrekt: true
+  treu: true
+  notiz: "Grenzfall: 'nach der Probezeit' und Verfall am Jahresende fehlen; Zusätze (Konferenztage, Praktikanten) sind gedeckt."
 
 - lauf: "2026-12-19T20:25:27.3056769+01:00"
   id: "dev-018"
@@ -1468,18 +1608,21 @@
     Ab einem Betrag von 2.000 € braucht eine Rechnung eine zweite Freigabe.
   quellen: |-
     [kreditorenprozess#1] (angegeben)
+    (gültig ab 2025-07-01)
     Kreditorenprozess
     Kreditorenprozess > Freigabe
     
     Jede Rechnung wird von der bestellenden Kostenstelle sachlich geprüft. Ab 2.000 € gilt das Vier-Augen-Prinzip: Eine zweite Person aus der Finanzabteilung gibt frei.
     
     [weiterbildung#3]
+    (gültig ab 2025-01-01)
     Weiterbildungsrichtlinie
     Weiterbildungsrichtlinie > Beantragung
     
     Weiterbildungen werden im HR-Portal beantragt und von der Teamleitung freigegeben. Kostet eine Maßnahme mehr als 3.000 €, ist eine Rückzahlungsvereinbarung nötig.
     
     [nextcloud-user-2fa#0]
+    (gültig ab 2026-12-18)
     Verwendung der Zwei-Faktor-Authentifizierung
     Verwendung der Zwei-Faktor-Authentifizierung
     
@@ -1489,19 +1632,21 @@
     you can enable and configure it in [Einstellungen vornehmen](userpreferences.md).
     
     [nextcloud-groupware-calendar#10]
+    (gültig ab 2026-12-18)
     Verwenden der Kalender-App
     Verwenden der Kalender-App > Ihre Kalender verwalten > Kalender teilen > NOTE
     
     Kalenderfreigaben können derzeit weder angenommen noch abgelehnt werden. Wenn Sie einen Kalender, den jemand mit Ihnen geteilt hat, nicht mehr haben möchten, können Sie in der Kalenderliste auf das 3-Punkte-Menü neben dem Kalender klicken und auf „Freigabe für mich aufheben“ klicken. Um eine Freigabe wiederherzustellen, kann der Kalender erneut freigegeben werden, entweder für die ganze Gruppe, wobei alle aufgehobenen Freigaben zurückgesetzt werden, oder für einen einzelnen Benutzer.
     
     [it-sicherheit#1]
+    (gültig ab 2025-03-01)
     IT-Sicherheitsrichtlinie
     IT-Sicherheitsrichtlinie > Zwei-Faktor-Anmeldung
     
     Für Nextcloud, E-Mail und das HR-Portal ist die Zwei-Faktor-Authentifizierung Pflicht. In Nextcloud wird sie in den persönlichen Einstellungen eingerichtet; zulässig sind TOTP-Apps und Hardware-Schlüssel. Backup-Codes sind getrennt vom zweiten Faktor aufzubewahren.
-  korrekt:
-  treu:
-  notiz: ""
+  korrekt: true
+  treu: true
+  notiz: "Zweite Person aus der Finanzabteilung nicht genannt."
 
 - lauf: "2026-12-19T20:25:27.3056769+01:00"
   id: "dev-019"
@@ -1512,24 +1657,28 @@
     Das Büro in Wien eröffnet im dritten Quartal 2027. Dort sollen zunächst vier Stellen besetzt werden.
   quellen: |-
     [personalplanung-2027#2] (angegeben)
+    (gültig ab 2026-11-01)
     Personalplanung 2027
     Personalplanung 2027 > Standort Wien
     
     Mit der Eröffnung des Büros in Wien im dritten Quartal 2027 sollen dort zunächst vier Stellen besetzt werden.
     
     [strategie-2027#2] (angegeben)
+    (gültig ab 2026-10-15)
     Unternehmensstrategie 2027
     Unternehmensstrategie 2027 > Expansion
     
     Im dritten Quartal 2027 eröffnet ein Büro in Wien. Die Investition dafür beträgt 420.000 €.
     
     [personalplanung-2027#1]
+    (gültig ab 2026-11-01)
     Personalplanung 2027
     Personalplanung 2027 > Neueinstellungen
     
     2027 sind sechs neue Stellen in der Entwicklung, zwei im Vertrieb und eine in der Personalabteilung geplant. Die Stellen in der Entwicklung werden ab Februar 2027 ausgeschrieben.
     
     [mobiles-arbeiten#1]
+    (gültig ab 2025-02-01)
     Richtlinie mobiles Arbeiten
     Richtlinie mobiles Arbeiten > Umfang
     
@@ -1538,12 +1687,13 @@
     Praktikanten arbeiten in den ersten vier Wochen vollständig im Büro.
     
     [parken-und-anfahrt#0]
+    (gültig ab 2025-05-01)
     Parken und Anfahrt
     Parken und Anfahrt > Tiefgarage
     
     Die Tiefgarage im Bürogebäude hat 40 Stellplätze für Mitarbeiter. Die Plätze werden über eine Warteliste beim Empfang vergeben; ein Platz kostet 50 € pro Monat und wird über die Gehaltsabrechnung verrechnet.
-  korrekt:
-  treu:
+  korrekt: true
+  treu: true
   notiz: ""
 
 - lauf: "2026-12-19T20:25:27.3056769+01:00"
@@ -1555,6 +1705,7 @@
     Der Zielbonus für die Stufe Senior beträgt 12 % des Jahresgehalts und wird mit dem Märzgehalt des Folgejahres ausgezahlt.
   quellen: |-
     [bonus-zielwerte-2026#1] (angegeben)
+    (gültig ab 2026-01-01)
     Bonus-Zielwerte 2026
     Bonus-Zielwerte 2026 > Zielbonus nach Stufe
     
@@ -1566,24 +1717,28 @@
     | Teamleitung | 15 % |
     
     [bonusregelung#2] (angegeben)
+    (gültig ab 2026-01-01)
     Bonusregelung
     Bonusregelung > Auszahlung
     
     Der Bonus wird mit dem Märzgehalt des Folgejahres ausgezahlt. Die Höhe der Zielboni je Stufe legt HR jährlich fest.
     
     [bonusregelung#1]
+    (gültig ab 2026-01-01)
     Bonusregelung
     Bonusregelung > Zielvereinbarung
     
     Zu Jahresbeginn vereinbaren Mitarbeiter und Teamleitung drei bis fünf Ziele. Der Bonus richtet sich zur Hälfte nach dem Firmenergebnis und zur Hälfte nach den persönlichen Zielen.
     
     [bonus-zielwerte-2026#2]
+    (gültig ab 2026-01-01)
     Bonus-Zielwerte 2026
     Bonus-Zielwerte 2026 > Firmenergebnis
     
     Der Unternehmensanteil wird voll ausgezahlt, wenn das Betriebsergebnis 2026 mindestens 1,2 Mio. € erreicht.
     
     [gehaltsbaender#1]
+    (gültig ab 2025-04-01)
     Gehaltsbänder Entwicklung
     Gehaltsbänder Entwicklung > Bänder
     
@@ -1592,8 +1747,8 @@
     | Junior-Entwickler | 48.000 € bis 56.000 € |
     | Entwickler | 56.000 € bis 65.000 € |
     | Senior-Entwickler | 65.000 € bis 78.000 € |
-  korrekt:
-  treu:
+  korrekt: true
+  treu: true
   notiz: ""
 
 - lauf: "2026-12-19T20:25:27.3056769+01:00"
@@ -1605,6 +1760,7 @@
     Gelöschte Dateien in Nextcloud werden standardmäßig mindestens 30 Tage lang behalten. Danach können sie je nach Konfiguration und Speicherbedarf dauerhaft gelöscht werden. Die genaue Dauer kann von der Administratoren-Konfiguration abhängen, wobei es sowohl Mindest- als auch Höchsthaltefristen geben kann.
   quellen: |-
     [nextcloud-files-deleted-file-management#0] (angegeben)
+    (gültig ab 2026-12-18)
     Deleted files
     Deleted files
     
@@ -1631,6 +1787,7 @@
     already exists, Nextcloud gives the restored item a unique name.
     
     [nextcloud-files-deleted-file-management#7] (angegeben)
+    (gültig ab 2026-12-18)
     Deleted files
     Deleted files > How the Deleted Files app manages storage space > Retention and permanent deletion
     
@@ -1655,6 +1812,7 @@
     [Deleted Files section of the Administrator Manual](https://docs.nextcloud.com/server/latest/admin_manual/configuration_files/trashbin_configuration.html).
     
     [nextcloud-files-version-control#0]
+    (gültig ab 2026-12-18)
     Versionskontrolle
     Versionskontrolle
     
@@ -1684,17 +1842,18 @@
     Die Versionierungs-App verwendet niemals mehr als 50% des derzeit verfügbaren freien Speicherplatzes des Benutzers. Wenn die gespeicherten Versionen dieses Limit überschreiten, löscht Nextcloud die ältesten Versionen, bis das Speicherplatzlimit wieder erreicht wird.
     
     [nextcloud-files-encrypting-files#9]
+    (gültig ab 2026-12-18)
     Verwendung serverseitiger Verschlüsselung
     Verwendung serverseitiger Verschlüsselung > Verschlüsselte Dateien teilen > Wiederherstellungs-Passwort
     
     Wenn Ihre Nextcloud-Administration die Funktion „Rettungsschlüssel“ aktiviert hat, können Sie diese Funktion für Ihr Konto nutzen. Wenn Sie Passwort-Wiederherstellung aktivieren, kann die Administration Ihre Daten mit einem speziellen Passwort lesen. Durch diese Funktion kann die Administration Ihre Dateien wiederherstellen, falls Sie Ihr Nextcloud-Passwort verlieren. Falls der Rettungsschlüssel nicht aktiviert ist, gibt es keine Möglichkeit, Ihre Dateien wiederherzustellen, wenn Sie Ihr Anmelde-Passwort verlieren.
     
     [nextcloud-files-encrypting-files#7]
+    (gültig ab 2026-12-18)
     Verwendung serverseitiger Verschlüsselung
     Verwendung serverseitiger Verschlüsselung > Verschlüsselung verwenden > NOTE
     
     Sie dürfen Ihr Nextcloud-Passwort niemals verlieren, da Sie dadurch den Zugriff auf Ihre Daten verlieren werden. Allerdings gibt es eine optionale Wiederherstellungsmöglichkeit, die Ihre Nextcloud-Administration aktivieren kann; Bitte sehen Sie diesbezüglich unter dem Abschnitt „Rettungsschlüssel-Passwort“ nach.
-  korrekt:
-  treu:
+  korrekt: true
+  treu: true
   notiz: ""
-

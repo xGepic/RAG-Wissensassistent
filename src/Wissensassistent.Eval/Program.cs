@@ -68,7 +68,8 @@ switch (befehl)
         var quelllauf = LaufDatei.Lade(Opt("lauf") ?? throw new ArgumentException("--lauf fehlt"));
         if (quelllauf.Konfiguration.JudgeModell is null) throw new InvalidOperationException("Der Lauf hat keinen Judge, es gibt nichts zu vergleichen");
         var chunkTexte = new Dictionary<string, string>();
-        await using (var cmd = db.CreateCommand("select id, text from chunk where id = any($1)"))
+        // Mit Datum wie im Prompt von Assistent und Judge, sonst sieht der Bewerter weniger als diese
+        await using (var cmd = db.CreateCommand("select id, '(gültig ab ' || to_char(gueltig_ab, 'YYYY-MM-DD') || E')\\n' || text from chunk where id = any($1)"))
         {
             cmd.Parameters.Add(new() { Value = quelllauf.Ergebnisse.SelectMany(e => e.Antwort?.AbgerufeneChunks ?? []).Select(c => c.ChunkId).Distinct().ToArray() });
             await using var r = await cmd.ExecuteReaderAsync();

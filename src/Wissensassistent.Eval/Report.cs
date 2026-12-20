@@ -98,11 +98,11 @@ public static class Report
             ("Korrektheit", h => h.Korrekt, u => u.Korrekt),
             ("Treue", h => h.Treu, u => u.Treu),
         };
-        Tabelle(sb, ["Kriterium", "bewertet", "Übereinstimmung", "Cohens κ"], kriterien.Select(k =>
-        {
-            var u = Judgevalidierung.Vergleiche(Judgevalidierung.Paare(alleLaeufe, handbewertungen, k.Mensch, k.Judge));
-            return new[] { k.Name, $"{u.Anzahl}", Prozent(u.Uebereinstimmung), Zahl(u.Kappa) };
-        }));
+        var vergleiche = kriterien.Select(k => (k.Name, U: Judgevalidierung.Vergleiche(Judgevalidierung.Paare(alleLaeufe, handbewertungen, k.Mensch, k.Judge)))).ToList();
+        Tabelle(sb, ["Kriterium", "bewertet", "Übereinstimmung", "Cohens κ"],
+            vergleiche.Select(v => new[] { v.Name, $"{v.U.Anzahl}", Prozent(v.U.Uebereinstimmung), Zahl(v.U.Kappa) }));
+        if (vergleiche.Any(v => v.U.Anzahl > 0 && v.U.Kappa is null))
+            sb.Append("κ „–“: Mensch und Judge vergeben bei diesem Kriterium durchgehend dasselbe Urteil. Dann ist κ nicht definiert; die Übereinstimmung ist die aussagekräftige Zahl.\n\n");
     }
 
     private static bool Fehlgeschlagen(Ergebnis e) => e.Antwort is { } a && e.Fragenart switch
