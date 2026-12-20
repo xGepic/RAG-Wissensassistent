@@ -4,15 +4,15 @@
 
 **Blocked by:** 03 (Vektor- und Hybridsuche), 09 (Testset Test-Split), 12 (Judge-Validierung)
 
-**Status:** teilweise (README-Gerüst steht, Läufe brauchen die GPU)
+**Status:** fertig bis auf die Judge-Übereinstimmung im Report, die nach der Handbewertung (Ticket 12) neu erzeugt wird
 
 - [x] Chat-Modell-Tags und Judge-Modell festgelegt und im Repo dokumentiert
 - [x] Speicherbedarf (Chat + Embedding gleichzeitig) geprüft und notiert
 - [x] Alle Experimente der Spec laufen auf Dev; die gewählte Konfiguration ist begründet
-- [ ] Erst danach Läufe auf dem Test-Split; nachvollziehbar, dass auf Test nicht getunt wurde
-- [ ] Alle Lauf-JSONs liegen im Repo, der Report ist daraus neu erzeugt
+- [x] Erst danach Läufe auf dem Test-Split; nachvollziehbar, dass auf Test nicht getunt wurde
+- [x] Alle Lauf-JSONs liegen im Repo, der Report ist daraus neu erzeugt
 - [x] Notiert, ob die Eval einen Reranker rechtfertigt (richtige Dokumente in Top 20, aber nicht in Top 5)
-- [ ] README verlinkt Report und ADRs, enthält den CC-BY-3.0-Quellenhinweis und den Start per Docker Compose
+- [x] README verlinkt Report und ADRs, enthält den CC-BY-3.0-Quellenhinweis und den Start per Docker Compose
 
 **Notiz:** Das README-Gerüst steht: Zweck, Messgrößen, Architektur mit ADR-Links, Schnellstart, Aufbau, Lizenzhinweis. Noch offen: Ergebnistabelle und Modellwahl nach den Läufen.
 
@@ -57,12 +57,16 @@ Alle Konfigurationen: Enthaltung bei verbotenen und unbeantwortbaren Fragen 100 
 | bm25 | – | qwen3.6:27b | 0,68 | 0,83 | 0,58 | 0,60 | 0,35 | 1,00 | 0 |
 | hybrid | bge-m3 | qwen3.6:27b | 0,85 | 0,95 | 0,85 | 0,70 | 0,15 | 1,00 | 0 |
 | vektor | qwen3-embedding:4b | qwen3.6:27b | 0,95 | 1,00 | 0,90 | 0,85 | 0,05 | 0,89 | 0 |
-| vektor | bge-m3 | mistral-small3.2:24b | – | – | – | – | – | – | – |
+| vektor | bge-m3 | mistral-small3.2:24b | 0,95 | 0,95 | 0,89 | 0,80 | 0,05 | 1,00 | 0 |
 
-Der mistral-Lauf brach ab: Ollama konnte den Judge nach dem Modellwechsel 30 Minuten lang nicht laden (`Load failed`, genug VRAM frei). Er wird nach der Test-Serie nachgeholt, nur zur Vollständigkeit.
+Der mistral-Lauf brach ab: Ollama konnte den Judge nach dem Modellwechsel 30 Minuten lang nicht laden (`Load failed`, genug VRAM frei). Nachgeholt nach der Test-Serie (Zeile oben), nur zur Vollständigkeit: Korrektheit 0,80 gegen 0,85 bei qwen3.6.
 
 **Wahl bestätigt, festgelegt vor jedem Test-Ergebnis: vektor + bge-m3 + qwen3.6:27b.**
 - bge-m3 und qwen3-embedding:4b sind bei Korrektheit gleich. qwen3-embedding:4b hat die etwas höhere MRR, beantwortete aber eine unbeantwortbare Frage (dev-036, öffentliches WLAN), statt sich zu enthalten. bge-m3 bleibt.
 - Das Chat-Modell stützt sich auf die erste Dev-Runde (qwen3.6 0,94 gegen mistral-small3.2 0,88). Der nachgeholte mistral-Lauf ändert die Wahl nicht mehr.
 - Neu fehlgeschlagen sind zwei handgeschriebene Überblicksfragen (dev-033 Homeoffice-Richtlinien, dev-037 IT-Sicherheit gegen Datenschutz). dev-006 (VPN) scheitert weiter am Retrieval.
 - Reranker weiterhin nicht gerechtfertigt: In der gewählten Konfiguration liegt kein richtiges Dokument in den Top 20, aber außerhalb der Top 5.
+
+**Test-Split (2026-12-20, 101 Fälle, alle fünf Konfigurationen ohne Abbruch):** Zahlen im [Report](../report.md) und im README. Alle Konfigurationen halten die harten Grenzen (0 Lecks, 100 % Enthaltung bei verbotenen Fragen). Die gewählte Konfiguration erreicht Recall@5 0,97 und Korrektheit 87,7 %. qwen3-embedding:4b liegt bei Recall@5 (0,99) knapp vorn, bei Korrektheit knapp dahinter (86 %); mistral-small3.2:24b ist bei Korrektheit gleichauf. Die Unterschiede zwischen den Vektor-Varianten betreffen ein bis zwei Fälle. Die Wahl bleibt wie vor dem Test festgelegt.
+- Schwachstelle: handgeschriebene Fragen. Retrieval vollständig, aber nur 2 von 6 beantwortbaren richtig; das Modell enthält sich bei test-006, test-091 und test-101.
+- Reranker auf Test ebenfalls nicht gerechtfertigt: Recall@5 0,97 gegen Recall@20 0,98.

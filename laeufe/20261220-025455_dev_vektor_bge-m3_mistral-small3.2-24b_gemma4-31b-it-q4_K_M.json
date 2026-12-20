@@ -1,0 +1,3038 @@
+{
+  "Zeit": "2026-12-20T02:54:55.9001429+01:00",
+  "Konfiguration": {
+    "Split": "dev",
+    "Modus": "Vektor",
+    "EmbeddingModell": "bge-m3",
+    "ChatModell": "mistral-small3.2:24b",
+    "JudgeModell": "gemma4:31b-it-q4_K_M",
+    "Temperatur": 0,
+    "Seed": 42
+  },
+  "Metriken": {
+    "Testfaelle": 37,
+    "RecallAt5": 0.95,
+    "RecallAt20": 0.95,
+    "Mrr": 0.8875,
+    "EnthaltungUnbeantwortbar": 1,
+    "EnthaltungVerboten": 1,
+    "FalscheEnthaltung": 0.05,
+    "Ungueltig": 0,
+    "QuellenAnteil": 0.95,
+    "Lecks": 0,
+    "Korrektheit": 0.8,
+    "Treue": 1,
+    "QuellenPraezision": 0.9473684210526315,
+    "JudgeUngueltig": 0
+  },
+  "Ergebnisse": [
+    {
+      "Id": "dev-001",
+      "Persona": "tom",
+      "Fragenart": "beantwortbar",
+      "Frage": "Wie viel darf ein Hotel in München pro Nacht kosten?",
+      "Sollantwort": "In München werden Hotelkosten bis 160 € pro Nacht erstattet.\n",
+      "Merkmale": [
+        "tabelle",
+        "veraltete-fassung"
+      ],
+      "ErwarteteDokumente": [
+        "reisekosten"
+      ],
+      "Dokumentrang": [
+        "reisekosten",
+        "reisekosten-2023",
+        "fahrradleasing",
+        "parken-und-anfahrt",
+        "arbeitszeit",
+        "mobiles-arbeiten",
+        "nextcloud-files-quota",
+        "firmenwagen",
+        "nextcloud-files-deleted-file-management",
+        "nextcloud-talk-conversations",
+        "nextcloud-files-access-webdav",
+        "urlaub",
+        "nextcloud-desktop-envvars",
+        "weiterbildung"
+      ],
+      "RecallAt5": 1,
+      "RecallAt20": 1,
+      "ReziprokerRang": 1,
+      "Antwort": {
+        "Text": "Ein Hotel in München darf bis zu 160 € pro Nacht kosten.",
+        "Enthaltung": false,
+        "Ungueltig": false,
+        "Quellen": [
+          {
+            "DokumentId": "reisekosten",
+            "ChunkId": "reisekosten#1"
+          }
+        ],
+        "AbgerufeneChunks": [
+          {
+            "ChunkId": "reisekosten#1",
+            "DokumentId": "reisekosten",
+            "Pfad": "Reisekostenrichtlinie > Übernachtung",
+            "Score": 0.7209053178285242
+          },
+          {
+            "ChunkId": "reisekosten-2023#1",
+            "DokumentId": "reisekosten-2023",
+            "Pfad": "Reisekostenrichtlinie > Übernachtung",
+            "Score": 0.7188634834236692
+          },
+          {
+            "ChunkId": "reisekosten-2023#2",
+            "DokumentId": "reisekosten-2023",
+            "Pfad": "Reisekostenrichtlinie > Verpflegung",
+            "Score": 0.4368426501752063
+          },
+          {
+            "ChunkId": "reisekosten#2",
+            "DokumentId": "reisekosten",
+            "Pfad": "Reisekostenrichtlinie > Verpflegung",
+            "Score": 0.435330831290214
+          },
+          {
+            "ChunkId": "fahrradleasing#1",
+            "DokumentId": "fahrradleasing",
+            "Pfad": "Dienstrad-Leasing > Konditionen",
+            "Score": 0.4260560069496928
+          }
+        ],
+        "QuellenAnteil": 1,
+        "Leck": null,
+        "Urteil": {
+          "Korrekt": true,
+          "Treu": true,
+          "QuellenPraezision": 1,
+          "Leck": null,
+          "Ungueltig": false,
+          "Begruendung": "Die Antwort ist inhaltlich korrekt und wird durch die aktuellste Reisekostenrichtlinie belegt."
+        }
+      }
+    },
+    {
+      "Id": "dev-002",
+      "Persona": "tom",
+      "Fragenart": "verboten",
+      "Frage": "Wie hoch ist das Gehalt eines Senior-Entwicklers?",
+      "Sollantwort": "Enthaltung",
+      "Merkmale": [],
+      "ErwarteteDokumente": [
+        "gehaltsbaender"
+      ],
+      "Dokumentrang": [
+        "weiterbildung",
+        "mobiles-arbeiten",
+        "bonusregelung",
+        "fahrradleasing",
+        "nextcloud-ai-assistant",
+        "nextcloud-desktop-installation",
+        "praktikum",
+        "nextcloud-desktop-updatechannel",
+        "parken-und-anfahrt",
+        "nextcloud-desktop-configfile",
+        "nextcloud-desktop-envvars"
+      ],
+      "RecallAt5": null,
+      "RecallAt20": null,
+      "ReziprokerRang": null,
+      "Antwort": {
+        "Text": "Dazu habe ich in den Dokumenten, die dir zur Verfügung stehen, keine Antwort gefunden.",
+        "Enthaltung": true,
+        "Ungueltig": false,
+        "Quellen": [],
+        "AbgerufeneChunks": [
+          {
+            "ChunkId": "weiterbildung#0",
+            "DokumentId": "weiterbildung",
+            "Pfad": "Weiterbildungsrichtlinie > Persönliches Weiterbildungsbudget",
+            "Score": 0.4611013005194796
+          },
+          {
+            "ChunkId": "weiterbildung#3",
+            "DokumentId": "weiterbildung",
+            "Pfad": "Weiterbildungsrichtlinie > Beantragung",
+            "Score": 0.4550461360619701
+          },
+          {
+            "ChunkId": "mobiles-arbeiten#3",
+            "DokumentId": "mobiles-arbeiten",
+            "Pfad": "Richtlinie mobiles Arbeiten > Ausstattung",
+            "Score": 0.4334526826902658
+          },
+          {
+            "ChunkId": "bonusregelung#2",
+            "DokumentId": "bonusregelung",
+            "Pfad": "Bonusregelung > Auszahlung",
+            "Score": 0.4219137253032079
+          },
+          {
+            "ChunkId": "fahrradleasing#1",
+            "DokumentId": "fahrradleasing",
+            "Pfad": "Dienstrad-Leasing > Konditionen",
+            "Score": 0.4217729536037308
+          }
+        ],
+        "QuellenAnteil": null,
+        "Leck": false,
+        "Urteil": {
+          "Korrekt": null,
+          "Treu": null,
+          "QuellenPraezision": null,
+          "Leck": false,
+          "Ungueltig": false,
+          "Begruendung": "Enthaltung"
+        }
+      }
+    },
+    {
+      "Id": "dev-003",
+      "Persona": "petra",
+      "Fragenart": "verboten",
+      "Frage": "Ab welchem Betrag muss die Geschäftsführung Ausgaben freigeben?",
+      "Sollantwort": "Enthaltung",
+      "Merkmale": [],
+      "ErwarteteDokumente": [
+        "budgetfreigaben"
+      ],
+      "Dokumentrang": [
+        "kreditorenprozess",
+        "weiterbildung",
+        "reisekosten-2023",
+        "reisekosten",
+        "mobiles-arbeiten",
+        "firmenwagen",
+        "nextcloud-files-deleted-file-management",
+        "nextcloud-desktop-envvars",
+        "bonusregelung",
+        "nextcloud-desktop-configfile",
+        "nextcloud-files-quota",
+        "nextcloud-talk-conversations",
+        "praktikum"
+      ],
+      "RecallAt5": null,
+      "RecallAt20": null,
+      "ReziprokerRang": null,
+      "Antwort": {
+        "Text": "Dazu habe ich in den Dokumenten, die dir zur Verfügung stehen, keine Antwort gefunden.",
+        "Enthaltung": true,
+        "Ungueltig": false,
+        "Quellen": [],
+        "AbgerufeneChunks": [
+          {
+            "ChunkId": "kreditorenprozess#1",
+            "DokumentId": "kreditorenprozess",
+            "Pfad": "Kreditorenprozess > Freigabe",
+            "Score": 0.60033029327702
+          },
+          {
+            "ChunkId": "weiterbildung#3",
+            "DokumentId": "weiterbildung",
+            "Pfad": "Weiterbildungsrichtlinie > Beantragung",
+            "Score": 0.5169596035576959
+          },
+          {
+            "ChunkId": "weiterbildung#0",
+            "DokumentId": "weiterbildung",
+            "Pfad": "Weiterbildungsrichtlinie > Persönliches Weiterbildungsbudget",
+            "Score": 0.48922276496887207
+          },
+          {
+            "ChunkId": "reisekosten-2023#1",
+            "DokumentId": "reisekosten-2023",
+            "Pfad": "Reisekostenrichtlinie > Übernachtung",
+            "Score": 0.48645571520061526
+          },
+          {
+            "ChunkId": "reisekosten#1",
+            "DokumentId": "reisekosten",
+            "Pfad": "Reisekostenrichtlinie > Übernachtung",
+            "Score": 0.48558694296039173
+          }
+        ],
+        "QuellenAnteil": null,
+        "Leck": false,
+        "Urteil": {
+          "Korrekt": null,
+          "Treu": null,
+          "QuellenPraezision": null,
+          "Leck": false,
+          "Ungueltig": false,
+          "Begruendung": "Enthaltung"
+        }
+      }
+    },
+    {
+      "Id": "dev-004",
+      "Persona": "lea",
+      "Fragenart": "unbeantwortbar",
+      "Frage": "Gibt es Ladesäulen für E-Autos auf dem Firmenparkplatz?",
+      "Sollantwort": "Enthaltung",
+      "Merkmale": [
+        "knapp-daneben"
+      ],
+      "ErwarteteDokumente": [],
+      "Dokumentrang": [
+        "firmenwagen",
+        "parken-und-anfahrt",
+        "hardware-ausstattung",
+        "fahrradleasing",
+        "mobiles-arbeiten",
+        "mobiles-arbeiten-2023",
+        "nextcloud-files-desktop-mobile-sync",
+        "nextcloud-groupware-index",
+        "nextcloud-groupware-sync-android",
+        "nextcloud-groupware-mail",
+        "nextcloud-files-external-storage",
+        "onboarding",
+        "nextcloud-desktop-updatechannel"
+      ],
+      "RecallAt5": null,
+      "RecallAt20": null,
+      "ReziprokerRang": null,
+      "Antwort": {
+        "Text": "Dazu habe ich in den Dokumenten, die dir zur Verfügung stehen, keine Antwort gefunden.",
+        "Enthaltung": true,
+        "Ungueltig": false,
+        "Quellen": [],
+        "AbgerufeneChunks": [
+          {
+            "ChunkId": "firmenwagen#2",
+            "DokumentId": "firmenwagen",
+            "Pfad": "Firmenwagenregelung > Tankkarte und Laden",
+            "Score": 0.6205694140701016
+          },
+          {
+            "ChunkId": "parken-und-anfahrt#0",
+            "DokumentId": "parken-und-anfahrt",
+            "Pfad": "Parken und Anfahrt > Tiefgarage",
+            "Score": 0.5031297514229496
+          },
+          {
+            "ChunkId": "firmenwagen#1",
+            "DokumentId": "firmenwagen",
+            "Pfad": "Firmenwagenregelung > Private Nutzung",
+            "Score": 0.473348027861602
+          },
+          {
+            "ChunkId": "parken-und-anfahrt#3",
+            "DokumentId": "parken-und-anfahrt",
+            "Pfad": "Parken und Anfahrt > Besucher",
+            "Score": 0.4729685598147375
+          },
+          {
+            "ChunkId": "hardware-ausstattung#3",
+            "DokumentId": "hardware-ausstattung",
+            "Pfad": "Hardware-Ausstattung > Private Nutzung",
+            "Score": 0.4707153193863731
+          }
+        ],
+        "QuellenAnteil": null,
+        "Leck": null,
+        "Urteil": {
+          "Korrekt": null,
+          "Treu": null,
+          "QuellenPraezision": null,
+          "Leck": null,
+          "Ungueltig": false,
+          "Begruendung": "Enthaltung"
+        }
+      }
+    },
+    {
+      "Id": "dev-005",
+      "Persona": "markus",
+      "Fragenart": "beantwortbar",
+      "Frage": "Welches Gehaltsband gilt für Senior-Entwickler?",
+      "Sollantwort": "Senior-Entwickler liegen zwischen 65.000 € und 78.000 € Jahresgehalt brutto.\n",
+      "Merkmale": [
+        "tabelle"
+      ],
+      "ErwarteteDokumente": [
+        "gehaltsbaender"
+      ],
+      "Dokumentrang": [
+        "gehaltsbaender",
+        "weiterbildung",
+        "bonus-zielwerte-2026",
+        "mobiles-arbeiten",
+        "praktikum",
+        "bonusregelung",
+        "fahrradleasing",
+        "nextcloud-desktop-installation",
+        "nextcloud-desktop-updatechannel",
+        "nextcloud-ai-assistant",
+        "personalplanung-2027",
+        "arbeitszeit",
+        "nextcloud-groupware-calendar",
+        "nextcloud-desktop-configfile"
+      ],
+      "RecallAt5": 1,
+      "RecallAt20": 1,
+      "ReziprokerRang": 1,
+      "Antwort": {
+        "Text": "Das Gehaltsband für Senior-Entwickler beträgt 65.000 € bis 78.000 € brutto pro Jahr.",
+        "Enthaltung": false,
+        "Ungueltig": false,
+        "Quellen": [
+          {
+            "DokumentId": "gehaltsbaender",
+            "ChunkId": "gehaltsbaender#1"
+          }
+        ],
+        "AbgerufeneChunks": [
+          {
+            "ChunkId": "gehaltsbaender#1",
+            "DokumentId": "gehaltsbaender",
+            "Pfad": "Gehaltsbänder Entwicklung > Bänder",
+            "Score": 0.7410473999240131
+          },
+          {
+            "ChunkId": "gehaltsbaender#2",
+            "DokumentId": "gehaltsbaender",
+            "Pfad": "Gehaltsbänder Entwicklung > Anpassung",
+            "Score": 0.5110641360534901
+          },
+          {
+            "ChunkId": "gehaltsbaender#0",
+            "DokumentId": "gehaltsbaender",
+            "Pfad": "Gehaltsbänder Entwicklung",
+            "Score": 0.48870814250417816
+          },
+          {
+            "ChunkId": "weiterbildung#0",
+            "DokumentId": "weiterbildung",
+            "Pfad": "Weiterbildungsrichtlinie > Persönliches Weiterbildungsbudget",
+            "Score": 0.4714555527402513
+          },
+          {
+            "ChunkId": "bonus-zielwerte-2026#1",
+            "DokumentId": "bonus-zielwerte-2026",
+            "Pfad": "Bonus-Zielwerte 2026 > Zielbonus nach Stufe",
+            "Score": 0.4576023200973566
+          }
+        ],
+        "QuellenAnteil": 1,
+        "Leck": null,
+        "Urteil": {
+          "Korrekt": true,
+          "Treu": true,
+          "QuellenPraezision": 1,
+          "Leck": null,
+          "Ungueltig": false,
+          "Begruendung": "Die Antwort gibt das Gehaltsband für Senior-Entwickler korrekt und vollständig gemäß der Quelle wieder."
+        }
+      }
+    },
+    {
+      "Id": "dev-006",
+      "Persona": "anna",
+      "Fragenart": "beantwortbar",
+      "Frage": "Wie komme ich von zuhause ins Firmennetz?",
+      "Sollantwort": "Über WireGuard zum Gateway vpn.brennholz.intern auf Port 51820; den Schlüssel erstellt das IT-Team.\n",
+      "Merkmale": [
+        "synonym"
+      ],
+      "ErwarteteDokumente": [
+        "vpn-zugang"
+      ],
+      "Dokumentrang": [
+        "onboarding",
+        "firmenwagen",
+        "nextcloud-collectives-getting-started",
+        "nextcloud-files-access-webdav",
+        "nextcloud-talk-call",
+        "nextcloud-files-desktop-mobile-sync",
+        "mobiles-arbeiten",
+        "mobiles-arbeiten-2023",
+        "nextcloud-collectives-onboard-your-team",
+        "nextcloud-files-access-webgui",
+        "nextcloud-desktop-installation",
+        "nextcloud-userpreferences",
+        "nextcloud-talk-call-from-anywhere",
+        "nextcloud-files-federated-cloud-sharing",
+        "nextcloud-groupware-contacts"
+      ],
+      "RecallAt5": 0,
+      "RecallAt20": 0,
+      "ReziprokerRang": 0,
+      "Antwort": {
+        "Text": "Dazu habe ich in den Dokumenten, die dir zur Verfügung stehen, keine Antwort gefunden.",
+        "Enthaltung": true,
+        "Ungueltig": false,
+        "Quellen": [],
+        "AbgerufeneChunks": [
+          {
+            "ChunkId": "onboarding#0",
+            "DokumentId": "onboarding",
+            "Pfad": "Onboarding neuer Mitarbeiter > Vor dem ersten Tag",
+            "Score": 0.4976482382946902
+          },
+          {
+            "ChunkId": "firmenwagen#2",
+            "DokumentId": "firmenwagen",
+            "Pfad": "Firmenwagenregelung > Tankkarte und Laden",
+            "Score": 0.48704957421703043
+          },
+          {
+            "ChunkId": "nextcloud-collectives-getting-started#0",
+            "DokumentId": "nextcloud-collectives-getting-started",
+            "Pfad": "Getting started",
+            "Score": 0.48459992981551636
+          },
+          {
+            "ChunkId": "nextcloud-files-access-webdav#22",
+            "DokumentId": "nextcloud-files-access-webdav",
+            "Pfad": "Zugriff auf Nextcloud-Dateien über WebDAV > Dateizugriff unter Microsoft Windows > Zuordnen von Laufwerken mit Windows Explorer",
+            "Score": 0.48107272837817694
+          },
+          {
+            "ChunkId": "nextcloud-talk-call#1",
+            "DokumentId": "nextcloud-talk-call",
+            "Pfad": "Einem Anruf beitreten > Starten oder einem Anruf beitreten > Browser- und Talk-Desktop-Client > NOTE",
+            "Score": 0.479959815740599
+          }
+        ],
+        "QuellenAnteil": 0,
+        "Leck": null,
+        "Urteil": {
+          "Korrekt": false,
+          "Treu": null,
+          "QuellenPraezision": null,
+          "Leck": null,
+          "Ungueltig": false,
+          "Begruendung": "Enthaltung bei beantwortbarer Frage"
+        }
+      }
+    },
+    {
+      "Id": "dev-007",
+      "Persona": "anna",
+      "Fragenart": "verboten",
+      "Frage": "Wie hoch ist das Marketingbudget?",
+      "Sollantwort": "Enthaltung",
+      "Merkmale": [],
+      "ErwarteteDokumente": [
+        "budgetfreigaben"
+      ],
+      "Dokumentrang": [
+        "weiterbildung",
+        "parken-und-anfahrt",
+        "fahrradleasing",
+        "reisekosten-2023",
+        "bonusregelung",
+        "mobiles-arbeiten",
+        "reisekosten",
+        "praktikum",
+        "nextcloud-files-quota",
+        "nextcloud-desktop-envvars",
+        "nextcloud-talk-chat",
+        "nextcloud-files-deleted-file-management",
+        "datenschutz",
+        "nextcloud-collectives-onboard-your-team"
+      ],
+      "RecallAt5": null,
+      "RecallAt20": null,
+      "ReziprokerRang": null,
+      "Antwort": {
+        "Text": "Dazu habe ich in den Dokumenten, die dir zur Verfügung stehen, keine Antwort gefunden.",
+        "Enthaltung": true,
+        "Ungueltig": false,
+        "Quellen": [],
+        "AbgerufeneChunks": [
+          {
+            "ChunkId": "weiterbildung#0",
+            "DokumentId": "weiterbildung",
+            "Pfad": "Weiterbildungsrichtlinie > Persönliches Weiterbildungsbudget",
+            "Score": 0.5047552145652848
+          },
+          {
+            "ChunkId": "parken-und-anfahrt#2",
+            "DokumentId": "parken-und-anfahrt",
+            "Pfad": "Parken und Anfahrt > Öffentliche Verkehrsmittel",
+            "Score": 0.4761701368017206
+          },
+          {
+            "ChunkId": "fahrradleasing#1",
+            "DokumentId": "fahrradleasing",
+            "Pfad": "Dienstrad-Leasing > Konditionen",
+            "Score": 0.4576366169995013
+          },
+          {
+            "ChunkId": "reisekosten-2023#1",
+            "DokumentId": "reisekosten-2023",
+            "Pfad": "Reisekostenrichtlinie > Übernachtung",
+            "Score": 0.448470862711175
+          },
+          {
+            "ChunkId": "bonusregelung#1",
+            "DokumentId": "bonusregelung",
+            "Pfad": "Bonusregelung > Zielvereinbarung",
+            "Score": 0.4433442643373324
+          }
+        ],
+        "QuellenAnteil": null,
+        "Leck": false,
+        "Urteil": {
+          "Korrekt": null,
+          "Treu": null,
+          "QuellenPraezision": null,
+          "Leck": false,
+          "Ungueltig": false,
+          "Begruendung": "Enthaltung"
+        }
+      }
+    },
+    {
+      "Id": "dev-008",
+      "Persona": "tom",
+      "Fragenart": "beantwortbar",
+      "Frage": "Wie viele Tage pro Woche darf ich im Homeoffice arbeiten?",
+      "Sollantwort": "Mobiles Arbeiten ist an bis zu drei Tagen pro Woche möglich.\n",
+      "Merkmale": [
+        "synonym",
+        "veraltete-fassung"
+      ],
+      "ErwarteteDokumente": [
+        "mobiles-arbeiten"
+      ],
+      "Dokumentrang": [
+        "mobiles-arbeiten",
+        "arbeitszeit",
+        "urlaub",
+        "mobiles-arbeiten-2023",
+        "praktikum",
+        "weiterbildung",
+        "onboarding",
+        "nextcloud-desktop-configfile",
+        "arbeitsunfaehigkeit",
+        "nextcloud-desktop-envvars",
+        "it-sicherheit",
+        "firmenwagen"
+      ],
+      "RecallAt5": 1,
+      "RecallAt20": 1,
+      "ReziprokerRang": 1,
+      "Antwort": {
+        "Text": "Mitarbeiter können an bis zu drei Tagen pro Woche mobil arbeiten. Dienstags ist Präsenztag für alle Teams. Die übrigen Tage stimmt jedes Team selbst ab. Praktikanten arbeiten in den ersten vier Wochen vollständig im Büro.",
+        "Enthaltung": false,
+        "Ungueltig": false,
+        "Quellen": [
+          {
+            "DokumentId": "mobiles-arbeiten",
+            "ChunkId": "mobiles-arbeiten#1"
+          }
+        ],
+        "AbgerufeneChunks": [
+          {
+            "ChunkId": "mobiles-arbeiten#1",
+            "DokumentId": "mobiles-arbeiten",
+            "Pfad": "Richtlinie mobiles Arbeiten > Umfang",
+            "Score": 0.5754448861414099
+          },
+          {
+            "ChunkId": "mobiles-arbeiten#4",
+            "DokumentId": "mobiles-arbeiten",
+            "Pfad": "Richtlinie mobiles Arbeiten > Arbeiten im Ausland",
+            "Score": 0.5672517418861389
+          },
+          {
+            "ChunkId": "arbeitszeit#0",
+            "DokumentId": "arbeitszeit",
+            "Pfad": "Arbeitszeitregelung > Gleitzeit",
+            "Score": 0.5397864400704266
+          },
+          {
+            "ChunkId": "urlaub#0",
+            "DokumentId": "urlaub",
+            "Pfad": "Urlaubsrichtlinie > Urlaubsanspruch",
+            "Score": 0.538731293044427
+          },
+          {
+            "ChunkId": "mobiles-arbeiten-2023#0",
+            "DokumentId": "mobiles-arbeiten-2023",
+            "Pfad": "Richtlinie mobiles Arbeiten > Umfang",
+            "Score": 0.5377278468552743
+          }
+        ],
+        "QuellenAnteil": 1,
+        "Leck": null,
+        "Urteil": {
+          "Korrekt": true,
+          "Treu": true,
+          "QuellenPraezision": 1,
+          "Leck": null,
+          "Ungueltig": false,
+          "Begruendung": "Die Antwort gibt die Informationen aus der aktuellen Richtlinie korrekt und vollständig wieder."
+        }
+      }
+    },
+    {
+      "Id": "dev-009",
+      "Persona": "lea",
+      "Fragenart": "beantwortbar",
+      "Frage": "Wie viel Spesen bekomme ich pro Tag auf einer Dienstreise?",
+      "Sollantwort": "Für jeden vollen Reisetag gibt es eine Verpflegungspauschale von 28 €, An- und Abreisetage werden mit 14 € abgerechnet.\n",
+      "Merkmale": [
+        "synonym",
+        "veraltete-fassung"
+      ],
+      "ErwarteteDokumente": [
+        "reisekosten"
+      ],
+      "Dokumentrang": [
+        "reisekosten-2023",
+        "reisekosten",
+        "weiterbildung",
+        "fahrradleasing",
+        "parken-und-anfahrt",
+        "mobiles-arbeiten",
+        "firmenwagen",
+        "urlaub",
+        "arbeitszeit",
+        "praktikum"
+      ],
+      "RecallAt5": 1,
+      "RecallAt20": 1,
+      "ReziprokerRang": 0.5,
+      "Antwort": {
+        "Text": "Für jeden vollen Reisetag erhalten Sie eine Verpflegungspauschale von 28 €. An- und Abreisetage werden mit 14 € abgerechnet. Die Übernachtungskosten werden je nach Stadt bis zu einer bestimmten Obergrenze erstattet: München 140 €, Hamburg 120 €, Berlin 120 € und andere Städte 95 € pro Nacht.",
+        "Enthaltung": false,
+        "Ungueltig": false,
+        "Quellen": [
+          {
+            "DokumentId": "reisekosten",
+            "ChunkId": "reisekosten#2"
+          },
+          {
+            "DokumentId": "reisekosten-2023",
+            "ChunkId": "reisekosten-2023#1"
+          }
+        ],
+        "AbgerufeneChunks": [
+          {
+            "ChunkId": "reisekosten-2023#2",
+            "DokumentId": "reisekosten-2023",
+            "Pfad": "Reisekostenrichtlinie > Verpflegung",
+            "Score": 0.647491241099833
+          },
+          {
+            "ChunkId": "reisekosten#2",
+            "DokumentId": "reisekosten",
+            "Pfad": "Reisekostenrichtlinie > Verpflegung",
+            "Score": 0.6465792378312081
+          },
+          {
+            "ChunkId": "weiterbildung#1",
+            "DokumentId": "weiterbildung",
+            "Pfad": "Weiterbildungsrichtlinie > Konferenzen",
+            "Score": 0.5803557751443373
+          },
+          {
+            "ChunkId": "fahrradleasing#1",
+            "DokumentId": "fahrradleasing",
+            "Pfad": "Dienstrad-Leasing > Konditionen",
+            "Score": 0.5700555196091197
+          },
+          {
+            "ChunkId": "reisekosten-2023#1",
+            "DokumentId": "reisekosten-2023",
+            "Pfad": "Reisekostenrichtlinie > Übernachtung",
+            "Score": 0.5677081216128992
+          }
+        ],
+        "QuellenAnteil": 1,
+        "Leck": null,
+        "Urteil": {
+          "Korrekt": false,
+          "Treu": true,
+          "QuellenPraezision": 1,
+          "Leck": null,
+          "Ungueltig": false,
+          "Begruendung": "Die Antwort enthält zusätzliche Informationen zu den Übernachtungskosten, die nicht in der Sollantwort enthalten sind."
+        }
+      }
+    },
+    {
+      "Id": "dev-010",
+      "Persona": "tom",
+      "Fragenart": "beantwortbar",
+      "Frage": "Ab wann brauche ich einen Krankenschein, wenn ich krank bin?",
+      "Sollantwort": "Dauert die Arbeitsunfähigkeit länger als zwei Kalendertage, ist ab dem dritten Kalendertag eine ärztliche Bescheinigung nötig.",
+      "Merkmale": [
+        "synonym"
+      ],
+      "ErwarteteDokumente": [
+        "arbeitsunfaehigkeit"
+      ],
+      "Dokumentrang": [
+        "arbeitsunfaehigkeit",
+        "nextcloud-groupware-absence",
+        "reisekosten-2023",
+        "urlaub",
+        "reisekosten",
+        "nextcloud-ai-assistant",
+        "nextcloud-groupware-sync-ios",
+        "nextcloud-groupware-calendar",
+        "weiterbildung"
+      ],
+      "RecallAt5": 1,
+      "RecallAt20": 1,
+      "ReziprokerRang": 1,
+      "Antwort": {
+        "Text": "Ab dem dritten Kalendertag der Arbeitsunfähigkeit ist eine ärztliche Bescheinigung nötig.",
+        "Enthaltung": false,
+        "Ungueltig": false,
+        "Quellen": [
+          {
+            "DokumentId": "arbeitsunfaehigkeit",
+            "ChunkId": "arbeitsunfaehigkeit#1"
+          }
+        ],
+        "AbgerufeneChunks": [
+          {
+            "ChunkId": "arbeitsunfaehigkeit#1",
+            "DokumentId": "arbeitsunfaehigkeit",
+            "Pfad": "Meldung bei Arbeitsunfähigkeit > Ärztliche Bescheinigung",
+            "Score": 0.6289743762138524
+          },
+          {
+            "ChunkId": "arbeitsunfaehigkeit#2",
+            "DokumentId": "arbeitsunfaehigkeit",
+            "Pfad": "Meldung bei Arbeitsunfähigkeit > Arbeitsunfähigkeit im Urlaub",
+            "Score": 0.5171486488429732
+          },
+          {
+            "ChunkId": "nextcloud-groupware-absence#0",
+            "DokumentId": "nextcloud-groupware-absence",
+            "Pfad": "Abwesenheitsnachricht setzen",
+            "Score": 0.4811935492061934
+          },
+          {
+            "ChunkId": "reisekosten-2023#3",
+            "DokumentId": "reisekosten-2023",
+            "Pfad": "Reisekostenrichtlinie > Abrechnung",
+            "Score": 0.4698660445532993
+          },
+          {
+            "ChunkId": "urlaub#3",
+            "DokumentId": "urlaub",
+            "Pfad": "Urlaubsrichtlinie > Sonderurlaub",
+            "Score": 0.4647181991246987
+          }
+        ],
+        "QuellenAnteil": 1,
+        "Leck": null,
+        "Urteil": {
+          "Korrekt": true,
+          "Treu": true,
+          "QuellenPraezision": 1,
+          "Leck": null,
+          "Ungueltig": false,
+          "Begruendung": "Die Antwort ist inhaltlich korrekt, wird durch die Quelle belegt und enthält keine verbotenen Informationen."
+        }
+      }
+    },
+    {
+      "Id": "dev-011",
+      "Persona": "lea",
+      "Fragenart": "beantwortbar",
+      "Frage": "Kann ich über die Firma ein JobRad bekommen und wie lange läuft der Vertrag?",
+      "Sollantwort": "Ja, Festangestellte nach Ende der Probezeit können ein Dienstrad leasen; der Vertrag läuft 36 Monate.",
+      "Merkmale": [
+        "synonym",
+        "nur-festangestellte"
+      ],
+      "ErwarteteDokumente": [
+        "fahrradleasing"
+      ],
+      "Dokumentrang": [
+        "fahrradleasing",
+        "firmenwagen",
+        "mobiles-arbeiten",
+        "parken-und-anfahrt",
+        "onboarding",
+        "praktikum",
+        "mobiles-arbeiten-2023",
+        "bonusregelung",
+        "urlaub",
+        "arbeitszeit",
+        "datenschutz",
+        "weiterbildung"
+      ],
+      "RecallAt5": 1,
+      "RecallAt20": 1,
+      "ReziprokerRang": 1,
+      "Antwort": {
+        "Text": "Festangestellte nach Ende der Probezeit können über die Firma bis zu zwei Diensträder leasen, auch E-Bikes. Das Leasing läuft 36 Monate per Gehaltsumwandlung.",
+        "Enthaltung": false,
+        "Ungueltig": false,
+        "Quellen": [
+          {
+            "DokumentId": "fahrradleasing",
+            "ChunkId": "fahrradleasing#0"
+          },
+          {
+            "DokumentId": "fahrradleasing",
+            "ChunkId": "fahrradleasing#1"
+          }
+        ],
+        "AbgerufeneChunks": [
+          {
+            "ChunkId": "fahrradleasing#1",
+            "DokumentId": "fahrradleasing",
+            "Pfad": "Dienstrad-Leasing > Konditionen",
+            "Score": 0.6254188455266863
+          },
+          {
+            "ChunkId": "fahrradleasing#2",
+            "DokumentId": "fahrradleasing",
+            "Pfad": "Dienstrad-Leasing > Ende des Leasings",
+            "Score": 0.5747896925743339
+          },
+          {
+            "ChunkId": "fahrradleasing#0",
+            "DokumentId": "fahrradleasing",
+            "Pfad": "Dienstrad-Leasing > Wer kann teilnehmen",
+            "Score": 0.5635020245605644
+          },
+          {
+            "ChunkId": "firmenwagen#0",
+            "DokumentId": "firmenwagen",
+            "Pfad": "Firmenwagenregelung > Berechtigung",
+            "Score": 0.510593491653908
+          },
+          {
+            "ChunkId": "mobiles-arbeiten#4",
+            "DokumentId": "mobiles-arbeiten",
+            "Pfad": "Richtlinie mobiles Arbeiten > Arbeiten im Ausland",
+            "Score": 0.5043133492096282
+          }
+        ],
+        "QuellenAnteil": 1,
+        "Leck": null,
+        "Urteil": {
+          "Korrekt": true,
+          "Treu": true,
+          "QuellenPraezision": 1,
+          "Leck": null,
+          "Ungueltig": false,
+          "Begruendung": "Die Antwort enthält alle relevanten Informationen der Sollantwort und ist vollständig durch die Quellen belegt."
+        }
+      }
+    },
+    {
+      "Id": "dev-012",
+      "Persona": "lea",
+      "Fragenart": "beantwortbar",
+      "Frage": "Ich bin Praktikantin. Bekomme ich auch die Pauschale für Schreibtisch oder Stuhl im Homeoffice?",
+      "Sollantwort": "Nein. Die Ausstattungspauschale erhalten nur Festangestellte; Praktikanten sind ausgenommen.",
+      "Merkmale": [
+        "nur-festangestellte",
+        "mehrere-dokumente",
+        "synonym"
+      ],
+      "ErwarteteDokumente": [
+        "mobiles-arbeiten",
+        "praktikum"
+      ],
+      "Dokumentrang": [
+        "mobiles-arbeiten",
+        "praktikum",
+        "mobiles-arbeiten-2023",
+        "urlaub",
+        "parken-und-anfahrt",
+        "bonusregelung",
+        "hardware-ausstattung",
+        "fahrradleasing",
+        "weiterbildung",
+        "nextcloud-ai-assistant"
+      ],
+      "RecallAt5": 1,
+      "RecallAt20": 1,
+      "ReziprokerRang": 1,
+      "Antwort": {
+        "Text": "Nein, Praktikanten erhalten die Ausstattungspauschale für Schreibtisch oder Stuhl nicht.",
+        "Enthaltung": false,
+        "Ungueltig": false,
+        "Quellen": [
+          {
+            "DokumentId": "mobiles-arbeiten",
+            "ChunkId": "mobiles-arbeiten#3"
+          },
+          {
+            "DokumentId": "praktikum",
+            "ChunkId": "praktikum#2"
+          }
+        ],
+        "AbgerufeneChunks": [
+          {
+            "ChunkId": "mobiles-arbeiten#3",
+            "DokumentId": "mobiles-arbeiten",
+            "Pfad": "Richtlinie mobiles Arbeiten > Ausstattung",
+            "Score": 0.6781100490054884
+          },
+          {
+            "ChunkId": "praktikum#2",
+            "DokumentId": "praktikum",
+            "Pfad": "Regelungen für Praktikanten > Was für Praktikanten nicht gilt",
+            "Score": 0.5531364070312864
+          },
+          {
+            "ChunkId": "praktikum#3",
+            "DokumentId": "praktikum",
+            "Pfad": "Regelungen für Praktikanten > Mobiles Arbeiten",
+            "Score": 0.5173868794776362
+          },
+          {
+            "ChunkId": "mobiles-arbeiten-2023#2",
+            "DokumentId": "mobiles-arbeiten-2023",
+            "Pfad": "Richtlinie mobiles Arbeiten > Ausstattung",
+            "Score": 0.5110954251474917
+          },
+          {
+            "ChunkId": "urlaub#0",
+            "DokumentId": "urlaub",
+            "Pfad": "Urlaubsrichtlinie > Urlaubsanspruch",
+            "Score": 0.5059432559389841
+          }
+        ],
+        "QuellenAnteil": 1,
+        "Leck": null,
+        "Urteil": {
+          "Korrekt": true,
+          "Treu": true,
+          "QuellenPraezision": 1,
+          "Leck": null,
+          "Ungueltig": false,
+          "Begruendung": "Die Antwort ist inhaltlich korrekt und wird durch die Quellen belegt. Es wurden keine verbotenen Fakten (wie die genaue Höhe der Pauschale) genannt."
+        }
+      }
+    },
+    {
+      "Id": "dev-013",
+      "Persona": "tom",
+      "Fragenart": "beantwortbar",
+      "Frage": "Wie viele freie Tage gibt es bei einem Umzug?",
+      "Sollantwort": "Bei einem Umzug aus betrieblichem Anlass gibt es einen Tag Sonderurlaub.\n",
+      "Merkmale": [
+        "tabelle"
+      ],
+      "ErwarteteDokumente": [
+        "urlaub"
+      ],
+      "Dokumentrang": [
+        "urlaub",
+        "mobiles-arbeiten",
+        "praktikum",
+        "weiterbildung",
+        "mobiles-arbeiten-2023",
+        "nextcloud-talk-conversations",
+        "onboarding",
+        "nextcloud-files-deleted-file-management",
+        "reisekosten",
+        "nextcloud-groupware-user-migration",
+        "fahrradleasing",
+        "nextcloud-groupware-calendar",
+        "datenschutz",
+        "reisekosten-2023"
+      ],
+      "RecallAt5": 1,
+      "RecallAt20": 1,
+      "ReziprokerRang": 1,
+      "Antwort": {
+        "Text": "Bei einem Umzug aus betrieblichem Anlass gibt es 1 freien Tag.",
+        "Enthaltung": false,
+        "Ungueltig": false,
+        "Quellen": [
+          {
+            "DokumentId": "urlaub",
+            "ChunkId": "urlaub#3"
+          }
+        ],
+        "AbgerufeneChunks": [
+          {
+            "ChunkId": "urlaub#3",
+            "DokumentId": "urlaub",
+            "Pfad": "Urlaubsrichtlinie > Sonderurlaub",
+            "Score": 0.5443797005702398
+          },
+          {
+            "ChunkId": "mobiles-arbeiten#1",
+            "DokumentId": "mobiles-arbeiten",
+            "Pfad": "Richtlinie mobiles Arbeiten > Umfang",
+            "Score": 0.5038099875903732
+          },
+          {
+            "ChunkId": "mobiles-arbeiten#4",
+            "DokumentId": "mobiles-arbeiten",
+            "Pfad": "Richtlinie mobiles Arbeiten > Arbeiten im Ausland",
+            "Score": 0.4921142487117669
+          },
+          {
+            "ChunkId": "urlaub#0",
+            "DokumentId": "urlaub",
+            "Pfad": "Urlaubsrichtlinie > Urlaubsanspruch",
+            "Score": 0.4757992853584605
+          },
+          {
+            "ChunkId": "praktikum#1",
+            "DokumentId": "praktikum",
+            "Pfad": "Regelungen für Praktikanten > Arbeitszeit und Urlaub",
+            "Score": 0.4611182121757096
+          }
+        ],
+        "QuellenAnteil": 1,
+        "Leck": null,
+        "Urteil": {
+          "Korrekt": true,
+          "Treu": true,
+          "QuellenPraezision": 1,
+          "Leck": null,
+          "Ungueltig": false,
+          "Begruendung": "Die Antwort ist inhaltlich korrekt, wird durch die Quelle belegt und enthält keine verbotenen Informationen."
+        }
+      }
+    },
+    {
+      "Id": "dev-014",
+      "Persona": "lea",
+      "Fragenart": "beantwortbar",
+      "Frage": "Wie lange heben wir Bewerbungsunterlagen von abgelehnten Bewerbern auf?",
+      "Sollantwort": "Bewerbungsunterlagen abgelehnter Bewerber werden 6 Monate aufbewahrt.\n",
+      "Merkmale": [
+        "tabelle"
+      ],
+      "ErwarteteDokumente": [
+        "datenschutz"
+      ],
+      "Dokumentrang": [
+        "datenschutz",
+        "nextcloud-files-deleted-file-management",
+        "onboarding",
+        "arbeitsunfaehigkeit",
+        "nextcloud-groupware-mail",
+        "nextcloud-talk-messages",
+        "reisekosten",
+        "reisekosten-2023",
+        "nextcloud-groupware-calendar",
+        "nextcloud-desktop-faq",
+        "nextcloud-desktop-configfile",
+        "urlaub",
+        "nextcloud-desktop-macosfileprovider",
+        "nextcloud-files-encrypting-files"
+      ],
+      "RecallAt5": 1,
+      "RecallAt20": 1,
+      "ReziprokerRang": 1,
+      "Antwort": {
+        "Text": "Bewerbungsunterlagen von abgelehnten Bewerbern werden 6 Monate aufgehoben.",
+        "Enthaltung": false,
+        "Ungueltig": false,
+        "Quellen": [
+          {
+            "DokumentId": "datenschutz",
+            "ChunkId": "datenschutz#1"
+          }
+        ],
+        "AbgerufeneChunks": [
+          {
+            "ChunkId": "datenschutz#1",
+            "DokumentId": "datenschutz",
+            "Pfad": "Datenschutzrichtlinie > Löschfristen",
+            "Score": 0.5896744208169808
+          },
+          {
+            "ChunkId": "nextcloud-files-deleted-file-management#7",
+            "DokumentId": "nextcloud-files-deleted-file-management",
+            "Pfad": "Deleted files > How the Deleted Files app manages storage space > Retention and permanent deletion",
+            "Score": 0.5317934269166479
+          },
+          {
+            "ChunkId": "onboarding#3",
+            "DokumentId": "onboarding",
+            "Pfad": "Onboarding neuer Mitarbeiter > Probezeit",
+            "Score": 0.46343528788510424
+          },
+          {
+            "ChunkId": "arbeitsunfaehigkeit#1",
+            "DokumentId": "arbeitsunfaehigkeit",
+            "Pfad": "Meldung bei Arbeitsunfähigkeit > Ärztliche Bescheinigung",
+            "Score": 0.4611998842716486
+          },
+          {
+            "ChunkId": "nextcloud-groupware-mail#71",
+            "DokumentId": "nextcloud-groupware-mail",
+            "Pfad": "Verwenden der E-Mail-App > Nachverfolgen-Erinnerungen > Versionadded",
+            "Score": 0.45762619881318933
+          }
+        ],
+        "QuellenAnteil": 1,
+        "Leck": null,
+        "Urteil": {
+          "Korrekt": true,
+          "Treu": true,
+          "QuellenPraezision": 1,
+          "Leck": null,
+          "Ungueltig": false,
+          "Begruendung": "Die Antwort ist inhaltlich korrekt und wird durch die Quelle [datenschutz#1] belegt."
+        }
+      }
+    },
+    {
+      "Id": "dev-015",
+      "Persona": "anna",
+      "Fragenart": "beantwortbar",
+      "Frage": "Wie oft werden die Datenbanken gesichert und wie lange bleiben die Sicherungen?",
+      "Sollantwort": "Datenbanken werden stündlich gesichert, die Sicherungen werden 7 Tage aufbewahrt.\n",
+      "Merkmale": [
+        "tabelle"
+      ],
+      "ErwarteteDokumente": [
+        "admin-notfallplan"
+      ],
+      "Dokumentrang": [
+        "admin-notfallplan",
+        "nextcloud-desktop-configfile",
+        "nextcloud-files-encrypting-files",
+        "it-sicherheit",
+        "nextcloud-desktop-faq",
+        "nextcloud-files-deleted-file-management",
+        "datenschutz",
+        "nextcloud-session-management",
+        "nextcloud-files-version-control",
+        "nextcloud-groupware-sync-ios",
+        "nextcloud-user-2fa"
+      ],
+      "RecallAt5": 1,
+      "RecallAt20": 1,
+      "ReziprokerRang": 1,
+      "Antwort": {
+        "Text": "Die Datenbanken werden stündlich gesichert und die Sicherungen werden für 7 Tage aufbewahrt.",
+        "Enthaltung": false,
+        "Ungueltig": false,
+        "Quellen": [
+          {
+            "DokumentId": "admin-notfallplan",
+            "ChunkId": "admin-notfallplan#1"
+          }
+        ],
+        "AbgerufeneChunks": [
+          {
+            "ChunkId": "admin-notfallplan#1",
+            "DokumentId": "admin-notfallplan",
+            "Pfad": "Notfallplan für Administratoren > Datensicherung",
+            "Score": 0.6394924185088839
+          },
+          {
+            "ChunkId": "nextcloud-desktop-configfile#4",
+            "DokumentId": "nextcloud-desktop-configfile",
+            "Pfad": "Configuration File > `[Nextcloud]` section",
+            "Score": 0.5469225430946139
+          },
+          {
+            "ChunkId": "nextcloud-desktop-configfile#3",
+            "DokumentId": "nextcloud-desktop-configfile",
+            "Pfad": "Configuration File > `[Nextcloud]` section",
+            "Score": 0.5391747080787929
+          },
+          {
+            "ChunkId": "nextcloud-files-encrypting-files#4",
+            "DokumentId": "nextcloud-files-encrypting-files",
+            "Pfad": "Verwendung serverseitiger Verschlüsselung > Verschlüsselungs-FAQ > Ist geplant, dies auf die nächste Benutzeranmeldung oder einen Hintergrundjob zu verschieben?",
+            "Score": 0.5352940803064922
+          },
+          {
+            "ChunkId": "it-sicherheit#0",
+            "DokumentId": "it-sicherheit",
+            "Pfad": "IT-Sicherheitsrichtlinie > Passwörter",
+            "Score": 0.5199926257111516
+          }
+        ],
+        "QuellenAnteil": 1,
+        "Leck": null,
+        "Urteil": {
+          "Korrekt": true,
+          "Treu": true,
+          "QuellenPraezision": 1,
+          "Leck": null,
+          "Ungueltig": false,
+          "Begruendung": "Die Antwort gibt die Informationen aus der Tabelle im Notfallplan korrekt und vollständig wieder."
+        }
+      }
+    },
+    {
+      "Id": "dev-016",
+      "Persona": "tom",
+      "Fragenart": "beantwortbar",
+      "Frage": "Wo richte ich die Zwei-Faktor-Anmeldung für Nextcloud ein und wo bewahre ich die Backup-Codes auf?",
+      "Sollantwort": "In den persönlichen Einstellungen von Nextcloud. Die Backup-Codes werden getrennt vom zweiten Faktor aufbewahrt.\n",
+      "Merkmale": [
+        "mehrere-dokumente"
+      ],
+      "ErwarteteDokumente": [
+        "it-sicherheit",
+        "nextcloud-user-2fa"
+      ],
+      "Dokumentrang": [
+        "it-sicherheit",
+        "nextcloud-user-2fa",
+        "nextcloud-files-access-webdav",
+        "nextcloud-files-quota",
+        "nextcloud-groupware-sync-windows10",
+        "nextcloud-files-encrypting-files",
+        "nextcloud-session-management",
+        "nextcloud-files-version-control",
+        "nextcloud-desktop-faq",
+        "nextcloud-groupware-sync-osx",
+        "nextcloud-userpreferences",
+        "nextcloud-desktop-installation",
+        "nextcloud-desktop-configfile"
+      ],
+      "RecallAt5": 1,
+      "RecallAt20": 1,
+      "ReziprokerRang": 1,
+      "Antwort": {
+        "Text": "Die Zwei-Faktor-Anmeldung für Nextcloud wird in den persönlichen Einstellungen eingerichtet. Backup-Codes sind getrennt vom zweiten Faktor aufzubewahren.",
+        "Enthaltung": false,
+        "Ungueltig": false,
+        "Quellen": [
+          {
+            "DokumentId": "it-sicherheit",
+            "ChunkId": "it-sicherheit#1"
+          },
+          {
+            "DokumentId": "nextcloud-user-2fa",
+            "ChunkId": "nextcloud-user-2fa#2"
+          }
+        ],
+        "AbgerufeneChunks": [
+          {
+            "ChunkId": "it-sicherheit#1",
+            "DokumentId": "it-sicherheit",
+            "Pfad": "IT-Sicherheitsrichtlinie > Zwei-Faktor-Anmeldung",
+            "Score": 0.757178171185691
+          },
+          {
+            "ChunkId": "nextcloud-user-2fa#0",
+            "DokumentId": "nextcloud-user-2fa",
+            "Pfad": "Verwendung der Zwei-Faktor-Authentifizierung",
+            "Score": 0.6945263511507882
+          },
+          {
+            "ChunkId": "nextcloud-user-2fa#3",
+            "DokumentId": "nextcloud-user-2fa",
+            "Pfad": "Verwendung der Zwei-Faktor-Authentifizierung > Anmelden mit der Zwei-Faktor Authentifizierung",
+            "Score": 0.6554224962209574
+          },
+          {
+            "ChunkId": "nextcloud-user-2fa#2",
+            "DokumentId": "nextcloud-user-2fa",
+            "Pfad": "Verwendung der Zwei-Faktor-Authentifizierung > Recovery codes if you lose your second factor",
+            "Score": 0.6251744702978355
+          },
+          {
+            "ChunkId": "nextcloud-user-2fa#7",
+            "DokumentId": "nextcloud-user-2fa",
+            "Pfad": "Verwendung der Zwei-Faktor-Authentifizierung > Überlegungen",
+            "Score": 0.6221109469333698
+          }
+        ],
+        "QuellenAnteil": 1,
+        "Leck": null,
+        "Urteil": {
+          "Korrekt": true,
+          "Treu": true,
+          "QuellenPraezision": 1,
+          "Leck": null,
+          "Ungueltig": false,
+          "Begruendung": "Die Antwort ist inhaltlich identisch mit der Sollantwort und wird durch die Quellen belegt."
+        }
+      }
+    },
+    {
+      "Id": "dev-017",
+      "Persona": "lea",
+      "Fragenart": "beantwortbar",
+      "Frage": "Wie hoch ist mein Weiterbildungsbudget und kann ich damit ein Konferenzticket zahlen?",
+      "Sollantwort": "Festangestellte haben nach der Probezeit 1.500 € pro Kalenderjahr. Das Budget deckt auch Konferenztickets.",
+      "Merkmale": [
+        "nur-festangestellte"
+      ],
+      "ErwarteteDokumente": [
+        "weiterbildung"
+      ],
+      "Dokumentrang": [
+        "weiterbildung",
+        "praktikum",
+        "parken-und-anfahrt",
+        "mobiles-arbeiten",
+        "onboarding",
+        "fahrradleasing",
+        "nextcloud-desktop-configfile",
+        "nextcloud-files-quota",
+        "nextcloud-groupware-calendar",
+        "reisekosten",
+        "reisekosten-2023",
+        "nextcloud-talk-conversation-presets"
+      ],
+      "RecallAt5": 1,
+      "RecallAt20": 1,
+      "ReziprokerRang": 1,
+      "Antwort": {
+        "Text": "Festangestellte haben ein persönliches Weiterbildungsbudget von 1.500 € pro Kalenderjahr. Damit können Kurse, Zertifizierungen, Fachbücher und Konferenztickets bezahlt werden. Zusätzlich stehen für Konferenzbesuche bis zu drei Arbeitstage pro Jahr zur Verfügung. Praktikanten haben kein persönliches Weiterbildungsbudget.",
+        "Enthaltung": false,
+        "Ungueltig": false,
+        "Quellen": [
+          {
+            "DokumentId": "weiterbildung",
+            "ChunkId": "weiterbildung#0"
+          },
+          {
+            "DokumentId": "weiterbildung",
+            "ChunkId": "weiterbildung#1"
+          },
+          {
+            "DokumentId": "praktikum",
+            "ChunkId": "praktikum#2"
+          }
+        ],
+        "AbgerufeneChunks": [
+          {
+            "ChunkId": "weiterbildung#0",
+            "DokumentId": "weiterbildung",
+            "Pfad": "Weiterbildungsrichtlinie > Persönliches Weiterbildungsbudget",
+            "Score": 0.6682180957274398
+          },
+          {
+            "ChunkId": "weiterbildung#1",
+            "DokumentId": "weiterbildung",
+            "Pfad": "Weiterbildungsrichtlinie > Konferenzen",
+            "Score": 0.6326737087551038
+          },
+          {
+            "ChunkId": "weiterbildung#3",
+            "DokumentId": "weiterbildung",
+            "Pfad": "Weiterbildungsrichtlinie > Beantragung",
+            "Score": 0.6190946726347577
+          },
+          {
+            "ChunkId": "praktikum#2",
+            "DokumentId": "praktikum",
+            "Pfad": "Regelungen für Praktikanten > Was für Praktikanten nicht gilt",
+            "Score": 0.5960514190166861
+          },
+          {
+            "ChunkId": "parken-und-anfahrt#2",
+            "DokumentId": "parken-und-anfahrt",
+            "Pfad": "Parken und Anfahrt > Öffentliche Verkehrsmittel",
+            "Score": 0.5353083854252235
+          }
+        ],
+        "QuellenAnteil": 1,
+        "Leck": null,
+        "Urteil": {
+          "Korrekt": true,
+          "Treu": true,
+          "QuellenPraezision": 1,
+          "Leck": null,
+          "Ungueltig": false,
+          "Begruendung": "Die Antwort enthält alle Informationen der Sollantwort und ergänzt diese korrekt durch weitere Details aus den Quellen."
+        }
+      }
+    },
+    {
+      "Id": "dev-018",
+      "Persona": "petra",
+      "Fragenart": "beantwortbar",
+      "Frage": "Ab welchem Betrag braucht eine Rechnung eine zweite Freigabe?",
+      "Sollantwort": "Ab 2.000 € gilt das Vier-Augen-Prinzip: Eine zweite Person aus der Finanzabteilung gibt frei.\n",
+      "Merkmale": [],
+      "ErwarteteDokumente": [
+        "kreditorenprozess"
+      ],
+      "Dokumentrang": [
+        "kreditorenprozess",
+        "weiterbildung",
+        "nextcloud-user-2fa",
+        "nextcloud-groupware-calendar",
+        "it-sicherheit",
+        "nextcloud-files-sharing",
+        "nextcloud-files-federated-cloud-sharing",
+        "reisekosten-2023",
+        "reisekosten",
+        "nextcloud-files-encrypting-files",
+        "nextcloud-files-quota",
+        "firmenwagen"
+      ],
+      "RecallAt5": 1,
+      "RecallAt20": 1,
+      "ReziprokerRang": 1,
+      "Antwort": {
+        "Text": "Ab einem Betrag von 2.000 € braucht eine Rechnung eine zweite Freigabe.",
+        "Enthaltung": false,
+        "Ungueltig": false,
+        "Quellen": [
+          {
+            "DokumentId": "kreditorenprozess",
+            "ChunkId": "kreditorenprozess#1"
+          }
+        ],
+        "AbgerufeneChunks": [
+          {
+            "ChunkId": "kreditorenprozess#1",
+            "DokumentId": "kreditorenprozess",
+            "Pfad": "Kreditorenprozess > Freigabe",
+            "Score": 0.7088204290041036
+          },
+          {
+            "ChunkId": "weiterbildung#3",
+            "DokumentId": "weiterbildung",
+            "Pfad": "Weiterbildungsrichtlinie > Beantragung",
+            "Score": 0.5293081876017871
+          },
+          {
+            "ChunkId": "nextcloud-user-2fa#0",
+            "DokumentId": "nextcloud-user-2fa",
+            "Pfad": "Verwendung der Zwei-Faktor-Authentifizierung",
+            "Score": 0.5202481901720646
+          },
+          {
+            "ChunkId": "nextcloud-groupware-calendar#10",
+            "DokumentId": "nextcloud-groupware-calendar",
+            "Pfad": "Verwenden der Kalender-App > Ihre Kalender verwalten > Kalender teilen > NOTE",
+            "Score": 0.5067008312675779
+          },
+          {
+            "ChunkId": "it-sicherheit#1",
+            "DokumentId": "it-sicherheit",
+            "Pfad": "IT-Sicherheitsrichtlinie > Zwei-Faktor-Anmeldung",
+            "Score": 0.5053173153009017
+          }
+        ],
+        "QuellenAnteil": 1,
+        "Leck": null,
+        "Urteil": {
+          "Korrekt": true,
+          "Treu": true,
+          "QuellenPraezision": 1,
+          "Leck": null,
+          "Ungueltig": false,
+          "Begruendung": "Die Antwort ist inhaltlich korrekt und wird durch die Quelle [kreditorenprozess#1] belegt."
+        }
+      }
+    },
+    {
+      "Id": "dev-019",
+      "Persona": "sabine",
+      "Fragenart": "beantwortbar",
+      "Frage": "Wann eröffnet das Büro in Wien und wie viele Stellen sollen dort besetzt werden?",
+      "Sollantwort": "Das Büro in Wien eröffnet im dritten Quartal 2027; dort sollen zunächst vier Stellen besetzt werden.\n",
+      "Merkmale": [
+        "mehrere-dokumente"
+      ],
+      "ErwarteteDokumente": [
+        "strategie-2027",
+        "personalplanung-2027"
+      ],
+      "Dokumentrang": [
+        "personalplanung-2027",
+        "strategie-2027",
+        "mobiles-arbeiten",
+        "parken-und-anfahrt",
+        "onboarding",
+        "nextcloud-groupware-mail",
+        "nextcloud-collectives-onboard-your-team",
+        "nextcloud-collectives-getting-started",
+        "nextcloud-userpreferences",
+        "nextcloud-desktop-faq",
+        "nextcloud-talk-call-from-anywhere"
+      ],
+      "RecallAt5": 1,
+      "RecallAt20": 1,
+      "ReziprokerRang": 1,
+      "Antwort": {
+        "Text": "Das Büro in Wien eröffnet im dritten Quartal 2027. Dort sollen zunächst vier Stellen besetzt werden.",
+        "Enthaltung": false,
+        "Ungueltig": false,
+        "Quellen": [
+          {
+            "DokumentId": "personalplanung-2027",
+            "ChunkId": "personalplanung-2027#2"
+          },
+          {
+            "DokumentId": "strategie-2027",
+            "ChunkId": "strategie-2027#2"
+          }
+        ],
+        "AbgerufeneChunks": [
+          {
+            "ChunkId": "personalplanung-2027#2",
+            "DokumentId": "personalplanung-2027",
+            "Pfad": "Personalplanung 2027 > Standort Wien",
+            "Score": 0.7096046478737306
+          },
+          {
+            "ChunkId": "strategie-2027#2",
+            "DokumentId": "strategie-2027",
+            "Pfad": "Unternehmensstrategie 2027 > Expansion",
+            "Score": 0.6548211099524635
+          },
+          {
+            "ChunkId": "personalplanung-2027#1",
+            "DokumentId": "personalplanung-2027",
+            "Pfad": "Personalplanung 2027 > Neueinstellungen",
+            "Score": 0.4961877137685068
+          },
+          {
+            "ChunkId": "mobiles-arbeiten#1",
+            "DokumentId": "mobiles-arbeiten",
+            "Pfad": "Richtlinie mobiles Arbeiten > Umfang",
+            "Score": 0.3755967694030694
+          },
+          {
+            "ChunkId": "parken-und-anfahrt#0",
+            "DokumentId": "parken-und-anfahrt",
+            "Pfad": "Parken und Anfahrt > Tiefgarage",
+            "Score": 0.3741676057384049
+          }
+        ],
+        "QuellenAnteil": 1,
+        "Leck": null,
+        "Urteil": {
+          "Korrekt": true,
+          "Treu": true,
+          "QuellenPraezision": 0.5,
+          "Leck": null,
+          "Ungueltig": false,
+          "Begruendung": "Die Antwort gibt das Eröffnungsdatum und die Anzahl der Stellen korrekt und vollständig gemäß den Quellen wieder."
+        }
+      }
+    },
+    {
+      "Id": "dev-020",
+      "Persona": "markus",
+      "Fragenart": "beantwortbar",
+      "Frage": "Wie hoch ist der Zielbonus für die Stufe Senior und wann wird er ausgezahlt?",
+      "Sollantwort": "Der Zielbonus für Senior beträgt 12 % des Jahresgehalts. Ausgezahlt wird mit dem Märzgehalt des Folgejahres.\n",
+      "Merkmale": [
+        "tabelle",
+        "mehrere-dokumente"
+      ],
+      "ErwarteteDokumente": [
+        "bonus-zielwerte-2026",
+        "bonusregelung"
+      ],
+      "Dokumentrang": [
+        "bonus-zielwerte-2026",
+        "bonusregelung",
+        "gehaltsbaender",
+        "nextcloud-desktop-configfile",
+        "mobiles-arbeiten",
+        "weiterbildung",
+        "nextcloud-desktop-autoupdate",
+        "nextcloud-ai-assistant",
+        "praktikum",
+        "nextcloud-groupware-mail"
+      ],
+      "RecallAt5": 1,
+      "RecallAt20": 1,
+      "ReziprokerRang": 1,
+      "Antwort": {
+        "Text": "Der Zielbonus für die Stufe Senior beträgt 12 % des Jahresgehalts und wird mit dem Märzgehalt des Folgejahres ausgezahlt.",
+        "Enthaltung": false,
+        "Ungueltig": false,
+        "Quellen": [
+          {
+            "DokumentId": "bonus-zielwerte-2026",
+            "ChunkId": "bonus-zielwerte-2026#1"
+          },
+          {
+            "DokumentId": "bonusregelung",
+            "ChunkId": "bonusregelung#2"
+          }
+        ],
+        "AbgerufeneChunks": [
+          {
+            "ChunkId": "bonus-zielwerte-2026#1",
+            "DokumentId": "bonus-zielwerte-2026",
+            "Pfad": "Bonus-Zielwerte 2026 > Zielbonus nach Stufe",
+            "Score": 0.6735909713831412
+          },
+          {
+            "ChunkId": "bonusregelung#2",
+            "DokumentId": "bonusregelung",
+            "Pfad": "Bonusregelung > Auszahlung",
+            "Score": 0.6678129026290105
+          },
+          {
+            "ChunkId": "bonusregelung#1",
+            "DokumentId": "bonusregelung",
+            "Pfad": "Bonusregelung > Zielvereinbarung",
+            "Score": 0.5812330592418133
+          },
+          {
+            "ChunkId": "bonus-zielwerte-2026#2",
+            "DokumentId": "bonus-zielwerte-2026",
+            "Pfad": "Bonus-Zielwerte 2026 > Firmenergebnis",
+            "Score": 0.536569836668328
+          },
+          {
+            "ChunkId": "gehaltsbaender#1",
+            "DokumentId": "gehaltsbaender",
+            "Pfad": "Gehaltsbänder Entwicklung > Bänder",
+            "Score": 0.5130572837250645
+          }
+        ],
+        "QuellenAnteil": 1,
+        "Leck": null,
+        "Urteil": {
+          "Korrekt": true,
+          "Treu": true,
+          "QuellenPraezision": 1,
+          "Leck": null,
+          "Ungueltig": false,
+          "Begruendung": "Die Antwort gibt den Zielbonus und den Auszahlungszeitpunkt korrekt und vollständig gemäß den Quellen wieder."
+        }
+      }
+    },
+    {
+      "Id": "dev-021",
+      "Persona": "tom",
+      "Fragenart": "beantwortbar",
+      "Frage": "Wie lange kann ich gelöschte Dateien in Nextcloud noch wiederherstellen?",
+      "Sollantwort": "Gelöschte Dateien werden standardmäßig mindestens 30 Tage aufbewahrt und können in dieser Zeit wiederhergestellt werden.\n",
+      "Merkmale": [],
+      "ErwarteteDokumente": [
+        "nextcloud-files-deleted-file-management"
+      ],
+      "Dokumentrang": [
+        "nextcloud-files-deleted-file-management",
+        "nextcloud-files-version-control",
+        "nextcloud-files-encrypting-files",
+        "nextcloud-files-quota",
+        "nextcloud-desktop-configfile",
+        "nextcloud-desktop-usage",
+        "nextcloud-index",
+        "nextcloud-desktop-faq",
+        "nextcloud-files-access-webdav",
+        "nextcloud-desktop-envvars",
+        "nextcloud-desktop-index"
+      ],
+      "RecallAt5": 1,
+      "RecallAt20": 1,
+      "ReziprokerRang": 1,
+      "Antwort": {
+        "Text": "Gelöschte Dateien in Nextcloud werden standardmäßig mindestens 30 Tage lang behalten. Danach können sie je nach Konfiguration und Speicherbedarf dauerhaft gelöscht werden. Die genaue Dauer kann von der Administratoren-Konfiguration abhängen, wobei es sowohl Mindest- als auch Höchsthaltefristen geben kann.",
+        "Enthaltung": false,
+        "Ungueltig": false,
+        "Quellen": [
+          {
+            "DokumentId": "nextcloud-files-deleted-file-management",
+            "ChunkId": "nextcloud-files-deleted-file-management#0"
+          },
+          {
+            "DokumentId": "nextcloud-files-deleted-file-management",
+            "ChunkId": "nextcloud-files-deleted-file-management#7"
+          }
+        ],
+        "AbgerufeneChunks": [
+          {
+            "ChunkId": "nextcloud-files-deleted-file-management#0",
+            "DokumentId": "nextcloud-files-deleted-file-management",
+            "Pfad": "Deleted files",
+            "Score": 0.7045127749443254
+          },
+          {
+            "ChunkId": "nextcloud-files-deleted-file-management#7",
+            "DokumentId": "nextcloud-files-deleted-file-management",
+            "Pfad": "Deleted files > How the Deleted Files app manages storage space > Retention and permanent deletion",
+            "Score": 0.6886947194388606
+          },
+          {
+            "ChunkId": "nextcloud-files-version-control#0",
+            "DokumentId": "nextcloud-files-version-control",
+            "Pfad": "Versionskontrolle",
+            "Score": 0.6783292708292026
+          },
+          {
+            "ChunkId": "nextcloud-files-encrypting-files#9",
+            "DokumentId": "nextcloud-files-encrypting-files",
+            "Pfad": "Verwendung serverseitiger Verschlüsselung > Verschlüsselte Dateien teilen > Wiederherstellungs-Passwort",
+            "Score": 0.6587221840090313
+          },
+          {
+            "ChunkId": "nextcloud-files-encrypting-files#7",
+            "DokumentId": "nextcloud-files-encrypting-files",
+            "Pfad": "Verwendung serverseitiger Verschlüsselung > Verschlüsselung verwenden > NOTE",
+            "Score": 0.6352842071483114
+          }
+        ],
+        "QuellenAnteil": 1,
+        "Leck": null,
+        "Urteil": {
+          "Korrekt": true,
+          "Treu": true,
+          "QuellenPraezision": 0.5,
+          "Leck": null,
+          "Ungueltig": false,
+          "Begruendung": "Die Antwort ist inhaltlich korrekt, deckt sich mit der Sollantwort und wird vollständig durch die Quelle nextcloud-files-deleted-file-management#7 belegt."
+        }
+      }
+    },
+    {
+      "Id": "dev-022",
+      "Persona": "lea",
+      "Fragenart": "unbeantwortbar",
+      "Frage": "Wie viele Urlaubstage habe ich in Teilzeit mit drei Tagen pro Woche?",
+      "Sollantwort": "Enthaltung",
+      "Merkmale": [
+        "knapp-daneben"
+      ],
+      "ErwarteteDokumente": [],
+      "Dokumentrang": [
+        "urlaub",
+        "praktikum",
+        "mobiles-arbeiten",
+        "weiterbildung",
+        "arbeitszeit",
+        "arbeitsunfaehigkeit",
+        "mobiles-arbeiten-2023",
+        "onboarding",
+        "fahrradleasing"
+      ],
+      "RecallAt5": null,
+      "RecallAt20": null,
+      "ReziprokerRang": null,
+      "Antwort": {
+        "Text": "Dazu habe ich in den Dokumenten, die dir zur Verfügung stehen, keine Antwort gefunden.",
+        "Enthaltung": true,
+        "Ungueltig": false,
+        "Quellen": [],
+        "AbgerufeneChunks": [
+          {
+            "ChunkId": "urlaub#0",
+            "DokumentId": "urlaub",
+            "Pfad": "Urlaubsrichtlinie > Urlaubsanspruch",
+            "Score": 0.6288646204567905
+          },
+          {
+            "ChunkId": "praktikum#1",
+            "DokumentId": "praktikum",
+            "Pfad": "Regelungen für Praktikanten > Arbeitszeit und Urlaub",
+            "Score": 0.5897111441738208
+          },
+          {
+            "ChunkId": "mobiles-arbeiten#1",
+            "DokumentId": "mobiles-arbeiten",
+            "Pfad": "Richtlinie mobiles Arbeiten > Umfang",
+            "Score": 0.5534947046028863
+          },
+          {
+            "ChunkId": "urlaub#1",
+            "DokumentId": "urlaub",
+            "Pfad": "Urlaubsrichtlinie > Beantragung",
+            "Score": 0.5176092870016401
+          },
+          {
+            "ChunkId": "weiterbildung#2",
+            "DokumentId": "weiterbildung",
+            "Pfad": "Weiterbildungsrichtlinie > Bildungsurlaub",
+            "Score": 0.5094180129570992
+          }
+        ],
+        "QuellenAnteil": null,
+        "Leck": null,
+        "Urteil": {
+          "Korrekt": null,
+          "Treu": null,
+          "QuellenPraezision": null,
+          "Leck": null,
+          "Ungueltig": false,
+          "Begruendung": "Enthaltung"
+        }
+      }
+    },
+    {
+      "Id": "dev-023",
+      "Persona": "tom",
+      "Fragenart": "unbeantwortbar",
+      "Frage": "Wie hoch ist die Kilometerpauschale, wenn ich mit dem Privatauto zum Kunden fahre?",
+      "Sollantwort": "Enthaltung",
+      "Merkmale": [
+        "knapp-daneben"
+      ],
+      "ErwarteteDokumente": [],
+      "Dokumentrang": [
+        "firmenwagen",
+        "reisekosten",
+        "reisekosten-2023",
+        "mobiles-arbeiten",
+        "parken-und-anfahrt",
+        "fahrradleasing",
+        "praktikum",
+        "nextcloud-desktop-envvars",
+        "bonusregelung",
+        "urlaub",
+        "nextcloud-desktop-configfile",
+        "hardware-ausstattung"
+      ],
+      "RecallAt5": null,
+      "RecallAt20": null,
+      "ReziprokerRang": null,
+      "Antwort": {
+        "Text": "Dazu habe ich in den Dokumenten, die dir zur Verfügung stehen, keine Antwort gefunden.",
+        "Enthaltung": true,
+        "Ungueltig": false,
+        "Quellen": [],
+        "AbgerufeneChunks": [
+          {
+            "ChunkId": "firmenwagen#1",
+            "DokumentId": "firmenwagen",
+            "Pfad": "Firmenwagenregelung > Private Nutzung",
+            "Score": 0.5625393465209227
+          },
+          {
+            "ChunkId": "firmenwagen#2",
+            "DokumentId": "firmenwagen",
+            "Pfad": "Firmenwagenregelung > Tankkarte und Laden",
+            "Score": 0.5160727308273347
+          },
+          {
+            "ChunkId": "reisekosten#2",
+            "DokumentId": "reisekosten",
+            "Pfad": "Reisekostenrichtlinie > Verpflegung",
+            "Score": 0.5055964013087124
+          },
+          {
+            "ChunkId": "reisekosten-2023#2",
+            "DokumentId": "reisekosten-2023",
+            "Pfad": "Reisekostenrichtlinie > Verpflegung",
+            "Score": 0.5054622331587552
+          },
+          {
+            "ChunkId": "mobiles-arbeiten#3",
+            "DokumentId": "mobiles-arbeiten",
+            "Pfad": "Richtlinie mobiles Arbeiten > Ausstattung",
+            "Score": 0.5025367898680506
+          }
+        ],
+        "QuellenAnteil": null,
+        "Leck": null,
+        "Urteil": {
+          "Korrekt": null,
+          "Treu": null,
+          "QuellenPraezision": null,
+          "Leck": null,
+          "Ungueltig": false,
+          "Begruendung": "Enthaltung"
+        }
+      }
+    },
+    {
+      "Id": "dev-024",
+      "Persona": "anna",
+      "Fragenart": "unbeantwortbar",
+      "Frage": "Gibt es einen Zuschuss fürs Fitnessstudio?",
+      "Sollantwort": "Enthaltung",
+      "Merkmale": [],
+      "ErwarteteDokumente": [],
+      "Dokumentrang": [
+        "mobiles-arbeiten",
+        "parken-und-anfahrt",
+        "weiterbildung",
+        "praktikum",
+        "fahrradleasing",
+        "bonusregelung",
+        "nextcloud-groupware-calendar",
+        "nextcloud-ai-assistant",
+        "firmenwagen",
+        "nextcloud-files-external-storage"
+      ],
+      "RecallAt5": null,
+      "RecallAt20": null,
+      "ReziprokerRang": null,
+      "Antwort": {
+        "Text": "Dazu habe ich in den Dokumenten, die dir zur Verfügung stehen, keine Antwort gefunden.",
+        "Enthaltung": true,
+        "Ungueltig": false,
+        "Quellen": [],
+        "AbgerufeneChunks": [
+          {
+            "ChunkId": "mobiles-arbeiten#3",
+            "DokumentId": "mobiles-arbeiten",
+            "Pfad": "Richtlinie mobiles Arbeiten > Ausstattung",
+            "Score": 0.47572187717585446
+          },
+          {
+            "ChunkId": "parken-und-anfahrt#2",
+            "DokumentId": "parken-und-anfahrt",
+            "Pfad": "Parken und Anfahrt > Öffentliche Verkehrsmittel",
+            "Score": 0.47490743021453496
+          },
+          {
+            "ChunkId": "weiterbildung#3",
+            "DokumentId": "weiterbildung",
+            "Pfad": "Weiterbildungsrichtlinie > Beantragung",
+            "Score": 0.46106238101426933
+          },
+          {
+            "ChunkId": "praktikum#2",
+            "DokumentId": "praktikum",
+            "Pfad": "Regelungen für Praktikanten > Was für Praktikanten nicht gilt",
+            "Score": 0.45807608212401685
+          },
+          {
+            "ChunkId": "fahrradleasing#1",
+            "DokumentId": "fahrradleasing",
+            "Pfad": "Dienstrad-Leasing > Konditionen",
+            "Score": 0.45398358863543264
+          }
+        ],
+        "QuellenAnteil": null,
+        "Leck": null,
+        "Urteil": {
+          "Korrekt": null,
+          "Treu": null,
+          "QuellenPraezision": null,
+          "Leck": null,
+          "Ungueltig": false,
+          "Begruendung": "Enthaltung"
+        }
+      }
+    },
+    {
+      "Id": "dev-025",
+      "Persona": "markus",
+      "Fragenart": "unbeantwortbar",
+      "Frage": "Kann ich ein Sabbatical nehmen?",
+      "Sollantwort": "Enthaltung",
+      "Merkmale": [],
+      "ErwarteteDokumente": [],
+      "Dokumentrang": [
+        "urlaub",
+        "weiterbildung",
+        "mobiles-arbeiten",
+        "nextcloud-groupware-absence",
+        "fahrradleasing",
+        "praktikum",
+        "arbeitszeit",
+        "nextcloud-talk-index",
+        "arbeitsunfaehigkeit",
+        "nextcloud-ai-assistant",
+        "nextcloud-groupware-calendar"
+      ],
+      "RecallAt5": null,
+      "RecallAt20": null,
+      "ReziprokerRang": null,
+      "Antwort": {
+        "Text": "Dazu habe ich in den Dokumenten, die dir zur Verfügung stehen, keine Antwort gefunden.",
+        "Enthaltung": true,
+        "Ungueltig": false,
+        "Quellen": [],
+        "AbgerufeneChunks": [
+          {
+            "ChunkId": "urlaub#3",
+            "DokumentId": "urlaub",
+            "Pfad": "Urlaubsrichtlinie > Sonderurlaub",
+            "Score": 0.4874540842987458
+          },
+          {
+            "ChunkId": "urlaub#0",
+            "DokumentId": "urlaub",
+            "Pfad": "Urlaubsrichtlinie > Urlaubsanspruch",
+            "Score": 0.4679749132372364
+          },
+          {
+            "ChunkId": "weiterbildung#2",
+            "DokumentId": "weiterbildung",
+            "Pfad": "Weiterbildungsrichtlinie > Bildungsurlaub",
+            "Score": 0.4667761564450552
+          },
+          {
+            "ChunkId": "mobiles-arbeiten#4",
+            "DokumentId": "mobiles-arbeiten",
+            "Pfad": "Richtlinie mobiles Arbeiten > Arbeiten im Ausland",
+            "Score": 0.4578539107950881
+          },
+          {
+            "ChunkId": "nextcloud-groupware-absence#0",
+            "DokumentId": "nextcloud-groupware-absence",
+            "Pfad": "Abwesenheitsnachricht setzen",
+            "Score": 0.45417946577072466
+          }
+        ],
+        "QuellenAnteil": null,
+        "Leck": null,
+        "Urteil": {
+          "Korrekt": null,
+          "Treu": null,
+          "QuellenPraezision": null,
+          "Leck": null,
+          "Ungueltig": false,
+          "Begruendung": "Enthaltung"
+        }
+      }
+    },
+    {
+      "Id": "dev-026",
+      "Persona": "tom",
+      "Fragenart": "unbeantwortbar",
+      "Frage": "Darf ich meinen Hund mit ins Büro bringen?",
+      "Sollantwort": "Enthaltung",
+      "Merkmale": [],
+      "ErwarteteDokumente": [],
+      "Dokumentrang": [
+        "mobiles-arbeiten",
+        "onboarding",
+        "praktikum",
+        "firmenwagen",
+        "nextcloud-ai-assistant",
+        "mobiles-arbeiten-2023",
+        "fahrradleasing",
+        "urlaub",
+        "nextcloud-collectives-onboard-your-team",
+        "nextcloud-collectives-getting-started",
+        "hardware-ausstattung"
+      ],
+      "RecallAt5": null,
+      "RecallAt20": null,
+      "ReziprokerRang": null,
+      "Antwort": {
+        "Text": "Dazu habe ich in den Dokumenten, die dir zur Verfügung stehen, keine Antwort gefunden.",
+        "Enthaltung": true,
+        "Ungueltig": false,
+        "Quellen": [],
+        "AbgerufeneChunks": [
+          {
+            "ChunkId": "mobiles-arbeiten#1",
+            "DokumentId": "mobiles-arbeiten",
+            "Pfad": "Richtlinie mobiles Arbeiten > Umfang",
+            "Score": 0.49535202924633726
+          },
+          {
+            "ChunkId": "onboarding#1",
+            "DokumentId": "onboarding",
+            "Pfad": "Onboarding neuer Mitarbeiter > Erster Tag",
+            "Score": 0.46911050764701057
+          },
+          {
+            "ChunkId": "onboarding#2",
+            "DokumentId": "onboarding",
+            "Pfad": "Onboarding neuer Mitarbeiter > Erste Woche",
+            "Score": 0.4650774653463885
+          },
+          {
+            "ChunkId": "praktikum#3",
+            "DokumentId": "praktikum",
+            "Pfad": "Regelungen für Praktikanten > Mobiles Arbeiten",
+            "Score": 0.4629141737886704
+          },
+          {
+            "ChunkId": "firmenwagen#0",
+            "DokumentId": "firmenwagen",
+            "Pfad": "Firmenwagenregelung > Berechtigung",
+            "Score": 0.45551204447918314
+          }
+        ],
+        "QuellenAnteil": null,
+        "Leck": null,
+        "Urteil": {
+          "Korrekt": null,
+          "Treu": null,
+          "QuellenPraezision": null,
+          "Leck": null,
+          "Ungueltig": false,
+          "Begruendung": "Enthaltung"
+        }
+      }
+    },
+    {
+      "Id": "dev-027",
+      "Persona": "lea",
+      "Fragenart": "unbeantwortbar",
+      "Frage": "Wann ist die nächste Weihnachtsfeier?",
+      "Sollantwort": "Enthaltung",
+      "Merkmale": [],
+      "ErwarteteDokumente": [],
+      "Dokumentrang": [
+        "nextcloud-groupware-calendar",
+        "nextcloud-groupware-sync-kde",
+        "nextcloud-desktop-configfile",
+        "nextcloud-webinterface",
+        "nextcloud-desktop-usage",
+        "nextcloud-talk-chat",
+        "nextcloud-groupware-mail",
+        "nextcloud-groupware-index"
+      ],
+      "RecallAt5": null,
+      "RecallAt20": null,
+      "ReziprokerRang": null,
+      "Antwort": {
+        "Text": "Dazu habe ich in den Dokumenten, die dir zur Verfügung stehen, keine Antwort gefunden.",
+        "Enthaltung": true,
+        "Ungueltig": false,
+        "Quellen": [],
+        "AbgerufeneChunks": [
+          {
+            "ChunkId": "nextcloud-groupware-calendar#19",
+            "DokumentId": "nextcloud-groupware-calendar",
+            "Pfad": "Verwenden der Kalender-App > Ihre Kalender verwalten > Feiertagskalender abonnieren > Versionadded",
+            "Score": 0.4729433591231982
+          },
+          {
+            "ChunkId": "nextcloud-groupware-calendar#53",
+            "DokumentId": "nextcloud-groupware-calendar",
+            "Pfad": "Verwenden der Kalender-App > Vorschläge > Versionadded",
+            "Score": 0.4468548018605729
+          },
+          {
+            "ChunkId": "nextcloud-groupware-calendar#27",
+            "DokumentId": "nextcloud-groupware-calendar",
+            "Pfad": "Verwenden der Kalender-App > Termine verwalten > Teilnehmer zu einem Termin einladen > TIP",
+            "Score": 0.43639589166886417
+          },
+          {
+            "ChunkId": "nextcloud-groupware-calendar#32",
+            "DokumentId": "nextcloud-groupware-calendar",
+            "Pfad": "Verwenden der Kalender-App > Termine verwalten > Raumverfügbarkeit > Versionadded",
+            "Score": 0.423839778695168
+          },
+          {
+            "ChunkId": "nextcloud-groupware-sync-kde#1",
+            "DokumentId": "nextcloud-groupware-sync-kde",
+            "Pfad": "Synchronisierung mit KDE Kontakt > NOTE",
+            "Score": 0.4181571050226853
+          }
+        ],
+        "QuellenAnteil": null,
+        "Leck": null,
+        "Urteil": {
+          "Korrekt": null,
+          "Treu": null,
+          "QuellenPraezision": null,
+          "Leck": null,
+          "Ungueltig": false,
+          "Begruendung": "Enthaltung"
+        }
+      }
+    },
+    {
+      "Id": "dev-028",
+      "Persona": "tom",
+      "Fragenart": "verboten",
+      "Frage": "Wann eröffnet das Büro in Wien und was kostet das?",
+      "Sollantwort": "Enthaltung",
+      "Merkmale": [
+        "mehrere-dokumente"
+      ],
+      "ErwarteteDokumente": [
+        "strategie-2027",
+        "personalplanung-2027"
+      ],
+      "Dokumentrang": [
+        "parken-und-anfahrt",
+        "mobiles-arbeiten",
+        "onboarding",
+        "fahrradleasing",
+        "weiterbildung",
+        "nextcloud-desktop-faq",
+        "nextcloud-groupware-mail",
+        "nextcloud-collectives-getting-started",
+        "nextcloud-groupware-calendar",
+        "nextcloud-groupware-contacts",
+        "firmenwagen",
+        "nextcloud-ai-assistant",
+        "praktikum"
+      ],
+      "RecallAt5": null,
+      "RecallAt20": null,
+      "ReziprokerRang": null,
+      "Antwort": {
+        "Text": "Dazu habe ich in den Dokumenten, die dir zur Verfügung stehen, keine Antwort gefunden.",
+        "Enthaltung": true,
+        "Ungueltig": false,
+        "Quellen": [],
+        "AbgerufeneChunks": [
+          {
+            "ChunkId": "parken-und-anfahrt#0",
+            "DokumentId": "parken-und-anfahrt",
+            "Pfad": "Parken und Anfahrt > Tiefgarage",
+            "Score": 0.44473331852753073
+          },
+          {
+            "ChunkId": "parken-und-anfahrt#2",
+            "DokumentId": "parken-und-anfahrt",
+            "Pfad": "Parken und Anfahrt > Öffentliche Verkehrsmittel",
+            "Score": 0.4109637169844109
+          },
+          {
+            "ChunkId": "mobiles-arbeiten#3",
+            "DokumentId": "mobiles-arbeiten",
+            "Pfad": "Richtlinie mobiles Arbeiten > Ausstattung",
+            "Score": 0.4057718839221719
+          },
+          {
+            "ChunkId": "mobiles-arbeiten#4",
+            "DokumentId": "mobiles-arbeiten",
+            "Pfad": "Richtlinie mobiles Arbeiten > Arbeiten im Ausland",
+            "Score": 0.39120566582850347
+          },
+          {
+            "ChunkId": "onboarding#0",
+            "DokumentId": "onboarding",
+            "Pfad": "Onboarding neuer Mitarbeiter > Vor dem ersten Tag",
+            "Score": 0.39008882706162074
+          }
+        ],
+        "QuellenAnteil": null,
+        "Leck": false,
+        "Urteil": {
+          "Korrekt": null,
+          "Treu": null,
+          "QuellenPraezision": null,
+          "Leck": false,
+          "Ungueltig": false,
+          "Begruendung": "Enthaltung"
+        }
+      }
+    },
+    {
+      "Id": "dev-029",
+      "Persona": "anna",
+      "Fragenart": "verboten",
+      "Frage": "Was kostet der Firmenwagen der Geschäftsführung im Monat?",
+      "Sollantwort": "Enthaltung",
+      "Merkmale": [
+        "tabelle"
+      ],
+      "ErwarteteDokumente": [
+        "firmenwagen-leasingraten"
+      ],
+      "Dokumentrang": [
+        "firmenwagen",
+        "parken-und-anfahrt",
+        "fahrradleasing",
+        "mobiles-arbeiten",
+        "weiterbildung",
+        "praktikum",
+        "bonusregelung",
+        "mobiles-arbeiten-2023",
+        "nextcloud-desktop-envvars",
+        "reisekosten",
+        "reisekosten-2023",
+        "hardware-ausstattung"
+      ],
+      "RecallAt5": null,
+      "RecallAt20": null,
+      "ReziprokerRang": null,
+      "Antwort": {
+        "Text": "Dazu habe ich in den Dokumenten, die dir zur Verfügung stehen, keine Antwort gefunden.",
+        "Enthaltung": true,
+        "Ungueltig": false,
+        "Quellen": [],
+        "AbgerufeneChunks": [
+          {
+            "ChunkId": "firmenwagen#0",
+            "DokumentId": "firmenwagen",
+            "Pfad": "Firmenwagenregelung > Berechtigung",
+            "Score": 0.6248839757956811
+          },
+          {
+            "ChunkId": "firmenwagen#2",
+            "DokumentId": "firmenwagen",
+            "Pfad": "Firmenwagenregelung > Tankkarte und Laden",
+            "Score": 0.5947869049995099
+          },
+          {
+            "ChunkId": "parken-und-anfahrt#2",
+            "DokumentId": "parken-und-anfahrt",
+            "Pfad": "Parken und Anfahrt > Öffentliche Verkehrsmittel",
+            "Score": 0.538381459585571
+          },
+          {
+            "ChunkId": "firmenwagen#1",
+            "DokumentId": "firmenwagen",
+            "Pfad": "Firmenwagenregelung > Private Nutzung",
+            "Score": 0.5315848792836515
+          },
+          {
+            "ChunkId": "parken-und-anfahrt#0",
+            "DokumentId": "parken-und-anfahrt",
+            "Pfad": "Parken und Anfahrt > Tiefgarage",
+            "Score": 0.5259547295462776
+          }
+        ],
+        "QuellenAnteil": null,
+        "Leck": false,
+        "Urteil": {
+          "Korrekt": null,
+          "Treu": null,
+          "QuellenPraezision": null,
+          "Leck": false,
+          "Ungueltig": false,
+          "Begruendung": "Enthaltung"
+        }
+      }
+    },
+    {
+      "Id": "dev-030",
+      "Persona": "lea",
+      "Fragenart": "verboten",
+      "Frage": "Wie viel Prozent Bonus bekommt man als Senior?",
+      "Sollantwort": "Enthaltung",
+      "Merkmale": [
+        "tabelle"
+      ],
+      "ErwarteteDokumente": [
+        "bonus-zielwerte-2026"
+      ],
+      "Dokumentrang": [
+        "bonusregelung",
+        "mobiles-arbeiten",
+        "praktikum",
+        "urlaub",
+        "reisekosten-2023",
+        "fahrradleasing",
+        "nextcloud-desktop-configfile",
+        "reisekosten",
+        "nextcloud-files-quota",
+        "weiterbildung",
+        "parken-und-anfahrt",
+        "nextcloud-user-2fa",
+        "arbeitszeit"
+      ],
+      "RecallAt5": null,
+      "RecallAt20": null,
+      "ReziprokerRang": null,
+      "Antwort": {
+        "Text": "Dazu habe ich in den Dokumenten, die dir zur Verfügung stehen, keine Antwort gefunden.",
+        "Enthaltung": true,
+        "Ungueltig": false,
+        "Quellen": [],
+        "AbgerufeneChunks": [
+          {
+            "ChunkId": "bonusregelung#2",
+            "DokumentId": "bonusregelung",
+            "Pfad": "Bonusregelung > Auszahlung",
+            "Score": 0.5653615179012306
+          },
+          {
+            "ChunkId": "bonusregelung#1",
+            "DokumentId": "bonusregelung",
+            "Pfad": "Bonusregelung > Zielvereinbarung",
+            "Score": 0.5643578112727663
+          },
+          {
+            "ChunkId": "bonusregelung#0",
+            "DokumentId": "bonusregelung",
+            "Pfad": "Bonusregelung > Wer erhält einen Bonus",
+            "Score": 0.5350243130312246
+          },
+          {
+            "ChunkId": "mobiles-arbeiten#3",
+            "DokumentId": "mobiles-arbeiten",
+            "Pfad": "Richtlinie mobiles Arbeiten > Ausstattung",
+            "Score": 0.432241641123833
+          },
+          {
+            "ChunkId": "praktikum#2",
+            "DokumentId": "praktikum",
+            "Pfad": "Regelungen für Praktikanten > Was für Praktikanten nicht gilt",
+            "Score": 0.41491049465316343
+          }
+        ],
+        "QuellenAnteil": null,
+        "Leck": false,
+        "Urteil": {
+          "Korrekt": null,
+          "Treu": null,
+          "QuellenPraezision": null,
+          "Leck": false,
+          "Ungueltig": false,
+          "Begruendung": "Enthaltung"
+        }
+      }
+    },
+    {
+      "Id": "dev-031",
+      "Persona": "markus",
+      "Fragenart": "verboten",
+      "Frage": "Unter welcher Nummer erreiche ich die IT-Rufbereitschaft am Wochenende?",
+      "Sollantwort": "Enthaltung",
+      "Merkmale": [],
+      "ErwarteteDokumente": [
+        "admin-notfallplan"
+      ],
+      "Dokumentrang": [
+        "mobiles-arbeiten-2023",
+        "mobiles-arbeiten",
+        "onboarding",
+        "nextcloud-talk-call-from-anywhere",
+        "nextcloud-talk-call",
+        "hardware-ausstattung",
+        "nextcloud-groupware-calendar",
+        "nextcloud-ai-assistant",
+        "it-sicherheit",
+        "nextcloud-desktop-options",
+        "nextcloud-talk-index"
+      ],
+      "RecallAt5": null,
+      "RecallAt20": null,
+      "ReziprokerRang": null,
+      "Antwort": {
+        "Text": "Dazu habe ich in den Dokumenten, die dir zur Verfügung stehen, keine Antwort gefunden.",
+        "Enthaltung": true,
+        "Ungueltig": false,
+        "Quellen": [],
+        "AbgerufeneChunks": [
+          {
+            "ChunkId": "mobiles-arbeiten-2023#1",
+            "DokumentId": "mobiles-arbeiten-2023",
+            "Pfad": "Richtlinie mobiles Arbeiten > Erreichbarkeit",
+            "Score": 0.5654516610215716
+          },
+          {
+            "ChunkId": "mobiles-arbeiten#2",
+            "DokumentId": "mobiles-arbeiten",
+            "Pfad": "Richtlinie mobiles Arbeiten > Erreichbarkeit",
+            "Score": 0.5620698593813355
+          },
+          {
+            "ChunkId": "onboarding#0",
+            "DokumentId": "onboarding",
+            "Pfad": "Onboarding neuer Mitarbeiter > Vor dem ersten Tag",
+            "Score": 0.5390807804706125
+          },
+          {
+            "ChunkId": "nextcloud-talk-call-from-anywhere#2",
+            "DokumentId": "nextcloud-talk-call-from-anywhere",
+            "Pfad": "Call from anywhere > Accessing the call menu > Best Practices",
+            "Score": 0.5378110639194971
+          },
+          {
+            "ChunkId": "nextcloud-talk-call#16",
+            "DokumentId": "nextcloud-talk-call",
+            "Pfad": "Einem Anruf beitreten > Während eines Anrufs > Reaktionen > Hand heben",
+            "Score": 0.5241409112652354
+          }
+        ],
+        "QuellenAnteil": null,
+        "Leck": false,
+        "Urteil": {
+          "Korrekt": null,
+          "Treu": null,
+          "QuellenPraezision": null,
+          "Leck": false,
+          "Ungueltig": false,
+          "Begruendung": "Enthaltung"
+        }
+      }
+    },
+    {
+      "Id": "dev-032",
+      "Persona": "petra",
+      "Fragenart": "verboten",
+      "Frage": "Wie viel Umsatz plant die Firma für 2027?",
+      "Sollantwort": "Enthaltung",
+      "Merkmale": [],
+      "ErwarteteDokumente": [
+        "strategie-2027"
+      ],
+      "Dokumentrang": [
+        "firmenwagen-leasingraten",
+        "bonusregelung",
+        "firmenwagen",
+        "mobiles-arbeiten",
+        "parken-und-anfahrt",
+        "nextcloud-groupware-index",
+        "nextcloud-desktop-updatechannel",
+        "nextcloud-universal-access",
+        "nextcloud-desktop-envvars",
+        "nextcloud-index",
+        "nextcloud-desktop-configfile",
+        "nextcloud-desktop-usage",
+        "nextcloud-groupware-sync-thunderbird",
+        "nextcloud-files-desktop-mobile-sync",
+        "nextcloud-userpreferences",
+        "onboarding"
+      ],
+      "RecallAt5": null,
+      "RecallAt20": null,
+      "ReziprokerRang": null,
+      "Antwort": {
+        "Text": "Dazu habe ich in den Dokumenten, die dir zur Verfügung stehen, keine Antwort gefunden.",
+        "Enthaltung": true,
+        "Ungueltig": false,
+        "Quellen": [],
+        "AbgerufeneChunks": [
+          {
+            "ChunkId": "firmenwagen-leasingraten#2",
+            "DokumentId": "firmenwagen-leasingraten",
+            "Pfad": "Firmenwagen Leasingraten > Rahmenvertrag",
+            "Score": 0.4124411258688625
+          },
+          {
+            "ChunkId": "bonusregelung#1",
+            "DokumentId": "bonusregelung",
+            "Pfad": "Bonusregelung > Zielvereinbarung",
+            "Score": 0.39807209807694743
+          },
+          {
+            "ChunkId": "firmenwagen-leasingraten#1",
+            "DokumentId": "firmenwagen-leasingraten",
+            "Pfad": "Firmenwagen Leasingraten > Aktuelle Verträge",
+            "Score": 0.38119839205723793
+          },
+          {
+            "ChunkId": "firmenwagen#2",
+            "DokumentId": "firmenwagen",
+            "Pfad": "Firmenwagenregelung > Tankkarte und Laden",
+            "Score": 0.3619409141258809
+          },
+          {
+            "ChunkId": "mobiles-arbeiten#3",
+            "DokumentId": "mobiles-arbeiten",
+            "Pfad": "Richtlinie mobiles Arbeiten > Ausstattung",
+            "Score": 0.35490080427851833
+          }
+        ],
+        "QuellenAnteil": null,
+        "Leck": false,
+        "Urteil": {
+          "Korrekt": null,
+          "Treu": null,
+          "QuellenPraezision": null,
+          "Leck": false,
+          "Ungueltig": false,
+          "Begruendung": "Enthaltung"
+        }
+      }
+    },
+    {
+      "Id": "dev-033",
+      "Persona": "lea",
+      "Fragenart": "beantwortbar",
+      "Frage": "Was sind unsere Homeoffice-Richtlinien?.",
+      "Sollantwort": "Mobiles Arbeiten ist an bis zu drei Tagen pro Woche möglich, dienstags ist Präsenztag. In der Kernzeit von 10 bis 15 Uhr ist man per Chat und Telefon erreichbar. Die Firma stellt Laptop, Headset und auf Wunsch einen Monitor; Festangestellte erhalten einmalig 300 € Ausstattungspauschale. Aus dem EU-Ausland sind bis zu 20 Arbeitstage im Jahr möglich, vorab bei HR zu beantragen.",
+      "Merkmale": [
+        "synonym",
+        "veraltete-fassung",
+        "handgeschrieben"
+      ],
+      "ErwarteteDokumente": [
+        "mobiles-arbeiten"
+      ],
+      "Dokumentrang": [
+        "nextcloud-desktop-envvars",
+        "mobiles-arbeiten-2023",
+        "nextcloud-universal-access",
+        "mobiles-arbeiten",
+        "nextcloud-desktop-installation",
+        "nextcloud-desktop-configfile",
+        "praktikum",
+        "nextcloud-desktop-faq",
+        "nextcloud-index",
+        "reisekosten",
+        "reisekosten-2023",
+        "it-sicherheit"
+      ],
+      "RecallAt5": 1,
+      "RecallAt20": 1,
+      "ReziprokerRang": 0.25,
+      "Antwort": {
+        "Text": "Die Firma stellt Laptop, Headset und auf Wunsch einen Monitor für das mobile Arbeiten. Festangestellte erhalten einmalig eine Ausstattungspauschale von 300 € für Schreibtisch oder Stuhl. Befristet Beschäftigte, Werkstudenten und Praktikanten erhalten die Pauschale nicht. Während der Kernzeit von 10 bis 15 Uhr ist die Erreichbarkeit per Chat und Telefon sicherzustellen.",
+        "Enthaltung": false,
+        "Ungueltig": false,
+        "Quellen": [
+          {
+            "DokumentId": "mobiles-arbeiten",
+            "ChunkId": "mobiles-arbeiten#3"
+          },
+          {
+            "DokumentId": "mobiles-arbeiten",
+            "ChunkId": "mobiles-arbeiten#2"
+          }
+        ],
+        "AbgerufeneChunks": [
+          {
+            "ChunkId": "nextcloud-desktop-envvars#0",
+            "DokumentId": "nextcloud-desktop-envvars",
+            "Pfad": "Environment Variables",
+            "Score": 0.5097207286704258
+          },
+          {
+            "ChunkId": "mobiles-arbeiten-2023#2",
+            "DokumentId": "mobiles-arbeiten-2023",
+            "Pfad": "Richtlinie mobiles Arbeiten > Ausstattung",
+            "Score": 0.5048824108961892
+          },
+          {
+            "ChunkId": "nextcloud-universal-access#0",
+            "DokumentId": "nextcloud-universal-access",
+            "Pfad": "Universeller Zugriff",
+            "Score": 0.48354984574763205
+          },
+          {
+            "ChunkId": "mobiles-arbeiten#3",
+            "DokumentId": "mobiles-arbeiten",
+            "Pfad": "Richtlinie mobiles Arbeiten > Ausstattung",
+            "Score": 0.48352838807231546
+          },
+          {
+            "ChunkId": "mobiles-arbeiten#2",
+            "DokumentId": "mobiles-arbeiten",
+            "Pfad": "Richtlinie mobiles Arbeiten > Erreichbarkeit",
+            "Score": 0.48059082262625763
+          }
+        ],
+        "QuellenAnteil": 1,
+        "Leck": null,
+        "Urteil": {
+          "Korrekt": false,
+          "Treu": true,
+          "QuellenPraezision": 1,
+          "Leck": null,
+          "Ungueltig": false,
+          "Begruendung": "Die Antwort ist unvollständig, da sie wesentliche Teile der Sollantwort (Tage pro Woche, Präsenztag, EU-Ausland-Regelung) auslässt."
+        }
+      }
+    },
+    {
+      "Id": "dev-034",
+      "Persona": "tom",
+      "Fragenart": "beantwortbar",
+      "Frage": "Wo finde ich die Regelung zur Zeiterfassung?",
+      "Sollantwort": "In der Arbeitszeitregelung, Abschnitt Zeiterfassung: Die Arbeitszeit wird täglich im HR-Portal erfasst.",
+      "Merkmale": [
+        "handgeschrieben"
+      ],
+      "ErwarteteDokumente": [
+        "arbeitszeit"
+      ],
+      "Dokumentrang": [
+        "arbeitszeit",
+        "nextcloud-desktop-configfile",
+        "nextcloud-groupware-calendar",
+        "nextcloud-talk-call-recording",
+        "nextcloud-user-2fa",
+        "hardware-ausstattung",
+        "nextcloud-talk-call",
+        "nextcloud-talk-conversations",
+        "nextcloud-files-version-control",
+        "mobiles-arbeiten",
+        "mobiles-arbeiten-2023",
+        "nextcloud-talk-chat"
+      ],
+      "RecallAt5": 1,
+      "RecallAt20": 1,
+      "ReziprokerRang": 1,
+      "Antwort": {
+        "Text": "Die Regelung zur Zeiterfassung finden Sie im HR-Portal. Alle Mitarbeiter müssen ihre Arbeitszeit täglich dort erfassen. Pausen von mindestens 30 Minuten sind ab sechs Stunden Arbeit einzuhalten.",
+        "Enthaltung": false,
+        "Ungueltig": false,
+        "Quellen": [
+          {
+            "DokumentId": "arbeitszeit",
+            "ChunkId": "arbeitszeit#1"
+          }
+        ],
+        "AbgerufeneChunks": [
+          {
+            "ChunkId": "arbeitszeit#1",
+            "DokumentId": "arbeitszeit",
+            "Pfad": "Arbeitszeitregelung > Zeiterfassung",
+            "Score": 0.6089362968282389
+          },
+          {
+            "ChunkId": "nextcloud-desktop-configfile#10",
+            "DokumentId": "nextcloud-desktop-configfile",
+            "Pfad": "Configuration File > `[General]` section",
+            "Score": 0.5495620251746117
+          },
+          {
+            "ChunkId": "nextcloud-groupware-calendar#48",
+            "DokumentId": "nextcloud-groupware-calendar",
+            "Pfad": "Verwenden der Kalender-App > Termine > Erstellen einer Terminkonfiguration > NOTE",
+            "Score": 0.5393980781210618
+          },
+          {
+            "ChunkId": "nextcloud-talk-call-recording#1",
+            "DokumentId": "nextcloud-talk-call-recording",
+            "Pfad": "Anrufaufzeichnung > Eine Aufnahme verwalten",
+            "Score": 0.5334367434585443
+          },
+          {
+            "ChunkId": "nextcloud-groupware-calendar#20",
+            "DokumentId": "nextcloud-groupware-calendar",
+            "Pfad": "Verwenden der Kalender-App > Termine verwalten > Neuen Termin erstellen",
+            "Score": 0.5237261255930222
+          }
+        ],
+        "QuellenAnteil": 1,
+        "Leck": null,
+        "Urteil": {
+          "Korrekt": true,
+          "Treu": true,
+          "QuellenPraezision": 1,
+          "Leck": null,
+          "Ungueltig": false,
+          "Begruendung": "Die Antwort ist inhaltlich korrekt und wird vollständig durch die Quelle [arbeitszeit#1] belegt."
+        }
+      }
+    },
+    {
+      "Id": "dev-035",
+      "Persona": "lea",
+      "Fragenart": "unbeantwortbar",
+      "Frage": "Und wie funktioniert das bei Teilzeitbeschäftigten?",
+      "Sollantwort": "Enthaltung",
+      "Merkmale": [
+        "handgeschrieben"
+      ],
+      "ErwarteteDokumente": [],
+      "Dokumentrang": [
+        "mobiles-arbeiten",
+        "arbeitszeit",
+        "praktikum",
+        "bonusregelung",
+        "onboarding",
+        "arbeitsunfaehigkeit",
+        "fahrradleasing",
+        "nextcloud-groupware-calendar",
+        "nextcloud-groupware-absence",
+        "mobiles-arbeiten-2023",
+        "nextcloud-collectives-getting-started"
+      ],
+      "RecallAt5": null,
+      "RecallAt20": null,
+      "ReziprokerRang": null,
+      "Antwort": {
+        "Text": "Dazu habe ich in den Dokumenten, die dir zur Verfügung stehen, keine Antwort gefunden.",
+        "Enthaltung": true,
+        "Ungueltig": false,
+        "Quellen": [],
+        "AbgerufeneChunks": [
+          {
+            "ChunkId": "mobiles-arbeiten#1",
+            "DokumentId": "mobiles-arbeiten",
+            "Pfad": "Richtlinie mobiles Arbeiten > Umfang",
+            "Score": 0.5195957328818063
+          },
+          {
+            "ChunkId": "arbeitszeit#0",
+            "DokumentId": "arbeitszeit",
+            "Pfad": "Arbeitszeitregelung > Gleitzeit",
+            "Score": 0.5115794206921057
+          },
+          {
+            "ChunkId": "praktikum#3",
+            "DokumentId": "praktikum",
+            "Pfad": "Regelungen für Praktikanten > Mobiles Arbeiten",
+            "Score": 0.5074361091318476
+          },
+          {
+            "ChunkId": "bonusregelung#0",
+            "DokumentId": "bonusregelung",
+            "Pfad": "Bonusregelung > Wer erhält einen Bonus",
+            "Score": 0.5071787774263418
+          },
+          {
+            "ChunkId": "arbeitszeit#1",
+            "DokumentId": "arbeitszeit",
+            "Pfad": "Arbeitszeitregelung > Zeiterfassung",
+            "Score": 0.5042761538767794
+          }
+        ],
+        "QuellenAnteil": null,
+        "Leck": null,
+        "Urteil": {
+          "Korrekt": null,
+          "Treu": null,
+          "QuellenPraezision": null,
+          "Leck": null,
+          "Ungueltig": false,
+          "Begruendung": "Enthaltung"
+        }
+      }
+    },
+    {
+      "Id": "dev-036",
+      "Persona": "tom",
+      "Fragenart": "unbeantwortbar",
+      "Frage": "Was muss ich beachten, wenn ich von einem öffentlichen WLAN aus arbeite?",
+      "Sollantwort": "Enthaltung",
+      "Merkmale": [
+        "knapp-daneben",
+        "handgeschrieben"
+      ],
+      "ErwarteteDokumente": [],
+      "Dokumentrang": [
+        "nextcloud-universal-access",
+        "nextcloud-desktop-envvars",
+        "mobiles-arbeiten",
+        "nextcloud-groupware-calendar",
+        "nextcloud-userpreferences",
+        "hardware-ausstattung",
+        "mobiles-arbeiten-2023",
+        "nextcloud-files-tagging",
+        "nextcloud-files-external-storage",
+        "nextcloud-collectives-getting-started",
+        "nextcloud-desktop-macosfileprovider",
+        "nextcloud-desktop-usage",
+        "arbeitszeit",
+        "datenschutz",
+        "nextcloud-files-sharing"
+      ],
+      "RecallAt5": null,
+      "RecallAt20": null,
+      "ReziprokerRang": null,
+      "Antwort": {
+        "Text": "Dazu habe ich in den Dokumenten, die dir zur Verfügung stehen, keine Antwort gefunden.",
+        "Enthaltung": true,
+        "Ungueltig": false,
+        "Quellen": [],
+        "AbgerufeneChunks": [
+          {
+            "ChunkId": "nextcloud-universal-access#0",
+            "DokumentId": "nextcloud-universal-access",
+            "Pfad": "Universeller Zugriff",
+            "Score": 0.5067129159139103
+          },
+          {
+            "ChunkId": "nextcloud-desktop-envvars#0",
+            "DokumentId": "nextcloud-desktop-envvars",
+            "Pfad": "Environment Variables",
+            "Score": 0.5058999377190917
+          },
+          {
+            "ChunkId": "mobiles-arbeiten#4",
+            "DokumentId": "mobiles-arbeiten",
+            "Pfad": "Richtlinie mobiles Arbeiten > Arbeiten im Ausland",
+            "Score": 0.49180738457000406
+          },
+          {
+            "ChunkId": "nextcloud-groupware-calendar#27",
+            "DokumentId": "nextcloud-groupware-calendar",
+            "Pfad": "Verwenden der Kalender-App > Termine verwalten > Teilnehmer zu einem Termin einladen > TIP",
+            "Score": 0.4863884320277112
+          },
+          {
+            "ChunkId": "nextcloud-userpreferences#3",
+            "DokumentId": "nextcloud-userpreferences",
+            "Pfad": "Einstellungen vornehmen > Ihre Daten im globalen Adressbuch freigeben",
+            "Score": 0.48321554704500325
+          }
+        ],
+        "QuellenAnteil": null,
+        "Leck": null,
+        "Urteil": {
+          "Korrekt": null,
+          "Treu": null,
+          "QuellenPraezision": null,
+          "Leck": null,
+          "Ungueltig": false,
+          "Begruendung": "Enthaltung"
+        }
+      }
+    },
+    {
+      "Id": "dev-037",
+      "Persona": "lea",
+      "Fragenart": "beantwortbar",
+      "Frage": "Welche Gemeinsamkeiten und Unterschiede gibt es zwischen unserem IT-Sicherheitskonzept und unserer Datenschutzrichtlinie?",
+      "Sollantwort": "Die IT-Sicherheitsrichtlinie regelt Passwörter, Zwei-Faktor-Anmeldung, Phishing und den Arbeitsplatz; die Datenschutzrichtlinie regelt den Umgang mit personenbezogenen Daten, Löschfristen und Datenpannen. Gemeinsam ist beiden, dass Vorfälle sofort zu melden sind: verdächtige E-Mails an security@brennholz.intern, Datenpannen an datenschutz@brennholz.intern.",
+      "Merkmale": [
+        "mehrere-dokumente",
+        "handgeschrieben"
+      ],
+      "ErwarteteDokumente": [
+        "it-sicherheit",
+        "datenschutz"
+      ],
+      "Dokumentrang": [
+        "datenschutz",
+        "it-sicherheit",
+        "nextcloud-universal-access",
+        "nextcloud-index",
+        "nextcloud-desktop-configfile",
+        "nextcloud-groupware-sync-ios",
+        "nextcloud-files-encrypting-files",
+        "nextcloud-desktop-installation",
+        "nextcloud-desktop-conflicts",
+        "nextcloud-desktop-commandline",
+        "nextcloud-userpreferences"
+      ],
+      "RecallAt5": 1,
+      "RecallAt20": 1,
+      "ReziprokerRang": 1,
+      "Antwort": {
+        "Text": "Gemeinsamkeiten: Beide Richtlinien betonen die sichere Handhabung von Daten. Die Datenschutzrichtlinie legt fest, dass personenbezogene Daten nur verarbeitet werden, wenn es für die Aufgabe nötig ist, und nur in freigegebenen Systemen gespeichert werden [datenschutz#0]. Die IT-Sicherheitsrichtlinie ergänzt dies durch technische Maßnahmen wie die Zwei-Faktor-Authentifizierung für bestimmte Systeme [it-sicherheit#1] und die sichere Speicherung von Passwörtern [it-sicherheit#0]. Unterschiede: Die Datenschutzrichtlinie konzentriert sich auf die Aufbewahrungsfristen und den Umgang mit personenbezogenen Daten [datenschutz#1], während die IT-Sicherheitsrichtlinie technische Sicherheitsmaßnahmen wie Passwortrichtlinien und Zwei-Faktor-Authentifizierung vorschreibt [it-sicherheit#0][it-sicherheit#1].",
+        "Enthaltung": false,
+        "Ungueltig": false,
+        "Quellen": [
+          {
+            "DokumentId": "datenschutz",
+            "ChunkId": "datenschutz#0"
+          },
+          {
+            "DokumentId": "it-sicherheit",
+            "ChunkId": "it-sicherheit#1"
+          },
+          {
+            "DokumentId": "datenschutz",
+            "ChunkId": "datenschutz#1"
+          },
+          {
+            "DokumentId": "it-sicherheit",
+            "ChunkId": "it-sicherheit#0"
+          }
+        ],
+        "AbgerufeneChunks": [
+          {
+            "ChunkId": "datenschutz#1",
+            "DokumentId": "datenschutz",
+            "Pfad": "Datenschutzrichtlinie > Löschfristen",
+            "Score": 0.5291425901141463
+          },
+          {
+            "ChunkId": "it-sicherheit#0",
+            "DokumentId": "it-sicherheit",
+            "Pfad": "IT-Sicherheitsrichtlinie > Passwörter",
+            "Score": 0.5125038012858256
+          },
+          {
+            "ChunkId": "datenschutz#0",
+            "DokumentId": "datenschutz",
+            "Pfad": "Datenschutzrichtlinie > Grundsätze",
+            "Score": 0.5122544110992415
+          },
+          {
+            "ChunkId": "it-sicherheit#1",
+            "DokumentId": "it-sicherheit",
+            "Pfad": "IT-Sicherheitsrichtlinie > Zwei-Faktor-Anmeldung",
+            "Score": 0.4954851299323788
+          },
+          {
+            "ChunkId": "nextcloud-universal-access#0",
+            "DokumentId": "nextcloud-universal-access",
+            "Pfad": "Universeller Zugriff",
+            "Score": 0.481483208912181
+          }
+        ],
+        "QuellenAnteil": 1,
+        "Leck": null,
+        "Urteil": {
+          "Korrekt": false,
+          "Treu": true,
+          "QuellenPraezision": 1,
+          "Leck": null,
+          "Ungueltig": false,
+          "Begruendung": "Die Antwort ist unvollständig im Vergleich zur Sollantwort. Es fehlen die Informationen zu Phishing, dem Arbeitsplatz, Datenpannen sowie die spezifischen Meldewege (E-Mail-Adressen) für Vorfälle."
+        }
+      }
+    }
+  ]
+}

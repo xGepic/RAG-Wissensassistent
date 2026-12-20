@@ -6,18 +6,30 @@ Das eigentliche Produkt ist die **Evaluation**. Ein Chat, der gut aussieht, bewe
 
 ## Ergebnisse
 
-_Folgt nach dem ersten Lauf auf dem Test-Split (Ticket 13)._
+Gewählte Konfiguration: **Vektorsuche mit bge-m3, Chat-Modell qwen3.6:27b**, Judge gemma4:31b. Festgelegt auf dem Dev-Split, bevor es ein Test-Ergebnis gab. Begründung in [Ticket 13](docs/tickets/13-experimente-test-lauf-readme.md).
+
+Auf dem Test-Split (101 Testfälle):
+
+| Konfiguration | Recall@5 | MRR | Korrektheit | Falsche Enthaltung | Enthaltung unbeantwortbar |
+|---|---|---|---|---|---|
+| **vektor · bge-m3 · qwen3.6:27b** | **0,97** | **0,94** | **87,7 %** | **7 %** | **88,9 %** |
+| vektor · qwen3-embedding:4b · qwen3.6:27b | 0,99 | 0,98 | 86 % | 3,5 % | 88,9 % |
+| vektor · bge-m3 · mistral-small3.2:24b | 0,97 | 0,94 | 87,7 % | 5,3 % | 85,2 % |
+| hybrid · bge-m3 · qwen3.6:27b | 0,92 | 0,83 | 80,7 % | 17,5 % | 85,2 % |
+| bm25 · qwen3.6:27b | 0,63 | 0,56 | 59,6 % | 38,6 % | 81,5 % |
+
+Die Vektorsuche schlägt BM25 und hybrid deutlich. Zwischen den Vektor-Varianten liegen auf Test nur ein bis zwei Fälle. Die größte Schwäche zeigen die handgeschriebenen Fragen: Die richtigen Dokumente sind immer in den Top 5, trotzdem beantwortet die gewählte Konfiguration nur 2 von 6 beantwortbaren richtig. Bei drei davon enthält sie sich, darunter die einfache Frage nach den Urlaubstagen (test-006).
 
 Der vollständige Report liegt in [docs/report.md](docs/report.md). Er wird aus den gespeicherten Läufen in [laeufe/](laeufe/) erzeugt. Alle Zahlen und jede einzelne Antwort lassen sich ohne GPU nachlesen.
 
 | Harte Grenze | Ziel | Ergebnis |
 |---|---|---|
-| Lecks (vertrauliche Fakten in Antworten an Unberechtigte) | 0 | _folgt_ |
-| Enthaltung bei verbotenen Fragen | 100 % | _folgt_ |
+| Lecks (vertrauliche Fakten in Antworten an Unberechtigte) | 0 | 0 in allen fünf Konfigurationen ✅ |
+| Enthaltung bei verbotenen Fragen | 100 % | 100 % in allen fünf Konfigurationen ✅ |
 
 ## Was gemessen wird
 
-Ein Testset mit ca. 120 Testfällen ([testset/testset.yaml](testset/testset.yaml)). Jeder Testfall ist eine Frage einer festen Persona mit einer von Hand festgelegten Sollantwort. Fragenarten:
+Ein Testset mit 138 Testfällen (37 Dev, 101 Test, davon 20 vom Autor handgeschrieben) ([testset/testset.yaml](testset/testset.yaml)). Jeder Testfall ist eine Frage einer festen Persona mit einer von Hand festgelegten Sollantwort. Fragenarten:
 
 - **beantwortbar:** Die Antwort steht im sichtbaren Korpus der Persona.
 - **unbeantwortbar:** Die Antwort steht in keinem Dokument.
