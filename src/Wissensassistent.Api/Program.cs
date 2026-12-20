@@ -10,7 +10,7 @@ builder.Services.AddSingleton<ILlm>(_ => new OllamaLlm(
     cfg["Ollama:Embedding"], cfg["Ollama:Chat"]));
 builder.Services.AddSingleton(sp =>
 {
-    var modus = Enum.Parse<Suchmodus>(cfg["Suche:Modus"] ?? nameof(Suchmodus.Hybrid), ignoreCase: true);
+    var modus = Enum.Parse<Suchmodus>(cfg["Suche:Modus"] ?? nameof(Suchmodus.Vektor), ignoreCase: true);
     return new Assistent(new Suche(sp.GetRequiredService<Npgsql.NpgsqlDataSource>(), modus, sp.GetRequiredService<ILlm>()), sp.GetRequiredService<ILlm>());
 });
 

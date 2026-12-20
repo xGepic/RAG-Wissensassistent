@@ -11,10 +11,10 @@ public sealed partial class FakeLlm(Func<string, string>? chat = null) : ILlm
 
     public string EmbeddingModell => "fake";
 
-    public Task<float[][]> EmbedAsync(IReadOnlyList<string> texte, CancellationToken ct = default) =>
+    public Task<float[][]> EmbedAsync(IReadOnlyList<string> texte) =>
         Task.FromResult(texte.Select(Embed).ToArray());
 
-    public Task<string> ChatAsync(string system, string nachricht, JsonObject format, CancellationToken ct = default) =>
+    public Task<string> ChatAsync(string system, string nachricht, JsonObject format) =>
         Task.FromResult((chat ?? throw new InvalidOperationException("Kein Chat vorgegeben"))(nachricht));
 
     private static float[] Embed(string text)

@@ -8,9 +8,9 @@ namespace Wissensassistent.Core;
 public interface ILlm
 {
     string EmbeddingModell { get; }
-    Task<float[][]> EmbedAsync(IReadOnlyList<string> texte, CancellationToken ct = default);
+    Task<float[][]> EmbedAsync(IReadOnlyList<string> texte);
     /// Liefert die Rohantwort des Modells als JSON nach dem übergebenen JSON-Schema.
-    Task<string> ChatAsync(string system, string nachricht, JsonObject format, CancellationToken ct = default);
+    Task<string> ChatAsync(string system, string nachricht, JsonObject format);
 }
 
 /// Spricht die Ollama-HTTP-API an. HttpClient.BaseAddress zeigt auf den Ollama-Server.
@@ -18,19 +18,19 @@ public sealed class OllamaLlm(HttpClient http, string? embeddingModell, string? 
 {
     public string EmbeddingModell => embeddingModell ?? throw new InvalidOperationException("Kein Embedding-Modell konfiguriert");
 
-    public async Task<float[][]> EmbedAsync(IReadOnlyList<string> texte, CancellationToken ct = default)
+    public async Task<float[][]> EmbedAsync(IReadOnlyList<string> texte)
     {
         var antwort = await PostAsync("api/embed", new JsonObject
         {
             ["model"] = EmbeddingModell,
             ["input"] = new JsonArray([.. texte.Select(t => JsonValue.Create(t))]),
-        }, ct);
+        });
         var vektoren = antwort["embeddings"]!.Deserialize<float[][]>()!;
         if (vektoren.Length != texte.Count) throw new InvalidOperationException($"Ollama lieferte {vektoren.Length} statt {texte.Count} Embeddings");
         return vektoren;
     }
 
-    public async Task<string> ChatAsync(string system, string nachricht, JsonObject format, CancellationToken ct = default)
+    public async Task<string> ChatAsync(string system, string nachricht, JsonObject format)
     {
         var antwort = await PostAsync("api/chat", new JsonObject
         {
@@ -43,15 +43,15 @@ public sealed class OllamaLlm(HttpClient http, string? embeddingModell, string? 
             ["messages"] = new JsonArray(
                 new JsonObject { ["role"] = "system", ["content"] = system },
                 new JsonObject { ["role"] = "user", ["content"] = nachricht }),
-        }, ct);
+        });
         return antwort["message"]!["content"]!.GetValue<string>();
     }
 
-    private async Task<JsonNode> PostAsync(string pfad, JsonObject body, CancellationToken ct)
+    private async Task<JsonNode> PostAsync(string pfad, JsonObject body)
     {
-        using var res = await http.PostAsJsonAsync(pfad, body, ct);
+        using var res = await http.PostAsJsonAsync(pfad, body);
         if (!res.IsSuccessStatusCode)
-            throw new HttpRequestException($"Ollama {pfad}: {(int)res.StatusCode} {await res.Content.ReadAsStringAsync(ct)}");
-        return (await res.Content.ReadFromJsonAsync<JsonNode>(ct))!;
+            throw new HttpRequestException($"Ollama {pfad}: {(int)res.StatusCode} {await res.Content.ReadAsStringAsync()}");
+        return (await res.Content.ReadFromJsonAsync<JsonNode>())!;
     }
 }
