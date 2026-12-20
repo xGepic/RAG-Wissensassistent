@@ -11,15 +11,18 @@ using Wissensassistent.Core;
 namespace Wissensassistent.Tests;
 
 [Collection("Postgres")]
-public sealed class ApiTests(PostgresFixture fx)
+public sealed partial class ApiTests(PostgresFixture fx)
 {
     // Das Fake-LLM gibt den ganzen Kontext als Antwort zurück und nennt jeden Chunk darin als Quelle:
     // was beim LLM ankommt, landet so garantiert beim Nutzer.
     private static string KontextAlsAntwort(string nachricht)
     {
-        var ids = Regex.Matches(nachricht, @"^\[([^\]]+)\]", RegexOptions.Multiline).Select(m => m.Groups[1].Value).ToList();
+        var ids = ChunkKopf().Matches(nachricht).Select(m => m.Groups[1].Value).ToList();
         return JsonSerializer.Serialize(new { enthaltung = ids.Count == 0, antwort = nachricht, quellen = ids });
     }
+
+    [GeneratedRegex(@"^\[([^\]]+)\]", RegexOptions.Multiline)]
+    private static partial Regex ChunkKopf();
 
     private HttpClient Client() => new WebApplicationFactory<FrageAnfrage>()
         .WithWebHostBuilder(b =>

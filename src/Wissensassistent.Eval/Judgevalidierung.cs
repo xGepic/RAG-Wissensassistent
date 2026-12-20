@@ -84,7 +84,8 @@ public static class Judgevalidierung
     }
 
     // JSON-Strings sind gültige YAML-Skalare in doppelten Anführungszeichen.
-    private static string Skalar(string s) => JsonSerializer.Serialize(s, new JsonSerializerOptions { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping });
+    private static string Skalar(string s) => JsonSerializer.Serialize(s, SkalarOptionen);
+    private static readonly JsonSerializerOptions SkalarOptionen = new() { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
     private static string Block(string s)
     {

@@ -9,7 +9,7 @@ using Wissensassistent.Eval;
 //   report [--ausgabe docs/report.md]   erzeugt den Report aus laeufe/, ohne Modellaufruf
 // Ollama unter OLLAMA_URL (Standard http://localhost:11434), Postgres unter WISSEN_DB.
 var befehl = args.FirstOrDefault();
-var opt = Optionen(args.Skip(1).ToArray());
+var opt = Optionen([.. args.Skip(1)]);
 string? Opt(string name, string? standard = null) => opt.TryGetValue(name, out var w) ? w[^1] : standard;
 
 await using var db = Datenbank.Erstelle(Environment.GetEnvironmentVariable("WISSEN_DB") ?? Datenbank.StandardVerbindung);

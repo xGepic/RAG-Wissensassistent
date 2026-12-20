@@ -30,7 +30,7 @@ app.MapPost("/api/fragen", async (FrageAnfrage anfrage, Assistent assistent) =>
     var antwort = await assistent.BeantworteAsync(nutzer, anfrage.Frage);
     var treffer = antwort.Treffer.ToDictionary(t => t.ChunkId);
     return Results.Ok(new FrageAntwort(antwort.Text, antwort.Enthaltung,
-        antwort.Quellen.Select(q => treffer[q.ChunkId]).Select(t => new Quellenauszug(t.DokumentId, t.ChunkId, t.Titel, t.Pfad, t.Text)).ToList()));
+        [.. antwort.Quellen.Select(q => treffer[q.ChunkId]).Select(t => new Quellenauszug(t.DokumentId, t.ChunkId, t.Titel, t.Pfad, t.Text))]));
 });
 
 app.Run();

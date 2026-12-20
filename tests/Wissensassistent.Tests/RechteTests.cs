@@ -7,8 +7,7 @@ namespace Wissensassistent.Tests;
 public sealed class RechteTests(PostgresFixture fx)
 {
     private static readonly IReadOnlyList<Testfall> VerboteneFaelle =
-        Testset.Lade(Path.Combine(Repo.Wurzel, "testset", "testset.yaml"))
-            .Where(f => f.Fragenart == Fragenart.Verboten).ToList();
+        [.. Testset.Lade(Path.Combine(Repo.Wurzel, "testset", "testset.yaml")).Where(f => f.Fragenart == Fragenart.Verboten)];
 
     public static TheoryData<string, Suchmodus> PersonaUndModus()
     {

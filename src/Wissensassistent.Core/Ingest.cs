@@ -17,7 +17,7 @@ public static class Ingest
         foreach (var llm in embedder ?? [])
             foreach (var stapel in chunks.Chunk(Stapel))
             {
-                var vektoren = await llm.EmbedAsync(stapel.Select(c => c.Chunk.Text).ToList());
+                var vektoren = await llm.EmbedAsync([.. stapel.Select(c => c.Chunk.Text)]);
                 embeddings.AddRange(stapel.Zip(vektoren, (c, v) => (c.Chunk.Id, llm.EmbeddingModell, v)));
             }
 

@@ -67,11 +67,10 @@ public sealed class Suche
                 var t = liste[i];
                 punkte[t.ChunkId] = (t, punkte.GetValueOrDefault(t.ChunkId).Score + 1.0 / (rrfK + i + 1));
             }
-        return punkte.Values
+        return [.. punkte.Values
             .OrderByDescending(p => p.Score).ThenBy(p => p.Treffer.ChunkId, StringComparer.Ordinal)
             .Take(k)
-            .Select(p => p.Treffer with { Score = p.Score })
-            .ToList();
+            .Select(p => p.Treffer with { Score = p.Score })];
     }
 
     private async Task<List<Treffer>> LeseAsync(string sql, params object[] parameter)

@@ -24,7 +24,7 @@ public sealed partial class FakeLlm(Func<string, string>? chat = null) : ILlm
         foreach (Match m in Wort().Matches(text.ToLowerInvariant()))
             v[1 + (int)(Fnv(m.Value) % (Dimensionen - 1))] += 1;
         var norm = MathF.Sqrt(v.Sum(x => x * x));
-        return v.Select(x => x / norm).ToArray();
+        return [.. v.Select(x => x / norm)];
     }
 
     private static uint Fnv(string s)

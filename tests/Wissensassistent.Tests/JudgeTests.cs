@@ -15,7 +15,7 @@ public sealed class JudgeTests
     };
 
     private static Antwort Beantwortet(string text, params Treffer[] quellen) =>
-        new(text, quellen.Select(t => new Quellenangabe(t.DokumentId, t.ChunkId)).ToList(), false, false, [A, B]);
+        new(text, [.. quellen.Select(t => new Quellenangabe(t.DokumentId, t.ChunkId))], false, false, [A, B]);
 
     [Fact]
     public async Task Bewertet_Korrektheit_Treue_und_Quellenpraezision()

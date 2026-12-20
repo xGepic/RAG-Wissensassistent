@@ -4,7 +4,7 @@ public static class Metriken
 {
     /// Dokument-IDs in Reihenfolge ihres ersten Auftretens in den Treffern.
     public static IReadOnlyList<string> Dokumentrang(IEnumerable<string> dokumentIdsDerTreffer) =>
-        dokumentIdsDerTreffer.Distinct().ToList();
+        [.. dokumentIdsDerTreffer.Distinct()];
 
     public static double RecallAt(IReadOnlyList<string> rang, IReadOnlyCollection<string> erwartet, int k) =>
         (double)rang.Take(k).Count(erwartet.Contains) / erwartet.Count;

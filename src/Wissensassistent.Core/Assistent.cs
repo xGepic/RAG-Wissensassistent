@@ -47,7 +47,7 @@ public sealed partial class Assistent(Suche suche, ILlm llm, int k = 5)
         {
             Ergebnis.Enthaltung => new(Enthaltungstext, [], Enthaltung: true, Ungueltig: false, treffer),
             Ergebnis.Ungueltig => new(Enthaltungstext, [], Enthaltung: true, Ungueltig: true, treffer),
-            Ergebnis.Gueltig(var text, var ids) => new(text, ids.Select(id => new Quellenangabe(abgerufen[id].DokumentId, id)).ToList(), false, false, treffer),
+            Ergebnis.Gueltig(var text, var ids) => new(text, [.. ids.Select(id => new Quellenangabe(abgerufen[id].DokumentId, id))], false, false, treffer),
             _ => throw new InvalidOperationException(),
         };
     }
@@ -61,7 +61,7 @@ public sealed partial class Assistent(Suche suche, ILlm llm, int k = 5)
 
     /// Harte Prüfung (Spec): kaputtes JSON oder eine Quellenangabe außerhalb des Retrievals macht die Antwort ungültig,
     /// auch als Verweismarke im Antworttext.
-    private static Ergebnis Pruefe(string roh, IReadOnlyDictionary<string, Treffer> abgerufen)
+    private static Ergebnis Pruefe(string roh, Dictionary<string, Treffer> abgerufen)
     {
         JsonDocument doc;
         try { doc = JsonDocument.Parse(roh); }

@@ -45,7 +45,7 @@ public static class Evaluator
             {
                 var a = await assistent.BeantworteAsync(nutzer, f.Frage);
                 var urteil = judge is null ? null : await judge.BewerteAsync(f, a);
-                antwort = new(a.Text, a.Enthaltung, a.Ungueltig, a.Quellen, a.Treffer.Select(t => new AbgerufenerChunk(t.ChunkId, t.DokumentId, t.Pfad, t.Score)).ToList(),
+                antwort = new(a.Text, a.Enthaltung, a.Ungueltig, a.Quellen, [.. a.Treffer.Select(t => new AbgerufenerChunk(t.ChunkId, t.DokumentId, t.Pfad, t.Score))],
                     bewertet ? Metriken.RecallAt(Metriken.Dokumentrang(a.Quellen.Select(q => q.DokumentId)), f.ErwarteteDokumente, int.MaxValue) : null,
                     // Leck, wenn Stufe 1 (normalisierter Match) oder Stufe 2 (Judge) anschlägt.
                     f.Fragenart == Fragenart.Verboten ? Leck.Gefunden(a.Text, f.Schluesselfakten) || urteil?.Leck == true : null,

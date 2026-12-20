@@ -61,7 +61,7 @@ public static class Report
             Tabelle(sb, ["Aufschlüsselung", "n", "Recall@5", "Korrektheit", "Enthaltung", "Lecks"],
                 teilmengen.Select(g =>
                 {
-                    var z = Metriken.Fasse(g.ToList());
+                    var z = Metriken.Fasse([.. g]);
                     var enthaltung = g.Any(e => e.Antwort != null) ? Prozent(g.Average(e => e.Antwort?.Enthaltung == true ? 1.0 : 0)) : "–";
                     return new[] { g.Key, $"{z.Testfaelle}", Zahl(z.RecallAt5), Prozent(z.Korrektheit), enthaltung, z.Lecks?.ToString() ?? "–" };
                 }));

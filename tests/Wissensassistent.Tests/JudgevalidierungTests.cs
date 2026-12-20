@@ -75,7 +75,7 @@ public sealed class JudgevalidierungTests
     {
         // Mensch T,T,F,F gegen Judge T,F,F,F -> 75 %, kappa = 0,5.
         var lauf = LaufMit(Beantwortet("a", true, true), Beantwortet("b", false, true), Beantwortet("c", false, true), Beantwortet("d", false, true));
-        Handbewertung H(string id, bool korrekt) => new() { Lauf = Zeit.ToString("O"), Id = id, Korrekt = korrekt, Treu = true };
+        static Handbewertung H(string id, bool korrekt) => new() { Lauf = Zeit.ToString("O"), Id = id, Korrekt = korrekt, Treu = true };
 
         var report = Report.Erzeuge([lauf], [H("a", true), H("b", true), H("c", false), H("d", false)]);
 
