@@ -6,24 +6,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wissensassistent · Brennholz Software GmbH</title>
   <style>
+    /* Hell und dunkel: ohne Wahl wie das System, sonst wie der Schalter in der App-Leiste (data-thema auf html). */
     :root {
-      --grund: #faf9f8;
-      --karte: #fff;
-      --text: #242424;
-      --text2: #616161;
-      --linie: #e0e0e0;
-      --linie2: #f0f0f0;
-      --marke: #0f6cbd;
-      --marke-dunkel: #0c3b5e;
-      --marke-hell: #ebf3fc;
-      --leiste: #11294a;
-      --gut: #107c10;
-      --gut-hell: #f1faf1;
-      --schlecht: #c50f1f;
-      --schlecht-hell: #fdf3f4;
+      color-scheme: light dark;
+      --grund: light-dark(#faf9f8, #141414);
+      --karte: light-dark(#fff, #242424);
+      --text: light-dark(#242424, #ebebeb);
+      --text2: light-dark(#616161, #adadad);
+      --linie: light-dark(#e0e0e0, #3a3a3a);
+      --linie2: light-dark(#f0f0f0, #2e2e2e);
+      --marke: light-dark(#0f6cbd, #2886de);
+      --marke-dunkel: light-dark(#0c3b5e, #b4d6fa);
+      --marke-hell: light-dark(#ebf3fc, #0e2a45);
+      --leiste: light-dark(#11294a, #0a1f36);
+      --gut: light-dark(#107c10, #54b054);
+      --gut-hell: light-dark(#f1faf1, #0f2a0f);
+      --schlecht: light-dark(#c50f1f, #f1707b);
+      --schlecht-hell: light-dark(#fdf3f4, #3b1418);
       --schatten: 0 1px 2px rgba(0, 0, 0, .12), 0 0 2px rgba(0, 0, 0, .08);
       --schatten-hoch: 0 4px 8px rgba(0, 0, 0, .12), 0 0 2px rgba(0, 0, 0, .1);
       --r: 8px;
+    }
+
+    :root[data-thema="hell"] {
+      color-scheme: light;
+    }
+
+    :root[data-thema="dunkel"] {
+      color-scheme: dark;
     }
 
     * {
@@ -43,7 +53,7 @@
     }
 
     ::selection {
-      background: #b4d6fa;
+      background: light-dark(#b4d6fa, #1f4f80);
       color: var(--text);
     }
 
@@ -59,7 +69,7 @@
     }
 
     ::-webkit-scrollbar-thumb {
-      background: #c7c7c7;
+      background: light-dark(#c7c7c7, #555555);
       border: 3px solid var(--grund);
       border-radius: 8px;
     }
@@ -121,6 +131,54 @@
       color: #c8d4e3;
     }
 
+    .schalter {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-left: 8px;
+      font-size: 12px;
+    }
+
+    .schalter a {
+      color: #c8d4e3;
+      text-decoration: none;
+    }
+
+    .schalter a[aria-current],
+    .schalter a:hover {
+      color: #fff;
+    }
+
+    .schalter a[aria-current] {
+      font-weight: 600;
+    }
+
+    .schalter .trenner {
+      margin: 0 6px;
+      color: #6d8aa8;
+    }
+
+    .thema-knopf {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border: 1px solid #3a5272;
+      border-radius: 4px;
+      background: transparent;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .thema-knopf:hover {
+      background: rgba(255, 255, 255, .1);
+    }
+
+    .schalter :focus-visible {
+      outline-color: #fff;
+    }
+
     .punkt {
       width: 8px;
       height: 8px;
@@ -141,7 +199,7 @@
       height: calc(100vh - 48px);
       padding: 12px 8px;
       border-right: 1px solid var(--linie);
-      background: #f5f5f5;
+      background: light-dark(#f5f5f5, #1c1c1c);
     }
 
     nav.leiste a {
@@ -157,11 +215,11 @@
     }
 
     nav.leiste a:hover {
-      background: #ebebeb;
+      background: light-dark(#ebebeb, #2a2a2a);
     }
 
     nav.leiste a[aria-current="true"] {
-      background: #fff;
+      background: var(--karte);
       font-weight: 600;
       box-shadow: var(--schatten);
     }
@@ -241,7 +299,7 @@
       border-radius: 14px;
       font-size: 12px;
       color: var(--text);
-      background: #fff;
+      background: var(--karte);
     }
 
     .chip svg.i {
@@ -265,7 +323,7 @@
       padding: 0 16px;
       border-radius: 4px;
       border: 1px solid var(--linie);
-      background: #fff;
+      background: var(--karte);
       color: var(--text);
       font: 600 14px/1 inherit;
       font-family: inherit;
@@ -275,7 +333,7 @@
     }
 
     .knopf:hover {
-      background: #f5f5f5;
+      background: light-dark(#f5f5f5, #333333);
     }
 
     .knopf.primaer {
@@ -289,15 +347,15 @@
     }
 
     .knopf:disabled {
-      background: #f0f0f0;
-      border-color: #e0e0e0;
-      color: #bdbdbd;
+      background: light-dark(#f0f0f0, #2b2b2b);
+      border-color: var(--linie);
+      color: light-dark(#bdbdbd, #666666);
       cursor: not-allowed;
     }
 
     .vorschau {
       border-radius: var(--r);
-      background: #f5f5f5;
+      background: light-dark(#f5f5f5, #1c1c1c);
       padding: 16px;
       font-size: 13px;
     }
@@ -325,7 +383,7 @@
 
     .blase.antwort {
       margin-top: 10px;
-      background: #fff;
+      background: var(--karte);
     }
 
     .blase .wer {
@@ -502,7 +560,7 @@
     }
 
     .pivot button:hover {
-      background: #f5f5f5;
+      background: light-dark(#f5f5f5, #2a2a2a);
       color: var(--text);
     }
 
@@ -549,7 +607,7 @@
       position: relative;
       height: 20px;
       background: linear-gradient(90deg, var(--linie2) 1px, transparent 1px) 0 0 / 25% 100%;
-      border-left: 1px solid #bdbdbd;
+      border-left: 1px solid light-dark(#bdbdbd, #555555);
     }
 
     .fuellung {
@@ -746,7 +804,7 @@
     }
 
     .daten tbody tr:hover {
-      background: #f5f5f5;
+      background: light-dark(#f5f5f5, #1d2733);
     }
 
     .daten tr.gewaehlt td {
@@ -782,9 +840,9 @@
       width: 100%;
       font: inherit;
       color: var(--text);
-      background: #fff;
-      border: 1px solid #d1d1d1;
-      border-bottom-color: #616161;
+      background: var(--karte);
+      border: 1px solid light-dark(#d1d1d1, #4a4a4a);
+      border-bottom-color: light-dark(#616161, #9e9e9e);
       border-radius: 4px;
       padding: 6px 10px;
     }
@@ -806,7 +864,7 @@
     }
 
     textarea::placeholder {
-      color: #707070;
+      color: light-dark(#707070, #8f8f8f);
     }
 
     .feld {
@@ -821,12 +879,12 @@
     }
 
     .rechte .chip.aus {
-      color: #707070;
+      color: light-dark(#707070, #8f8f8f);
       border-style: dashed;
     }
 
     .rechte .chip.an {
-      border-color: #b4d6fa;
+      border-color: light-dark(#b4d6fa, #1f4f80);
       background: var(--marke-hell);
       color: var(--marke-dunkel);
     }
@@ -838,7 +896,7 @@
       margin: 16px 0 0;
       padding: 8px 12px;
       border-radius: 4px;
-      background: #f5f5f5;
+      background: light-dark(#f5f5f5, #1c1c1c);
       font-size: 13px;
       color: var(--text2);
     }
@@ -851,7 +909,7 @@
     .laeuft {
       width: 16px;
       height: 16px;
-      border: 2px solid #b4d6fa;
+      border: 2px solid light-dark(#b4d6fa, #1f4f80);
       border-top-color: var(--marke);
       border-radius: 50%;
       animation: dreh 1s linear infinite;
@@ -875,14 +933,14 @@
       white-space: pre-wrap;
       padding: 16px;
       border-radius: var(--r);
-      background: #fff;
+      background: var(--karte);
       border: 1px solid var(--linie);
       font-size: 15px;
       line-height: 24px;
     }
 
     .antwort.enthaltung {
-      background: #f5f5f5;
+      background: light-dark(#f5f5f5, #1c1c1c);
       color: var(--text2);
     }
 
@@ -891,7 +949,7 @@
       min-width: 22px;
       height: 20px;
       padding: 0 5px;
-      border: 1px solid #b4d6fa;
+      border: 1px solid light-dark(#b4d6fa, #1f4f80);
       border-radius: 4px;
       background: var(--marke-hell);
       color: var(--marke-dunkel);
@@ -902,7 +960,7 @@
     }
 
     .verweis:hover {
-      background: #cfe4fa;
+      background: light-dark(#cfe4fa, #173a5e);
     }
 
     .quellen h3 {
@@ -913,7 +971,7 @@
     .quellen details {
       border: 1px solid var(--linie);
       border-radius: 4px;
-      background: #fff;
+      background: var(--karte);
       margin-bottom: 6px;
     }
 
@@ -937,7 +995,7 @@
       margin: 0;
       padding: 0 12px 12px;
       font: 13px/20px "Cascadia Mono", Consolas, ui-monospace, monospace;
-      color: #424242;
+      color: light-dark(#424242, #c8c8c8);
     }
 
     .seite-info h3 {
@@ -965,15 +1023,15 @@
       padding: 8px 10px;
       border: 1px solid var(--linie);
       border-radius: 4px;
-      background: #fff;
+      background: var(--karte);
       font: inherit;
       color: var(--text);
       cursor: pointer;
     }
 
     .beispiele button:hover {
-      background: #f5f5f5;
-      border-color: #c7c7c7;
+      background: light-dark(#f5f5f5, #333333);
+      border-color: light-dark(#c7c7c7, #555555);
     }
 
     .beispiele small {
@@ -1141,6 +1199,7 @@
     <span class="name">Wissensassistent</span>
     <span class="firma">Brennholz Software GmbH</span>
     <span class="status"><span class="punkt" aria-hidden="true"></span><span>Läuft lokal · keine Cloud</span></span>
+    <span class="schalter" id="schalter"></span>
   </header>
 
   <div class="rahmen">
@@ -1292,6 +1351,48 @@
     const BASIS = location.pathname.replace(/\/?(index\.html)?$/, '/');
     // Die englische Fassung liegt in en/ und teilt sich die Daten mit der deutschen (data-daten="../").
     const DATEN = BASIS + (document.documentElement.dataset.daten ?? '');
+
+    // Sprache (nur statisch: die Fassung mit API ist nur deutsch) und Thema, rechts in der App-Leiste.
+    // Ohne gespeicherte Wahl folgt das Thema dem System; der Schalter legt es fest, für beide Demos der Website.
+    {
+      const wurzel = document.documentElement, englisch = wurzel.lang === 'en', schluessel = 'demo-thema';
+      try { const t = localStorage.getItem(schluessel); if (t === 'hell' || t === 'dunkel') wurzel.dataset.thema = t; } catch { /* kein Speicher, dann wie das System */ }
+      const dunkel = () => (wurzel.dataset.thema ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dunkel' : 'hell')) === 'dunkel';
+      const knopf = document.createElement('button');
+      knopf.type = 'button'; knopf.className = 'thema-knopf';
+      const zeige = () => {
+        const d = dunkel();
+        knopf.innerHTML = d // Sonne: zum hellen Thema; Mond: zum dunklen
+          ? '<svg class="i" aria-hidden="true" viewBox="0 0 20 20" style="width:18px;height:18px"><path d="M10 6.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zM10 2v1.5M10 16.5V18M2 10h1.5M16.5 10H18M4.3 4.3l1.1 1.1M14.6 14.6l1.1 1.1M4.3 15.7l1.1-1.1M14.6 5.4l1.1-1.1"/></svg>'
+          : '<svg class="i" aria-hidden="true" viewBox="0 0 20 20" style="width:18px;height:18px"><path d="M16 12.5A6.5 6.5 0 0 1 7.5 4a6.5 6.5 0 1 0 8.5 8.5z"/></svg>';
+        knopf.title = d ? (englisch ? 'Switch to the light theme' : 'Zum hellen Design wechseln') : (englisch ? 'Switch to the dark theme' : 'Zum dunklen Design wechseln');
+        knopf.setAttribute('aria-label', knopf.title);
+      };
+      knopf.addEventListener('click', () => {
+        wurzel.dataset.thema = dunkel() ? 'hell' : 'dunkel';
+        try { localStorage.setItem(schluessel, wurzel.dataset.thema); } catch { /* gilt dann nur für diese Seite */ }
+        zeige();
+      });
+      matchMedia('(prefers-color-scheme: dark)').addEventListener('change', zeige);
+      zeige();
+      if (STATISCH) {
+        // Die deutsche Fassung liegt in BASIS, die englische in BASIS + en/; der gewählte Bereich (#…) bleibt.
+        const nav = document.createElement('nav');
+        nav.setAttribute('aria-label', englisch ? 'Language' : 'Sprache');
+        const ziel = englisch ? BASIS.replace(/en\/$/, '') : BASIS + 'en/';
+        for (const [code, aktiv] of [['de', !englisch], ['en', englisch]]) {
+          const a = document.createElement('a');
+          a.textContent = code.toUpperCase(); a.hreflang = code; a.lang = code;
+          a.href = aktiv ? BASIS : ziel;
+          if (aktiv) a.setAttribute('aria-current', 'true');
+          a.addEventListener('click', () => { a.href = (aktiv ? BASIS : ziel) + location.hash; });
+          if (code === 'en') nav.append(Object.assign(document.createElement('span'), { className: 'trenner', textContent: '/' }));
+          nav.append(a);
+        }
+        $('schalter').append(nav);
+      }
+      $('schalter').append(knopf);
+    }
     const persona = $('persona'), frage = $('frage'), senden = $('senden'), ergebnis = $('ergebnis'), status = $('status');
     const BEREICHE = { alle: 'Alle', it: 'IT', hr: 'Personal', finanzen: 'Finanzen', gf: 'Geschäftsführung' };
     const prozent = (x, s = 1) => x == null ? '–' : (x * 100).toLocaleString('de-DE', { maximumFractionDigits: s }) + ' %';
@@ -1430,7 +1531,7 @@
           td.append(prozent(w.anteil, 0), el('small', null, `${Math.round(w.anteil * w.n)} von ${w.n}`));
           td.className = 'zahl';
           td.style.background = STUFEN[stufeIndex(w.anteil)];
-          td.style.color = stufeIndex(w.anteil) >= 4 ? '#fff' : 'var(--text)';
+          td.style.color = stufeIndex(w.anteil) >= 4 ? '#fff' : '#242424'; // die Stufen sind auch im dunklen Thema hell
         });
       }
       wrap.append(t); k.append(wrap);
