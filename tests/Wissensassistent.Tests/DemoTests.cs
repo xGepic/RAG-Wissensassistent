@@ -24,7 +24,7 @@ public sealed class DemoTests
 
         var englisch = Demo.Uebersetze(html, DemoEnglisch.Texte);
 
-        Assert.Contains("Answers from internal documents", englisch);
+        Assert.Contains("An assistant that knows the company's documents", englisch);
     }
 
     [Fact]

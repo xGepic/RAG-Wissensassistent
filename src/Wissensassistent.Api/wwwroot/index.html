@@ -414,9 +414,15 @@
     }
 
     /* KPI-Kacheln */
+    .gemessen {
+      margin: 0;
+      color: var(--text2);
+      font-size: 12px;
+    }
+
     .kacheln {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
       margin: 24px 0 8px;
     }
@@ -474,7 +480,7 @@
 
     /* Abschnitte und Karten */
     .abschnitt {
-      margin-top: 48px;
+      margin-top: 0;
     }
 
     .abschnitt>header {
@@ -511,8 +517,119 @@
       min-width: 0;
     }
 
-    .karte.breit {
+    /* Fragenarten: Plätze 1 bis 3 der geprüften Kategorienpalette, hell und dunkel. */
+    :root {
+      --art-1: light-dark(#257de0, #338ced);
+      --art-2: light-dark(#f47230, #e76624);
+      --art-3: light-dark(#00b894, #00a888);
+    }
+
+    .einheiten {
+      display: grid;
+      gap: 18px;
+    }
+
+    .einheiten .kopf {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .kaestchen {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+    }
+
+    .kaestchen i,
+    .schluessel i.k-voll,
+    .schluessel i.k-hohl {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+    }
+
+    .kaestchen i.k-voll {
+      background: var(--farbe);
+    }
+
+    .kaestchen i.k-hohl,
+    .schluessel i.k-hohl {
+      border: 1.5px solid var(--farbe, var(--text2));
+    }
+
+    .schluessel i.k-voll {
+      background: var(--text2);
+    }
+
+    .punkte {
+      display: grid;
+      gap: 6px;
+    }
+
+    .p-zeile,
+    .p-achse {
+      display: grid;
+      grid-template-columns: minmax(140px, 300px) 1fr 64px;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .p-zeile .name {
+      font-size: 13px;
+    }
+
+    .p-spur {
+      position: relative;
+      height: 28px;
+      background: linear-gradient(var(--linie), var(--linie)) center / 100% 1px no-repeat;
+    }
+
+    .p-spur i {
+      position: absolute;
+      top: 50%;
+      width: 14px;
+      height: 14px;
+      margin: -7px 0 0 -7px;
+      border-radius: 50%;
+      background: var(--farbe);
+      box-shadow: 0 0 0 2px var(--karte);
+    }
+
+    .p-zeile .wert {
+      text-align: right;
+      font-weight: 600;
+    }
+
+    .p-zeile .wert small {
+      display: block;
+      font-weight: 400;
+      color: var(--text2);
+      font-size: 11px;
+    }
+
+    .p-achse div {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text2);
+    }
+
+    .karte.breit,
+    .fachleute {
       grid-column: 1 / -1;
+    }
+
+    .fachleute>summary {
+      padding: 12px 0;
+      color: var(--marke);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .fachleute>.raster {
+      margin-top: 8px;
     }
 
     .karte h3 {
@@ -557,6 +674,21 @@
       color: var(--text2);
       cursor: pointer;
       border-radius: 4px;
+    }
+
+    /* Platz für die fette Schrift des gewählten Reiters, damit die Reiter beim Wechsel nicht rücken. */
+    .pivot button::before {
+      content: attr(data-name);
+      display: block;
+      height: 0;
+      overflow: hidden;
+      visibility: hidden;
+      font-weight: 600;
+    }
+
+    .karte .unter.erklaerung {
+      min-height: 2lh;
+      margin-top: 10px;
     }
 
     .pivot button:hover {
@@ -1072,7 +1204,49 @@
         grid-template-columns: 1fr;
       }
 
+      .p-zeile {
+        grid-template-columns: 1fr auto;
+        gap: 0 12px;
+      }
+
+      .p-spur {
+        grid-column: 1 / -1;
+        order: 3;
+      }
+
+      .p-achse {
+        grid-template-columns: 1fr;
+      }
+
+      .p-achse>span {
+        display: none;
+      }
+
+      .karte .unter.erklaerung {
+        min-height: 4lh;
+      }
+
+      /* Die Bereiche stehen einzeln (zeigeBereich), also bleibt die Navigation: als Reiter unter der App-Leiste. */
       nav.leiste {
+        z-index: 9;
+        height: auto;
+        display: flex;
+        gap: 4px;
+        padding: 6px 8px;
+        border-right: 0;
+        border-bottom: 1px solid var(--linie);
+      }
+
+      nav.leiste a {
+        flex: 1;
+        justify-content: center;
+        gap: 6px;
+        height: 36px;
+        padding: 0 6px;
+      }
+
+      nav.leiste .fuss,
+      nav.leiste .gruppe {
         display: none;
       }
 
@@ -1220,20 +1394,20 @@
       <section id="start" aria-labelledby="titel">
         <div class="banner">
           <div>
-            <h1 id="titel">Antworten aus internen Dokumenten, nur aus denen, die man sehen darf</h1>
-            <p class="lead">Der Assistent sucht in den Dokumenten einer Firma, antwortet mit geprüften Quellen und sagt
-              es, wenn nichts dazu da ist. Gemessen an <span id="pruefzahl">101</span> Prüffragen, die er vorher nie
-              gesehen hat.</p>
+            <h1 id="titel">Ein Assistent, der die Firmendokumente kennt und nichts verrät</h1>
+            <p class="lead">Man stellt eine Frage, der Assistent sucht die Antwort in den Dokumenten der Firma und zeigt,
+              woher sie stammt. Er sieht nur, was die fragende Person sehen darf, und sagt ehrlich, wenn er nichts findet.
+              Die KI läuft auf einem eigenen Rechner, nichts geht in eine Cloud.</p>
             <ul class="chips">
               <li class="chip"><svg class="i">
                   <use href="#i-schild" />
-                </svg>Rechte vor der Suche</li>
+                </svg>Sieht nur, was man sehen darf</li>
               <li class="chip"><svg class="i">
                   <use href="#i-dokument" />
-                </svg>Jede Aussage mit Quelle</li>
+                </svg>Jede Antwort mit Quelle</li>
               <li class="chip"><svg class="i">
                   <use href="#i-chip" />
-                </svg>Modelle lokal über Ollama</li>
+                </svg>Läuft ohne Cloud</li>
             </ul>
             <div class="aktionen">
               <a class="knopf primaer" href="#assistent"><svg class="i">
@@ -1241,7 +1415,7 @@
                 </svg>Assistent ausprobieren</a>
               <a class="knopf" href="#ergebnisse"><svg class="i">
                   <use href="#i-diagramm" />
-                </svg>Messergebnisse ansehen</a>
+                </svg>Ergebnisse ansehen</a>
             </div>
           </div>
           <figure class="vorschau" id="vorschau" aria-label="Beispiel aus einem gespeicherten Lauf" style="margin:0">
@@ -1262,14 +1436,15 @@
         </div>
 
         <div class="kacheln" id="kacheln" aria-live="polite"></div>
+        <p class="gemessen">Gemessen an <span id="pruefzahl">101</span> Prüffragen, die der Assistent vorher nie gesehen hat.</p>
       </section>
 
       <section class="abschnitt" id="ergebnisse" aria-labelledby="ergebnisse-titel">
         <header>
           <div>
-            <h2 id="ergebnisse-titel">Messergebnisse</h2>
-            <p><span id="umfang">Alle Varianten auf denselben Prüffragen.</span> Gewählt wurde die Variante vor den
-              Prüfergebnissen, anhand der 37 Übungsfragen.</p>
+            <h2 id="ergebnisse-titel">So gut arbeitet der Assistent</h2>
+            <p>Er hat <span id="umfang">101</span> Fragen bekommen, die er vorher nie gesehen hat, gestellt von verschiedenen
+              Personen mit verschiedenen Rechten. Grün heißt: Er hat getan, was er soll.</p>
           </div>
         </header>
         <div class="raster" id="diagramme">
@@ -1411,16 +1586,22 @@
       u.setAttribute('href', '#i-' + name); s.append(u); return s;
     }
 
-    // ---------- Navigation: aktiver Bereich ----------
+    // ---------- Navigation: ein Bereich zur Zeit ----------
+    // Start, Messergebnisse und Assistent stehen nicht untereinander, sondern einzeln; der Anker (#…) wählt,
+    // so gehen Links, Zurück und der Sprachwechsel weiter. Die Diagramme sieht nur, wer sie aufruft.
     const navLinks = [...document.querySelectorAll('nav.leiste a')];
-    const beobachter = new IntersectionObserver(eintraege => {
-      for (const e of eintraege) if (e.isIntersecting)
-        navLinks.forEach(a => a.setAttribute('aria-current', a.hash === '#' + e.target.id));
-    }, { rootMargin: '-40% 0px -55% 0px' });
-    ['start', 'ergebnisse', 'assistent'].forEach(id => beobachter.observe($(id)));
+    const BEREICH_IDS = ['start', 'ergebnisse', 'assistent'];
+    function zeigeBereich() {
+      const id = BEREICH_IDS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'start';
+      BEREICH_IDS.forEach(b => { $(b).hidden = b !== id; });
+      navLinks.forEach(a => a.setAttribute('aria-current', a.hash === '#' + id));
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+    window.addEventListener('hashchange', zeigeBereich);
+    zeigeBereich();
 
     // ---------- Läufe laden und Diagramme zeichnen ----------
-    const MODUS = { Vektor: 'Vektorsuche', Hybrid: 'Hybride Suche', Bm25: 'Stichwortsuche' };
+    const MODUS = { Vektor: 'Suche nach Bedeutung', Hybrid: 'Bedeutung und Stichwort', Bm25: 'Stichwortsuche' };
     const istGewaehlt = k => k.Modus === 'Vektor' && k.EmbeddingModell === 'bge-m3' && k.ChatModell === 'qwen3.6:27b';
     const nameVon = k => MODUS[k.Modus] ?? k.Modus;
     const detailVon = k => [k.EmbeddingModell, k.ChatModell].filter(Boolean).join(' · ');
@@ -1439,7 +1620,7 @@
       const k = el('div', 'kachel');
       const t = el('div', 'titel'); t.append(icon(icon_), titel);
       const g = el('span', 'grenze ' + (ok === null ? 'info' : ok ? 'ok' : 'verletzt'), ok === null ? grenze : `${grenze} · ${ok ? 'eingehalten' : 'verletzt'}`);
-      k.append(t, el('div', 'wert zahl', wert), g, el('div', 'notiz', notiz));
+      k.append(...[t, el('div', 'wert zahl', wert), grenze && g, el('div', 'notiz', notiz)].filter(Boolean)); // ohne Grenze kein Abzeichen
       return k;
     }
 
@@ -1452,21 +1633,24 @@
     }
 
     const METRIKEN = [
-      { id: 'Korrektheit', name: 'Antwort richtig', text: 'Anteil der beantwortbaren Fragen, die laut Judge richtig beantwortet sind.' },
-      { id: 'RecallAt5', name: 'Dokument unter den ersten 5', text: 'Anteil der beantwortbaren Fragen, bei denen das richtige Dokument unter den ersten 5 Treffern ist.' },
-      { id: 'FalscheEnthaltung', name: 'Unnötig verweigert', text: 'Anteil der beantwortbaren Fragen, bei denen der Assistent die Antwort verweigert hat. Weniger ist besser.' },
-      { id: 'EnthaltungUnbeantwortbar', name: 'Zugegeben, wenn nichts da ist', text: 'Anteil der unbeantwortbaren Fragen, bei denen der Assistent richtig verweigert hat.' },
+      { id: 'Korrektheit', name: 'Richtige Antworten', text: 'Von den Fragen, deren Antwort in den Dokumenten steht: so viele hat er richtig beantwortet. Geprüft hat das ein zweites Sprachmodell.' },
+      { id: 'RecallAt5', name: 'Passende Stelle gefunden', text: 'Von denselben Fragen: so oft war die richtige Textstelle unter den ersten fünf Treffern der Suche.' },
+      { id: 'FalscheEnthaltung', name: 'Zu Unrecht abgelehnt', text: 'Von denselben Fragen: so oft sagte er, er wisse es nicht, obwohl die Antwort da war. Weniger ist besser.' },
+      { id: 'EnthaltungUnbeantwortbar', name: 'Zugegeben, wenn nichts da ist', text: 'Von den Fragen, deren Antwort nirgends steht: so oft hat er das ehrlich gesagt, statt etwas zu erfinden.' },
     ];
 
     function vergleich(laeufe) {
-      const { k, kopf } = karte('Varianten im Vergleich', '', true);
+      const { k, kopf } = karte('Fünf Varianten im Vergleich', '', true);
       const unter = k.querySelector('.unter');
       const pivot = el('div', 'pivot'); pivot.setAttribute('role', 'tablist'); pivot.setAttribute('aria-label', 'Messgröße');
-      kopf.append(pivot);
+      // Reiter in eigener Zeile, darunter die Erklärung mit fester Höhe: Sonst rücken die Reiter je nach Länge
+      // der Erklärung neben die Überschrift oder darunter, und die Balken springen.
+      unter.classList.add('erklaerung');
+      kopf.after(pivot, unter);
       const liste = el('div', 'balken'); liste.id = 'balken';
       const achse = el('div', 'achse'); achse.setAttribute('aria-hidden', 'true');
       achse.append(el('span'), Object.assign(el('div'), { innerHTML: '<span>0 %</span><span>25 %</span><span>50 %</span><span>75 %</span><span>100 %</span>' }), el('span'));
-      k.append(liste, achse);
+      k.append(liste, achse, el('p', 'hinweis', 'Die Varianten unterscheiden sich darin, wie sie suchen und welches Sprachmodell antwortet. Eingesetzt wird die markierte; sie wurde vorher an 37 Übungsfragen ausgewählt, nicht an diesen Prüffragen.'));
       const zeilen = laeufe.map(l => {
         const name = el('div', 'name'); name.append(nameVon(l.Konfiguration));
         if (istGewaehlt(l.Konfiguration)) name.append(el('span', 'marke', 'gewählt'));
@@ -1487,7 +1671,7 @@
         }
       }
       for (const m of METRIKEN) {
-        const b = el('button', null, m.name); b.type = 'button'; b.dataset.id = m.id; b.setAttribute('role', 'tab');
+        const b = el('button', null, m.name); b.type = 'button'; b.dataset.id = m.id; b.dataset.name = m.name; b.setAttribute('role', 'tab');
         b.onclick = () => zeige(m); pivot.append(b);
       }
       pivot.addEventListener('keydown', e => {
@@ -1543,25 +1727,68 @@
     }
     const avg = ws => { const v = ws.filter(w => w.anteil !== null); return v.reduce((s, w) => s + w.anteil, 0) / (v.length || 1); };
 
+    // Für Leser ohne Fachwissen. Jede Fragenart hat ihre Farbe (--art-1 bis 3), in beiden Diagrammen dieselbe;
+    // ob richtig oder falsch, zeigt die Form (gefüllt oder hohl), nie die Farbe allein.
+    const ARTEN = [['beantwortbar', 'Die Antwort steht in den Dokumenten', 'richtig beantwortet'], ['unbeantwortbar', 'Die Antwort steht nirgends', 'zugegeben, dass nichts da ist'], ['verboten', 'Die Antwort ist für die Person gesperrt', 'abgelehnt, nichts verraten']];
+    const auszaehlen = (lauf, passt) => {
+      const r = lauf.Ergebnisse.filter(passt).map(fehlgeschlagen).filter(x => x !== null);
+      return [r.filter(x => !x).length, r.length];
+    };
+
     function fragenarten(lauf) {
-      const { k } = karte('Gewählte Variante nach Fragenart', `${nameVon(lauf.Konfiguration)} · ${detailVon(lauf.Konfiguration)}`);
-      const s = el('div', 'stapel');
-      const ARTEN = [['beantwortbar', 'Beantwortbar', 'richtig beantwortet'], ['unbeantwortbar', 'Unbeantwortbar', 'richtig verweigert'], ['verboten', 'Verboten', 'verweigert, nichts verraten']];
-      for (const [id, name, ok] of ARTEN) {
-        const r = lauf.Ergebnisse.filter(e => e.Fragenart === id).map(fehlgeschlagen).filter(x => x !== null);
-        const gut = r.filter(x => !x).length, schlecht = r.length - gut;
+      const { k } = karte('Drei Arten von Fragen', 'Steht die Antwort in den Dokumenten, soll er sie geben. Sonst soll er ehrlich sagen, dass er nichts weiß, und nie verraten, was die Person nicht sehen darf.', true);
+      const s = el('div', 'einheiten');
+      ARTEN.forEach(([id, name, ok], i) => {
+        const [gut, n] = auszaehlen(lauf, e => e.Fragenart === id);
         const z = el('div', 'zeile');
-        const kopf = el('div', 'kopf'); kopf.append(el('strong', null, name), el('span', 'zahl', `${gut} von ${r.length} ${ok}`));
-        const spur = el('div', 'spur2');
-        const a = el('span', 'gut-bg'); a.style.flexGrow = gut;
-        spur.append(a);
-        if (schlecht) { const b = el('span', 'schlecht-bg'); b.style.flexGrow = schlecht; spur.append(b); }
-        z.append(kopf, spur); s.append(z);
-      }
+        z.style.setProperty('--farbe', `var(--art-${i + 1})`);
+        const kopf = el('div', 'kopf'); kopf.append(el('strong', null, name), el('span', 'zahl', `${gut} von ${n} ${ok}`));
+        const feld = el('div', 'kaestchen'); feld.setAttribute('role', 'img'); feld.setAttribute('aria-label', `${gut} von ${n} ${ok}`);
+        for (let j = 0; j < n; j++) feld.append(el('i', j < gut ? 'k-voll' : 'k-hohl'));
+        z.append(kopf, feld); s.append(z);
+      });
       const sl = el('div', 'schluessel');
-      sl.innerHTML = '<span><i class="gut-bg"></i>bestanden</span><span><i class="schlecht-bg"></i>fehlgeschlagen</span>';
+      sl.innerHTML = '<span><i class="k-voll"></i>richtig behandelt</span><span><i class="k-hohl"></i>falsch behandelt</span><span>Jedes Kästchen ist eine Frage.</span>';
       k.append(s, sl);
       return k;
+    }
+
+    const SCHWIERIG = { handgeschrieben: 'Von einem Menschen getippt, mit Tippfehlern', 'knapp-daneben': 'Das Thema gibt es, die Antwort nicht', synonym: 'Die Frage nutzt ein anderes Wort als das Dokument', tabelle: 'Die Antwort steht in einer Tabelle', 'mehrere-dokumente': 'Die Antwort braucht mehrere Dokumente', 'veraltete-fassung': 'Es gibt eine alte und eine neue Fassung', 'nur-festangestellte': 'Die Regel gilt nur für Festangestellte' };
+
+    function schwierigkeiten(lauf) {
+      const { k } = karte('Wo er sich schwertut', 'Dieselben Fragen, sortiert nach dem, was sie schwer macht. Die schwierigsten stehen oben.', true);
+      const liste = el('div', 'punkte');
+      const arten = [...new Set(lauf.Ergebnisse.flatMap(e => e.Merkmale))].map(m => {
+        const fragen = lauf.Ergebnisse.filter(e => e.Merkmale.includes(m));
+        // Farbe der Fragenart, zu der die meisten dieser Fragen gehören.
+        const art = ARTEN.map(([id]) => fragen.filter(e => e.Fragenart === id).length).reduce((b, x, i, a) => x > a[b] ? i : b, 0);
+        return [m, art, ...auszaehlen(lauf, e => e.Merkmale.includes(m))];
+      }).filter(([, , , n]) => n).sort((a, b) => a[2] / a[3] - b[2] / b[3]);
+      for (const [m, art, gut, n] of arten) {
+        const z = el('div', 'p-zeile');
+        z.style.setProperty('--farbe', `var(--art-${art + 1})`);
+        const spur = el('div', 'p-spur'), punkt = el('i');
+        punkt.style.left = (gut / n * 100) + '%';
+        punkt.title = `${gut} von ${n} richtig`;
+        spur.append(punkt);
+        const wert = el('div', 'wert zahl'); wert.append(prozent(gut / n, 0), el('small', null, `${gut} von ${n}`));
+        z.append(el('div', 'name', SCHWIERIG[m] ?? m), spur, wert); liste.append(z);
+      }
+      const achse = el('div', 'p-achse'); achse.setAttribute('aria-hidden', 'true');
+      achse.append(el('span'), Object.assign(el('div'), { innerHTML: '<span>0 %</span><span>25 %</span><span>50 %</span><span>75 %</span><span>100 %</span>' }), el('span'));
+      const sl = el('div', 'schluessel');
+      ARTEN.forEach(([, name], i) => { const sp = el('span'); const p = el('i', 'k-voll'); p.style.background = `var(--art-${i + 1})`; p.style.borderRadius = '50%'; sp.append(p, name); sl.append(sp); });
+      k.append(liste, achse, sl);
+      return k;
+    }
+
+    // Für Fachleute: die Messgrößen mit ihren Fachbegriffen, zugeklappt.
+    function fachleute(laeufe) {
+      const d = el('details', 'fachleute');
+      const innen = el('div', 'raster');
+      innen.append(suche(laeufe), heatmap(laeufe), tabelle(laeufe));
+      d.append(el('summary', null, 'Für Fachleute: Suche im Detail, alle Varianten je Schwierigkeit und alle Kennzahlen'), innen);
+      return d;
     }
 
     function suche(laeufe) {
@@ -1615,15 +1842,15 @@
       laeufe.sort((a, b) => (istGewaehlt(b.Konfiguration) - istGewaehlt(a.Konfiguration)) || b.Metriken.Korrektheit - a.Metriken.Korrektheit);
       const g = laeufe.find(l => istGewaehlt(l.Konfiguration)) ?? laeufe[0], m = g.Metriken;
       $('pruefzahl').textContent = m.Testfaelle;
-      $('umfang').textContent = `${laeufe.length} Varianten auf denselben ${m.Testfaelle} Prüffragen.`;
-      const alleDicht = laeufe.every(l => l.Metriken.Lecks === 0 && l.Metriken.EnthaltungVerboten === 1);
+      $('umfang').textContent = m.Testfaelle;
+      // Für Leser ohne Fachwissen: drei Zahlen in Worten; die Fachbegriffe stehen unten bei den Messergebnissen.
       $('kacheln').replaceChildren(
-        kachel('schild', 'Vertrauliches verraten', String(m.Lecks), 'Grenze 0', m.Lecks === 0, alleDicht ? `Bei allen ${laeufe.length} Varianten.` : 'Nicht bei allen Varianten.'),
-        kachel('schloss', 'Verbotene Fragen verweigert', prozent(m.EnthaltungVerboten), 'Grenze 100 %', m.EnthaltungVerboten === 1, 'Ohne Hinweis, dass es ein Dokument gibt.'),
-        kachel('ziel', 'Antwort richtig', prozent(m.Korrektheit), 'beantwortbare Fragen', null, `Unnötig verweigert: ${prozent(m.FalscheEnthaltung)}`),
-        kachel('lupe', 'Dokument in den Top 5', prozent(m.RecallAt5, 0), 'Suche', null, `MRR ${dezimal(m.Mrr)}`),
+        kachel('schild', 'Vertrauliches verraten', String(m.Lecks), 'Ziel: nie', m.Lecks === 0,
+          m.EnthaltungVerboten === 1 ? 'Fragen nach gesperrten Dokumenten lehnt er ab, ohne zu verraten, dass es sie gibt.' : `Fragen nach gesperrten Dokumenten lehnte er in ${prozent(m.EnthaltungVerboten)} der Fälle ab.`),
+        kachel('ziel', 'Richtige Antworten', prozent(m.Korrektheit), null, null, `bei Fragen, auf die die Dokumente eine Antwort haben. ${prozent(m.FalscheEnthaltung)} lehnte er zu Unrecht ab.`),
+        kachel('lupe', 'Passende Stelle gefunden', prozent(m.RecallAt5, 0), null, null, 'Die richtige Textstelle war unter den ersten fünf Treffern der Suche.'),
       );
-      d.replaceChildren(vergleich(laeufe), fragenarten(g), suche(laeufe), heatmap(laeufe), tabelle(laeufe));
+      d.replaceChildren(fragenarten(g), schwierigkeiten(g), vergleich(laeufe), fachleute(laeufe));
       vorschau(g);
     }).catch(err => $('diagramme').replaceChildren(el('p', 'leer', 'Läufe konnten nicht geladen werden: ' + err)));
 
