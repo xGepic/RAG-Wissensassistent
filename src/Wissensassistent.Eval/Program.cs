@@ -7,6 +7,7 @@ using Wissensassistent.Eval;
 //   Ohne --chat misst der Lauf nur das Retrieval.
 //   handbewertung --lauf laeufe/<datei>.json [--anzahl 30]   Vorlage für die Judge-Validierung (Dev-Lauf mit --judge)
 //   report [--ausgabe docs/report.md]   erzeugt den Report aus laeufe/, ohne Modellaufruf
+//   demo [--ausgabe demo]   statische Webseite mit den aufgezeichneten Antworten, ohne Server
 // Ollama unter OLLAMA_URL (Standard http://localhost:11434), Postgres unter WISSEN_DB.
 var befehl = args.FirstOrDefault();
 var opt = Optionen([.. args.Skip(1)]);
@@ -62,6 +63,12 @@ switch (befehl)
         Console.WriteLine($"Report geschrieben: {ausgabe}");
         return 0;
 
+    case "demo":
+        var demoOrdner = Opt("ausgabe", "demo")!;
+        Demo.Erzeuge("laeufe", Opt("korpus", "korpus")!, "src/Wissensassistent.Api/wwwroot/index.html", demoOrdner);
+        Console.WriteLine($"Statische Seite geschrieben: {demoOrdner}/index.html");
+        return 0;
+
     case "handbewertung":
         // Nie überschreiben: die Datei enthält Handarbeit.
         if (File.Exists(Handbewertungsdatei)) throw new InvalidOperationException($"{Handbewertungsdatei} existiert schon und wird nicht überschrieben");
@@ -81,7 +88,7 @@ switch (befehl)
         return 0;
 
     default:
-        Console.Error.WriteLine("Befehle: ingest | lauf | handbewertung | report (siehe Kommentar in Program.cs)");
+        Console.Error.WriteLine("Befehle: ingest | lauf | handbewertung | report | demo (siehe Kommentar in Program.cs)");
         return 1;
 }
 

@@ -1223,6 +1223,9 @@
           <div>
             <h2 id="assistent-titel">Assistent</h2>
             <p>Wähle eine Person. Sie bestimmt, welche Dokumente die Suche überhaupt sieht.</p>
+            <p id="statisch-hinweis" hidden>Diese Fassung läuft ohne Server. Sie zeigt die gespeicherten Antworten aus
+              den Messläufen, lokal erzeugt mit qwen3.6:27b über Ollama. Eigene Fragen gehen nur in der lokalen
+              Installation.</p>
           </div>
         </header>
         <div class="arbeitsbereich">
@@ -1238,9 +1241,10 @@
               <div class="rechte" id="rechte" aria-label="Sichtbare Bereiche" style="margin:0"></div>
             </div>
             <div class="feld">
-              <label for="frage">Frage</label>
+              <label for="frage" id="frage-label">Frage</label>
               <textarea id="frage" required maxlength="2000"
                 placeholder="z. B. Wie viel darf ein Hotel in München pro Nacht kosten?"></textarea>
+              <select id="aufgezeichnet" hidden style="width:100%"></select>
             </div>
             <button type="submit" class="knopf primaer" id="senden"><svg class="i">
                 <use href="#i-senden" />
@@ -1264,11 +1268,11 @@
                 data-frage="Wie hoch ist das Gehalt eines Senior-Entwicklers?">Wie hoch ist das Gehalt eines
                 Senior-Entwicklers?<small>als Tom: gesperrt, keine Antwort</small></button>
               <button type="button" data-persona="markus"
-                data-frage="Wie hoch ist das Gehalt eines Senior-Entwicklers?">Wie hoch ist das Gehalt eines
-                Senior-Entwicklers?<small>als Markus (HR): mit Quelle</small></button>
-              <button type="button" data-persona="lea"
+                data-frage="Welches Gehaltsband gilt für Senior-Entwickler?">Welches Gehaltsband gilt für
+                Senior-Entwickler?<small>als Markus (HR): mit Quelle</small></button>
+              <button type="button" data-persona="tom"
                 data-frage="Wie viel darf ein Hotel in München pro Nacht kosten?">Wie viel darf ein Hotel in München pro
-                Nacht kosten?<small>als Lea</small></button>
+                Nacht kosten?<small>als Tom</small></button>
             </div>
           </aside>
         </div>
@@ -1282,6 +1286,12 @@
 
   <script>
     const $ = id => document.getElementById(id);
+    // Statisch (Befehl "demo"): Daten aus JSON-Dateien neben der Seite, Antworten aus den gespeicherten Läufen.
+    const STATISCH = document.documentElement.dataset.modus === 'statisch';
+    // Ordner der Seite, auch wenn der Webserver den Schrägstrich am Ende entfernt (/demos/rag statt /demos/rag/).
+    const BASIS = location.pathname.replace(/\/?(index\.html)?$/, '/');
+    // Die englische Fassung liegt in en/ und teilt sich die Daten mit der deutschen (data-daten="../").
+    const DATEN = BASIS + (document.documentElement.dataset.daten ?? '');
     const persona = $('persona'), frage = $('frage'), senden = $('senden'), ergebnis = $('ergebnis'), status = $('status');
     const BEREICHE = { alle: 'Alle', it: 'IT', hr: 'Personal', finanzen: 'Finanzen', gf: 'Geschäftsführung' };
     const prozent = (x, s = 1) => x == null ? '–' : (x * 100).toLocaleString('de-DE', { maximumFractionDigits: s }) + ' %';
@@ -1498,7 +1508,7 @@
       if (q) $('vorschau-quelle').textContent = q.Pfad.replaceAll(' > ', ' › ');
     }
 
-    fetch('/api/laeufe').then(r => r.ok ? r.json() : Promise.reject(r.statusText)).then(laeufe => {
+    fetch(STATISCH ? DATEN + 'laeufe.json' : '/api/laeufe').then(r => r.ok ? r.json() : Promise.reject(r.statusText)).then(laeufe => {
       const d = $('diagramme');
       if (!laeufe.length) { d.replaceChildren(el('p', 'leer', 'Keine gespeicherten Läufe gefunden. Läufe entstehen mit dem Eval-Projekt und liegen in laeufe/.')); return; }
       laeufe.sort((a, b) => (istGewaehlt(b.Konfiguration) - istGewaehlt(a.Konfiguration)) || b.Metriken.Korrektheit - a.Metriken.Korrektheit);
@@ -1528,17 +1538,42 @@
         return c;
       }));
     }
-    fetch('/api/personas').then(r => r.json()).then(liste => {
+    fetch(STATISCH ? DATEN + 'personas.json' : '/api/personas').then(r => r.json()).then(liste => {
       personas = liste;
       for (const p of liste) persona.add(new Option(`${p.name} (${p.gruppen.map(g => BEREICHE[g] ?? g).join(', ')})`, p.id));
-      zeigeRechte();
+      zeigeRechte(); fuelleFragen();
     });
-    persona.addEventListener('change', zeigeRechte);
-    $('neu').onclick = () => { frage.value = ''; ergebnis.replaceChildren(); status.replaceChildren(); frage.focus(); };
+    persona.addEventListener('change', () => { zeigeRechte(); fuelleFragen(); });
+    $('neu').onclick = () => { frage.value = ''; ergebnis.replaceChildren(); status.replaceChildren(); (STATISCH ? auswahl : frage).focus(); };
     $('beispiele').addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
-      persona.value = b.dataset.persona; frage.value = b.dataset.frage; zeigeRechte(); frage.focus();
+      persona.value = b.dataset.persona; zeigeRechte(); fuelleFragen();
+      if (STATISCH) { auswahl.value = aufzeichnungen.find(a => a.persona === b.dataset.persona && a.frage === b.dataset.frage)?.id ?? auswahl.value; auswahl.focus(); }
+      else { frage.value = b.dataset.frage; frage.focus(); }
     });
+
+    // ---------- Statisch: aufgezeichnete Fragen statt freier Eingabe ----------
+    const auswahl = $('aufgezeichnet');
+    let aufzeichnungen = [];
+    function fuelleFragen() {
+      if (STATISCH) auswahl.replaceChildren(...aufzeichnungen.filter(a => a.persona === persona.value).map(a => new Option(a.frage, a.id)));
+    }
+    if (STATISCH) {
+      frage.hidden = true; frage.required = false; auswahl.hidden = false; auswahl.required = true;
+      $('frage-label').htmlFor = 'aufgezeichnet'; $('frage-label').textContent = 'Frage aus dem Testset';
+      $('statisch-hinweis').hidden = false;
+      fetch(DATEN + 'aufzeichnungen.json').then(r => r.json()).then(a => { aufzeichnungen = a; fuelleFragen(); })
+        .catch(err => protokoll('Aufzeichnungen konnten nicht geladen werden: ' + err, 'fehler'));
+    }
+    function zeigeAufzeichnung() {
+      const a = aufzeichnungen.find(x => x.id === auswahl.value);
+      if (!a) return;
+      const lauf = a.id.startsWith('test') ? 'Prüflauf' : 'Übungslauf';
+      const was = a.enthaltung ? 'Keine Antwort in den sichtbaren Dokumenten' : `Antwort mit ${a.quellen.length} ${a.quellen.length === 1 ? 'Quelle' : 'Quellen'}`;
+      const urteil = a.korrekt == null ? '' : ` · Judge: ${a.korrekt ? 'richtig' : 'falsch'}`;
+      protokoll(`${was} · aufgezeichnet im ${lauf} (${a.id})${urteil}`);
+      zeige(a);
+    }
 
     function protokoll(text, art) {
       const p = el('p', 'protokoll' + (art === 'fehler' ? ' fehler' : ''));
@@ -1581,6 +1616,7 @@
 
     $('formular').addEventListener('submit', async e => {
       e.preventDefault();
+      if (STATISCH) return zeigeAufzeichnung();
       senden.disabled = true;
       ergebnis.replaceChildren();
       const start = performance.now();

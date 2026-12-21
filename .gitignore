@@ -9,3 +9,6 @@ TestResults/
 
 # Lokale Einstellungen (z. B. WISSEN_PG_PORT)
 .env
+
+# Statische Demo, erzeugt mit: dotnet run --project src/Wissensassistent.Eval -- demo
+demo/

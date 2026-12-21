@@ -90,6 +90,8 @@ dotnet run --project src/Wissensassistent.Eval -- lauf --split dev --modus vekto
 dotnet run --project src/Wissensassistent.Eval -- report
 ```
 
+Eine statische Fassung der Webseite ohne Server, Ollama und Grafikkarte erzeugt `dotnet run --project src/Wissensassistent.Eval -- demo` im Ordner `demo/`. Statt freier Fragen zeigt sie die gespeicherten Antworten aus `laeufe/` und lässt sich auf jedem Webspace ablegen.
+
 Weitere Befehle stehen am Anfang von [Program.cs](src/Wissensassistent.Eval/Program.cs).
 
 ## Aufbau
