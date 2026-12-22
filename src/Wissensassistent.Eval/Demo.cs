@@ -1,5 +1,6 @@
 using System.Text.Encodings.Web;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 using Wissensassistent.Core;
 
@@ -29,10 +30,34 @@ public static class Demo
         File.WriteAllText(Path.Combine(ausgabe, "index.html"), html.Replace(tag, "<html lang=\"de\" data-modus=\"statisch\">"));
         File.WriteAllText(Path.Combine(ausgabe, "en", "index.html"),
             Uebersetze(html, DemoEnglisch.Texte).Replace(tag, "<html lang=\"en\" data-modus=\"statisch\" data-daten=\"../\">"));
-        File.WriteAllText(Path.Combine(ausgabe, "laeufe.json"), LaufDatei.AlsJson(neueste.Where(l => l.Konfiguration.Split == "test").ToList()));
+        File.WriteAllText(Path.Combine(ausgabe, "laeufe.json"), LaeufeFuerSeite(neueste.Where(l => l.Konfiguration.Split == "test").ToList()));
         File.WriteAllText(Path.Combine(ausgabe, "personas.json"), JsonSerializer.Serialize(Personas.Alle, Web));
         File.WriteAllText(Path.Combine(ausgabe, "aufzeichnungen.json"),
             JsonSerializer.Serialize(Aufzeichnungen(neueste.Where(l => Gewaehlt(l.Konfiguration)), Korpus.Lade(korpusOrdner)), Web));
+    }
+
+    // Was index.html aus den Läufen nicht liest. Die Kennzahlen stehen fertig in Metriken.
+    static readonly string[] OhneErgebnis = ["Sollantwort", "ErwarteteDokumente", "Dokumentrang", "RecallAt5", "RecallAt20", "ReziprokerRang"];
+    static readonly string[] OhneUrteil = ["Treu", "QuellenPraezision", "Leck", "Begruendung"];
+
+    /// Die Läufe für die statische Seite, ohne Einrückung und nur mit dem, was index.html liest; von den
+    /// abgerufenen Chunks bleiben die zitierten (für die Vorschau), ohne Text. Die vollen Läufe liegen in laeufe/.
+    public static string LaeufeFuerSeite(IReadOnlyList<Lauf> laeufe)
+    {
+        var json = JsonNode.Parse(LaufDatei.AlsJson(laeufe))!.AsArray();
+        foreach (var e in json.SelectMany(l => l!["Ergebnisse"]!.AsArray()).Select(e => e!.AsObject()))
+        {
+            foreach (var k in OhneErgebnis) e.Remove(k);
+            if (e["Antwort"] is not JsonObject a) continue;
+            a.Remove("QuellenAnteil");
+            if (a["Urteil"] is JsonObject u) foreach (var k in OhneUrteil) u.Remove(k);
+            var zitiert = (a["Quellen"]?.AsArray() ?? []).Select(q => (string?)q!["ChunkId"]).ToHashSet();
+            a["AbgerufeneChunks"] = new JsonArray((a["AbgerufeneChunks"]?.AsArray() ?? [])
+                .Where(c => zitiert.Contains((string?)c!["ChunkId"]))
+                .Select(c => (JsonNode)new JsonObject { ["ChunkId"] = (string?)c!["ChunkId"], ["Pfad"] = (string?)c["Pfad"] })
+                .ToArray());
+        }
+        return json.ToJsonString(Web);
     }
 
     public static string Uebersetze(string html, IEnumerable<(string De, string En)> texte)

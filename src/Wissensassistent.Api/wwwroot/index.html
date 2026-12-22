@@ -5,6 +5,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wissensassistent · Brennholz Software GmbH</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <style>
     /* Hell und dunkel: ohne Wahl wie das System, sonst wie der Schalter in der App-Leiste (data-thema auf html). */
     :root {
@@ -792,6 +794,113 @@
       color: var(--text2);
     }
 
+    /* Suche: drei Formen je Zeile, verbunden; nur die gewählte Suche in Farbe */
+    .suche .p-zeile {
+      --farbe: light-dark(#8a8a8a, #8f8f8f);
+    }
+
+    .suche .p-zeile.gewaehlt {
+      --farbe: var(--marke);
+    }
+
+    .suche .p-zeile .name small {
+      display: block;
+      color: var(--text2);
+      font-size: 12px;
+    }
+
+    .suche .p-spur b {
+      position: absolute;
+      top: 50%;
+      height: 2px;
+      margin-top: -1px;
+      background: var(--farbe);
+      opacity: .4;
+    }
+
+    .suche .p-spur i,
+    .suche-schluessel i {
+      box-shadow: 0 0 0 2px var(--karte);
+    }
+
+    .suche .p-spur i.m-r20,
+    .suche-schluessel i.m-r20 {
+      width: 16px;
+      height: 16px;
+      margin: -8px 0 0 -8px;
+      background: var(--karte);
+      border: 2px solid var(--farbe);
+    }
+
+    .suche .p-spur i.m-r5,
+    .suche-schluessel i.m-r5 {
+      width: 8px;
+      height: 8px;
+      margin: -4px 0 0 -4px;
+      background: var(--farbe);
+    }
+
+    .suche .p-spur i.m-mrr,
+    .suche-schluessel i.m-mrr {
+      width: 10px;
+      height: 10px;
+      margin: -5px 0 0 -5px;
+      border-radius: 1px;
+      background: var(--farbe);
+      transform: rotate(45deg);
+    }
+
+    .suche-schluessel {
+      --farbe: var(--marke);
+    }
+
+    .suche-schluessel i {
+      position: static;
+      display: inline-block;
+      margin: 0 !important;
+    }
+
+    .suche .p-spur i.m-r20,
+    .suche .p-spur i.m-r5,
+    .suche-schluessel i.m-r20,
+    .suche-schluessel i.m-r5 {
+      border-radius: 50%;
+    }
+
+    /* Heatmap: eine Farbe, hell nach dunkel; im dunklen Thema eigene Stufen */
+    .stufe-0 { background: light-dark(#f0f5fb, #1b2633); color: var(--text); }
+    .stufe-1 { background: light-dark(#dbe8f7, #1e3249); color: var(--text); }
+    .stufe-2 { background: light-dark(#bcd5f1, #224364); color: var(--text); }
+    .stufe-3 { background: light-dark(#8bb8e9, #285884); color: light-dark(#1b1b1b, #fff); }
+    .stufe-4 { background: light-dark(#4a8fdc, #3173b3); color: #fff; }
+    .stufe-5 { background: light-dark(#1f62ad, #5b9de2); color: light-dark(#fff, #0b1520); }
+
+    .heat td.gewaehlt {
+      box-shadow: inset 0 0 0 2px var(--marke);
+    }
+
+    .heat thead th small {
+      display: block;
+      font-size: 11px;
+    }
+
+    .heat thead th.gewaehlt {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .heat thead th .marke {
+      margin: 4px 0 0;
+    }
+
+    .daten td.bestwert {
+      font-weight: 700;
+    }
+
+    .daten .marke {
+      margin-left: 8px;
+    }
+
     /* Heatmap */
     .heat {
       width: 100%;
@@ -848,9 +957,15 @@
     }
 
     .legende .skala span {
-      width: 24px;
-      height: 10px;
-      border-radius: 2px;
+      padding: 2px 8px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .legende {
+      flex-wrap: wrap;
     }
 
     /* Fragenart */
@@ -1686,7 +1801,7 @@
     }
 
     // Die Werte liegen fast alle über 50 %; die Skala spreizt deshalb 50–100 % in Schritte zu 10 Punkten.
-    const STUFEN = ['#deecf9', '#c7e0f4', '#96c6fa', '#479ef5', '#0f6cbd', '#0c3b5e'];
+    const STUFEN = ['unter 50', '50', '60', '70', '80', '90–100']; // Farben: .stufe-0 bis .stufe-5
     const stufeIndex = v => v < .5 ? 0 : Math.min(STUFEN.length - 1, 1 + Math.floor((v - .5) * 10));
     const MERKMALE = { handgeschrieben: 'Vom Autor geschrieben', 'knapp-daneben': 'Knapp daneben', synonym: 'Anderes Wort als im Dokument', tabelle: 'Antwort steht in einer Tabelle', 'mehrere-dokumente': 'Braucht mehrere Dokumente', 'veraltete-fassung': 'Alte und neue Fassung', 'nur-festangestellte': 'Gilt nur für Festangestellte' };
 
@@ -1696,7 +1811,12 @@
       const t = el('table', 'heat');
       const kopf = t.createTHead().insertRow();
       kopf.append(el('th'));
-      for (const l of laeufe) { const th = el('th'); th.scope = 'col'; th.append(nameVon(l.Konfiguration), el('br'), Object.assign(el('small', null, detailVon(l.Konfiguration)))); kopf.append(th); }
+      for (const l of laeufe) {
+        const th = el('th', istGewaehlt(l.Konfiguration) ? 'gewaehlt' : null); th.scope = 'col';
+        th.append(nameVon(l.Konfiguration), el('small', null, detailVon(l.Konfiguration)));
+        if (istGewaehlt(l.Konfiguration)) th.append(el('span', 'marke', 'gewählt'));
+        kopf.append(th);
+      }
       const body = t.createTBody();
       const merkmale = [...new Set(laeufe.flatMap(l => l.Ergebnisse.flatMap(e => e.Merkmale)))];
       const zeilen = merkmale.map(m => ({
@@ -1713,15 +1833,13 @@
           const td = tr.insertCell();
           if (w.anteil === null) { td.textContent = '–'; return; }
           td.append(prozent(w.anteil, 0), el('small', null, `${Math.round(w.anteil * w.n)} von ${w.n}`));
-          td.className = 'zahl';
-          td.style.background = STUFEN[stufeIndex(w.anteil)];
-          td.style.color = stufeIndex(w.anteil) >= 4 ? '#fff' : '#242424'; // die Stufen sind auch im dunklen Thema hell
+          td.className = `zahl stufe-${stufeIndex(w.anteil)}` + (istGewaehlt(laeufe[i].Konfiguration) ? ' gewaehlt' : '');
         });
       }
       wrap.append(t); k.append(wrap);
-      const leg = el('div', 'legende'); leg.append('unter 50 %');
-      const sk = el('div', 'skala'); STUFEN.forEach(c => { const s = el('span'); s.style.background = c; sk.append(s); });
-      leg.append(sk, '100 % richtig · Stufen zu 10 Punkten ab 50 %');
+      const leg = el('div', 'legende'); leg.append('Anteil richtig in %');
+      const sk = el('div', 'skala'); STUFEN.forEach((t, i) => sk.append(el('span', `stufe-${i}`, t)));
+      leg.append(sk);
       k.append(leg);
       return k;
     }
@@ -1791,20 +1909,36 @@
       return d;
     }
 
+    // Drei Kennzahlen der Suche auf einer Skala; die Form unterscheidet sie, die Farbe hebt nur die gewählte Suche hervor.
+    const SUCHMASSE = [['RecallAt20', 'm-r20', 'unter den ersten 20'], ['RecallAt5', 'm-r5', 'unter den ersten 5'], ['Mrr', 'm-mrr', 'MRR']];
     function suche(laeufe) {
-      const { k } = karte('Suche: Treffer im Ranking', 'MRR: 1,00 heißt, das richtige Dokument steht immer ganz oben.');
-      const liste = el('div', 'balken');
+      const { k } = karte('Suche: Wo das richtige Dokument landet', 'Je Suchart drei Kennzahlen, Skala von 0,5 bis 1. Recall: so oft war das richtige Dokument unter den ersten 5 oder 20 Treffern. MRR: 1 heißt, es stand immer ganz oben.', true);
+      const liste = el('div', 'punkte suche');
       // Die Suche hängt nur von Suchmodus und Embedding ab; Varianten mit anderem Chat-Modell zeigen dieselben Werte.
       const gesehen = new Set();
       const suchen = laeufe.filter(l => { const s = l.Konfiguration.Modus + l.Konfiguration.EmbeddingModell; return !gesehen.has(s) && gesehen.add(s); });
+      const lage = v => Math.max(0, (v - .5) / .5 * 100) + '%';
       for (const l of suchen.sort((a, b) => b.Metriken.Mrr - a.Metriken.Mrr)) {
-        const name = el('div', 'name'); name.append(nameVon(l.Konfiguration), el('small', null, l.Konfiguration.EmbeddingModell ?? 'ohne Embedding'), el('small', null, `Recall@20 ${prozent(l.Metriken.RecallAt20, 0)}`));
-        const spur = el('div', 'spur'), f = el('div', 'fuellung' + (istGewaehlt(l.Konfiguration) ? ' gewaehlt' : ''));
-        f.style.width = (l.Metriken.Mrr * 100) + '%'; spur.append(f);
-        const zeile = el('div', 'b-zeile'); zeile.append(name, spur, el('div', 'wert zahl', dezimal(l.Metriken.Mrr))); liste.append(zeile);
+        const m = l.Metriken, gewaehlt = istGewaehlt(l.Konfiguration);
+        const z = el('div', 'p-zeile' + (gewaehlt ? ' gewaehlt' : ''));
+        const name = el('div', 'name'); name.append(nameVon(l.Konfiguration));
+        if (gewaehlt) name.append(el('span', 'marke', 'gewählt'));
+        name.append(el('small', null, l.Konfiguration.EmbeddingModell ?? 'ohne Embedding'));
+        const spur = el('div', 'p-spur'), werte = SUCHMASSE.map(([id]) => m[id]);
+        const strecke = el('b'); strecke.style.left = lage(Math.min(...werte)); strecke.style.right = `calc(100% - ${lage(Math.max(...werte))})`;
+        spur.append(strecke, ...SUCHMASSE.map(([id, cls, text]) => {
+          const i = el('i', cls); i.style.left = lage(m[id]);
+          i.title = `${text}: ${id === 'Mrr' ? dezimal(m[id]) : prozent(m[id], 0)}`;
+          return i;
+        }));
+        const wert = el('div', 'wert zahl'); wert.append(dezimal(m.Mrr), el('small', null, 'MRR'));
+        z.append(name, spur, wert); liste.append(z);
       }
-      liste.style.gridTemplateColumns = 'minmax(110px, 160px) 1fr 48px';
-      k.append(liste);
+      const achse = el('div', 'p-achse'); achse.setAttribute('aria-hidden', 'true');
+      achse.append(el('span'), Object.assign(el('div'), { innerHTML: '<span>0,5</span><span>0,75</span><span>1</span>' }), el('span'));
+      const sl = el('div', 'schluessel suche-schluessel');
+      sl.innerHTML = '<span><i class="m-r20"></i>Recall@20</span><span><i class="m-r5"></i>Recall@5</span><span><i class="m-mrr"></i>MRR</span>';
+      k.append(liste, achse, sl);
       return k;
     }
 
@@ -1815,13 +1949,19 @@
       const h = t.createTHead().insertRow();
       h.append(el('th', null, 'Variante'), ...SPALTEN.map(([, n]) => el('th', null, n)));
       const b = t.createTBody();
+      // Bei Lecks und unnötigen Ablehnungen ist weniger besser.
+      const bester = id => (['Lecks', 'FalscheEnthaltung'].includes(id) ? Math.min : Math.max)(...laeufe.map(l => l.Metriken[id]));
       for (const l of laeufe) {
         const r = b.insertRow(); if (istGewaehlt(l.Konfiguration)) r.className = 'gewaehlt';
-        r.insertCell().textContent = `${nameVon(l.Konfiguration)} · ${detailVon(l.Konfiguration)}`;
-        for (const [id, , f] of SPALTEN) r.insertCell().textContent = f(l.Metriken[id]);
+        const name = r.insertCell(); name.append(`${nameVon(l.Konfiguration)} · ${detailVon(l.Konfiguration)}`);
+        if (istGewaehlt(l.Konfiguration)) name.append(el('span', 'marke', 'gewählt'));
+        for (const [id, , f] of SPALTEN) {
+          const c = r.insertCell(); c.textContent = f(l.Metriken[id]);
+          if (l.Metriken[id] === bester(id)) c.className = 'bestwert';
+        }
       }
       wrap.append(t); k.append(wrap);
-      k.append(el('p', 'hinweis', `Judge: ${laeufe[0].Konfiguration.JudgeModell}. Treue: Die Antwort behauptet nichts, was nicht in den Quellen steht.`));
+      k.append(el('p', 'hinweis', `Judge: ${laeufe[0].Konfiguration.JudgeModell}. Treue: Die Antwort behauptet nichts, was nicht in den Quellen steht. Fett: der beste Wert jeder Spalte.`));
       return k;
     }
 
