@@ -1549,14 +1549,14 @@
         </div>
 
         <div class="kacheln" id="kacheln" aria-live="polite"></div>
-        <p class="gemessen">Gemessen an <span id="pruefzahl">101</span> Prüffragen, die der Assistent vorher nie gesehen hat.</p>
+        <p class="gemessen">Gemessen an <span id="pruefzahl">101</span> Prüffragen, die beim Entwickeln nicht verwendet wurden, über 111 Dokumente: 26 Firmenrichtlinien und 85 Seiten Nextcloud-Handbuch.</p>
       </section>
 
       <section class="abschnitt" id="ergebnisse" aria-labelledby="ergebnisse-titel">
         <header>
           <div>
             <h2 id="ergebnisse-titel">So gut arbeitet der Assistent</h2>
-            <p>Er hat <span id="umfang">101</span> Fragen bekommen, die er vorher nie gesehen hat, gestellt von verschiedenen
+            <p>Er hat <span id="umfang">101</span> Prüffragen bekommen, die beim Entwickeln nicht verwendet wurden, gestellt von verschiedenen
               Personen mit verschiedenen Rechten. Grün heißt: Er hat getan, was er soll.</p>
           </div>
         </header>
@@ -1775,7 +1775,7 @@
       const liste = el('div', 'balken'); liste.id = 'balken';
       const achse = el('div', 'achse'); achse.setAttribute('aria-hidden', 'true');
       achse.append(el('span'), Object.assign(el('div'), { innerHTML: '<span>0 %</span><span>25 %</span><span>50 %</span><span>75 %</span><span>100 %</span>' }), el('span'));
-      k.append(liste, achse, el('p', 'hinweis', 'Die Varianten unterscheiden sich darin, wie sie suchen und welches Sprachmodell antwortet. Eingesetzt wird die markierte; sie wurde vorher an 37 Übungsfragen ausgewählt, nicht an diesen Prüffragen.'));
+      k.append(liste, achse, el('p', 'hinweis', 'Die Varianten unterscheiden sich darin, wie sie suchen und welches Sprachmodell antwortet. Eingesetzt wird die markierte; sie wurde vorher an 37 Übungsfragen ausgewählt, nicht an diesen Prüffragen. Bei dieser Menge an Fragen sind Unterschiede von ein, zwei Fragen Zufall.'));
       const zeilen = laeufe.map(l => {
         const name = el('div', 'name'); name.append(nameVon(l.Konfiguration));
         if (istGewaehlt(l.Konfiguration)) name.append(el('span', 'marke', 'gewählt'));
