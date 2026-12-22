@@ -623,15 +623,10 @@
       grid-column: 1 / -1;
     }
 
-    .fachleute>summary {
+    a.fachleute {
       padding: 12px 0;
       color: var(--marke);
       font-weight: 600;
-      cursor: pointer;
-    }
-
-    .fachleute>.raster {
-      margin-top: 8px;
     }
 
     .karte h3 {
@@ -1502,6 +1497,9 @@
       <a href="#assistent"><svg class="i">
           <use href="#i-chat" />
         </svg>Assistent</a>
+      <a href="#fachleute"><svg class="i">
+          <use href="#i-lupe" />
+        </svg>Für Entwickler</a>
       <div class="fuss">Brennholz Software GmbH ist erfunden. Alle Zahlen stammen aus gespeicherten Läufen.</div>
     </nav>
 
@@ -1627,6 +1625,18 @@
         </div>
       </section>
 
+      <section class="abschnitt" id="fachleute" aria-labelledby="fachleute-titel">
+        <header>
+          <div>
+            <h2 id="fachleute-titel">Für Entwickler</h2>
+            <p>Die Suche im Detail, alle Varianten je Schwierigkeit und alle Kennzahlen, mit ihren Fachbegriffen.</p>
+          </div>
+        </header>
+        <div class="raster" id="fachdiagramme">
+          <p class="leer">Lade gespeicherte Läufe …</p>
+        </div>
+      </section>
+
       <footer>Brennholz Software GmbH ist erfunden. Zahlen live aus den gespeicherten Läufen in <code>laeufe/</code>,
         pro Variante der neueste Lauf auf den Prüffragen. Ausführlich im Report unter <code>docs/report.md</code>.
       </footer>
@@ -1705,7 +1715,7 @@
     // Start, Messergebnisse und Assistent stehen nicht untereinander, sondern einzeln; der Anker (#…) wählt,
     // so gehen Links, Zurück und der Sprachwechsel weiter. Die Diagramme sieht nur, wer sie aufruft.
     const navLinks = [...document.querySelectorAll('nav.leiste a')];
-    const BEREICH_IDS = ['start', 'ergebnisse', 'assistent'];
+    const BEREICH_IDS = ['start', 'ergebnisse', 'assistent', 'fachleute'];
     function zeigeBereich() {
       const id = BEREICH_IDS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'start';
       BEREICH_IDS.forEach(b => { $(b).hidden = b !== id; });
@@ -1900,13 +1910,11 @@
       return k;
     }
 
-    // Für Fachleute: die Messgrößen mit ihren Fachbegriffen, zugeklappt.
-    function fachleute(laeufe) {
-      const d = el('details', 'fachleute');
-      const innen = el('div', 'raster');
-      innen.append(suche(laeufe), heatmap(laeufe), tabelle(laeufe));
-      d.append(el('summary', null, 'Für Fachleute: Suche im Detail, alle Varianten je Schwierigkeit und alle Kennzahlen'), innen);
-      return d;
+    // Die Messgrößen mit ihren Fachbegriffen stehen in einem eigenen Bereich; die Ergebnisse verweisen nur darauf.
+    function verweisFachleute() {
+      const a = el('a', 'fachleute', 'Für Entwickler: Suche im Detail, alle Varianten je Schwierigkeit und alle Kennzahlen →');
+      a.href = '#fachleute';
+      return a;
     }
 
     // Drei Kennzahlen der Suche auf einer Skala; die Form unterscheidet sie, die Farbe hebt nur die gewählte Suche hervor.
@@ -1990,7 +1998,8 @@
         kachel('ziel', 'Richtige Antworten', prozent(m.Korrektheit), null, null, `bei Fragen, auf die die Dokumente eine Antwort haben. ${prozent(m.FalscheEnthaltung)} lehnte er zu Unrecht ab.`),
         kachel('lupe', 'Passende Stelle gefunden', prozent(m.RecallAt5, 0), null, null, 'Die richtige Textstelle war unter den ersten fünf Treffern der Suche.'),
       );
-      d.replaceChildren(fragenarten(g), schwierigkeiten(g), vergleich(laeufe), fachleute(laeufe));
+      d.replaceChildren(fragenarten(g), schwierigkeiten(g), vergleich(laeufe), verweisFachleute());
+      $('fachdiagramme').replaceChildren(suche(laeufe), heatmap(laeufe), tabelle(laeufe));
       vorschau(g);
     }).catch(err => $('diagramme').replaceChildren(el('p', 'leer', 'Läufe konnten nicht geladen werden: ' + err)));
 
