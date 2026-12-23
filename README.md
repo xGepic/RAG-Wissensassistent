@@ -40,7 +40,7 @@ Alle Zahlen und jede einzelne Antwort stehen im [Report](docs/report.md). Er wir
 
 ## Wie gemessen wird
 
-Die Testfragen stehen in [testset/testset.yaml](testset/testset.yaml). Jede Frage stellt eine von sechs erfundenen Personen, die unterschiedliche Dokumente sehen dürfen. Zu jeder Frage ist von Hand festgelegt, was die richtige Antwort ist. Es gibt drei Arten von Fragen:
+Die Testfragen stehen in [testset/testset.yaml](testset/testset.yaml). Jede Frage stellt eine von sechs erfundenen Personen, die unterschiedliche Dokumente sehen dürfen. Zu jeder Frage ist vorab festgelegt, was die richtige Antwort ist. 118 der 138 Fragen und alle Sollantworten hat ein Sprachmodell (Claude) entworfen; der Autor hat jede geprüft und 20 Fragen selbst geschrieben. Es gibt drei Arten von Fragen:
 
 - **beantwortbar:** Die Antwort steht in einem Dokument, das die Person sehen darf.
 - **unbeantwortbar:** Die Antwort steht in keinem Dokument.
