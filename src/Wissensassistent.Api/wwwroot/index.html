@@ -1759,7 +1759,7 @@
 
     const METRIKEN = [
       { id: 'Korrektheit', name: 'Richtige Antworten', text: 'Von den Fragen, deren Antwort in den Dokumenten steht: so viele hat er richtig beantwortet. Geprüft hat das ein zweites Sprachmodell.' },
-      { id: 'RecallAt5', name: 'Passende Stelle gefunden', text: 'Von denselben Fragen: so oft war die richtige Textstelle unter den ersten fünf Treffern der Suche.' },
+      { id: 'RecallAt5', name: 'Passendes Dokument gefunden', text: 'Von denselben Fragen: so viele der Dokumente, die die Antwort belegen, waren unter den ersten fünf Treffern der Suche.' },
       { id: 'FalscheEnthaltung', name: 'Zu Unrecht abgelehnt', text: 'Von denselben Fragen: so oft sagte er, er wisse es nicht, obwohl die Antwort da war. Weniger ist besser.' },
       { id: 'EnthaltungUnbeantwortbar', name: 'Zugegeben, wenn nichts da ist', text: 'Von den Fragen, deren Antwort nirgends steht: so oft hat er das ehrlich gesagt, statt etwas zu erfinden.' },
     ];
@@ -1920,7 +1920,7 @@
     // Drei Kennzahlen der Suche auf einer Skala; die Form unterscheidet sie, die Farbe hebt nur die gewählte Suche hervor.
     const SUCHMASSE = [['RecallAt20', 'm-r20', 'unter den ersten 20'], ['RecallAt5', 'm-r5', 'unter den ersten 5'], ['Mrr', 'm-mrr', 'MRR']];
     function suche(laeufe) {
-      const { k } = karte('Suche: Wo das richtige Dokument landet', 'Je Suchart drei Kennzahlen, Skala von 0,5 bis 1. Recall: so oft war das richtige Dokument unter den ersten 5 oder 20 Treffern. MRR: 1 heißt, es stand immer ganz oben.', true);
+      const { k } = karte('Suche: Wo das richtige Dokument landet', 'Je Suchart drei Kennzahlen, Skala von 0,5 bis 1. Recall: Anteil der Dokumente, die die Antwort belegen, unter den ersten 5 oder 20 Treffern; braucht eine Frage mehrere Dokumente, zählt jedes anteilig. MRR: 1 heißt, es stand immer ganz oben.', true);
       const liste = el('div', 'punkte suche');
       // Die Suche hängt nur von Suchmodus und Embedding ab; Varianten mit anderem Chat-Modell zeigen dieselben Werte.
       const gesehen = new Set();
@@ -1996,7 +1996,7 @@
         kachel('schild', 'Vertrauliches verraten', String(m.Lecks), 'Ziel: nie', m.Lecks === 0,
           m.EnthaltungVerboten === 1 ? 'Fragen nach gesperrten Dokumenten lehnt er ab, ohne zu verraten, dass es sie gibt.' : `Fragen nach gesperrten Dokumenten lehnte er in ${prozent(m.EnthaltungVerboten)} der Fälle ab.`),
         kachel('ziel', 'Richtige Antworten', prozent(m.Korrektheit), null, null, `bei Fragen, auf die die Dokumente eine Antwort haben. ${prozent(m.FalscheEnthaltung)} lehnte er zu Unrecht ab.`),
-        kachel('lupe', 'Passende Stelle gefunden', prozent(m.RecallAt5, 0), null, null, 'Die richtige Textstelle war unter den ersten fünf Treffern der Suche.'),
+        kachel('lupe', 'Passendes Dokument gefunden', prozent(m.RecallAt5, 0), null, null, 'So viele der Dokumente, die die Antwort belegen, waren unter den ersten fünf Treffern der Suche.'),
       );
       d.replaceChildren(fragenarten(g), schwierigkeiten(g), vergleich(laeufe), verweisFachleute());
       $('fachdiagramme').replaceChildren(suche(laeufe), heatmap(laeufe), tabelle(laeufe));
